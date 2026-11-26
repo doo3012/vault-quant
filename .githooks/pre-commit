@@ -1,0 +1,14 @@
+#!/bin/sh
+# ด่านเดียวกันสำหรับทุก agent และคน: สร้างไฟล์ generated ให้ตรงต้นฉบับ แล้ว lint ต้องผ่านจึง commit ได้
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+sh scripts/py scripts/sync_skills.py >/dev/null || { echo "pre-commit: sync_skills ล้มเหลว (รัน sh scripts/setup.sh ก่อน)"; exit 1; }
+sh scripts/py scripts/build_index.py >/dev/null || { echo "pre-commit: build_index ล้มเหลว"; exit 1; }
+for path in .claude/skills .claude/agents .agents AGENTS.packs.md index.md; do
+  [ -e "$path" ] && git add -A -- "$path"
+done
+
+sh scripts/py scripts/wiki_lint.py --quiet || {
+  echo "pre-commit: wiki_lint ไม่ผ่าน แก้ error ด้านบนก่อน commit (อย่าใช้ --no-verify)"
+  exit 1
+}

@@ -1,0 +1,30 @@
+types:
+  # เอกสารบริษัทใช้ชนิด source ของ core โดยเพิ่ม doc_type · company และ period บังคับด้วย lint_rules.py
+  source:
+    enums:
+      doc_type: ["56-1", "10-K", "10-Q", "MD&A", shareholder-letter]
+  company:
+    folder: companies
+    required: [ticker, name, exchange]
+    recommended: [summary]
+    orphan_ok: true
+    stale_after_days: 200
+  hypothesis:
+    folder: hypotheses
+    required: [id, status, source_papers, signal, universe, in_sample, out_of_sample, expected_sign, kill_criteria]
+    recommended: [summary, project]
+    orphan_ok: true
+    enums:
+      status: [idea, preregistered, testing, promoted, rejected]
+      expected_sign: [positive, negative, ""]
+  experiment:
+    folder: experiments
+    required: [id, hypothesis, trial_no, code_ref, costs_bps, sample, known_biases, reviewer_verdict]
+    enums:
+      sample: [in_sample, out_of_sample]
+      reviewer_verdict: [pending, pass, fail]
+  factor:
+    folder: factors
+    required: [id, hypothesis, definition, evidence]
+    recommended: [summary]
+    orphan_ok: true

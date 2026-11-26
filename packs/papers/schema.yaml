@@ -1,0 +1,8 @@
+types:
+  paper:
+    folder: papers
+    required: [citekey, title, authors, year, status]
+    recommended: [summary]
+    enums:
+      status: [queued, ingested, reviewed]
+      verified_against: [fulltext, working_paper, abstract, ""]

@@ -1,0 +1,8 @@
+#!/bin/sh
+# หลัง git merge / git pull (เช่น ดึงอัปเดตจาก upstream): skill และ index ต้องตรงกับต้นฉบับชุดใหม่
+cd "$(git rev-parse --show-toplevel)" || exit 0
+sh scripts/py scripts/sync_skills.py | grep -E "^(WROTE|REMOVED|SKIP)" || true
+sh scripts/py scripts/build_index.py | grep -E "^WROTE" || true
+if [ -n "$(git status --porcelain -- .claude .agents AGENTS.packs.md index.md)" ]; then
+  echo "post-merge: ไฟล์ generated เปลี่ยนตามต้นฉบับใหม่ ตรวจด้วย git status แล้ว commit"
+fi

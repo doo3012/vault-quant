@@ -1,0 +1,15 @@
+types:
+  eval:
+    folder: evals
+    required: [id, project, question, dataset, metric, status, run_no]
+    recommended: [summary, model]
+    orphan_ok: true
+    enums:
+      status: [planned, running, done, invalid]
+  decision:
+    folder: decisions
+    required: [id, title, status, decided]
+    recommended: [summary, project]
+    orphan_ok: true
+    enums:
+      status: [proposed, accepted, superseded, rejected]

@@ -1,0 +1,37 @@
+# ชนิดโน้ตกลางที่ทุก vault มี  ·  pack และ local/schema.yaml เพิ่มชนิดใหม่ หรือเพิ่ม required / ค่า enum ให้ชนิดเดิมได้
+# folder            โฟลเดอร์ที่เก็บ (1 โฟลเดอร์ต่อ 1 ชนิด ไม่มีโฟลเดอร์ย่อย)
+# required          field ที่ต้องมี (ขาด = error)
+# recommended       field ที่ควรมี (ขาด = warning)
+# enums             ค่าที่อนุญาตของ field
+# orphan_ok         true = ไม่เตือนเมื่อไม่มีโน้ตอื่นลิงก์มาหา
+# stale_after_days  เตือนเมื่อ field `as_of` เก่ากว่ากี่วัน
+#
+# field เสริมที่ใช้ได้กับทุกชนิด: summary (หนึ่งบรรทัด ใช้สร้าง index.md) · project (ชื่อไฟล์ใน projects/)
+# · model (โมเดลที่เขียนโน้ต) · as_of (วันที่ข้อมูลในโน้ตเป็นจริงล่าสุด)
+types:
+  source:
+    folder: sources
+    required: [id, title, doc_type, published, url, status]
+    recommended: [summary]
+    enums:
+      status: [queued, ingested, reviewed]
+      doc_type: [article, web, docs, book, report, transcript, video, podcast, other]
+  concept:
+    folder: concepts
+    required: [title]
+    recommended: [summary]
+  article:
+    folder: articles
+    required: [title, about, basis, status]
+    recommended: [summary]
+    orphan_ok: true
+    enums:
+      status: [draft, reviewed]
+      basis: [fulltext, working_paper, abstract, vault]
+  project:
+    folder: projects
+    required: [title, status]
+    recommended: [summary]
+    orphan_ok: true
+    enums:
+      status: [active, paused, done]

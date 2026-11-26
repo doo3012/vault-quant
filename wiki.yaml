@@ -1,0 +1,10 @@
+# ไฟล์ตั้งค่าของ vault นี้ (ไฟล์เดียวของ base ที่ vault ควรแก้)
+# แก้แล้วรัน: sh scripts/setup.sh   (หรือ python scripts/sync_skills.py)
+
+name: llm-wiki-base        # ชื่อ vault เช่น vault-quant
+
+# pack ที่เปิดใช้ ดูรายการใน packs/   เช่น [papers, quant] หรือ [papers, ai-engineering]
+packs: []
+
+# ภาษาที่ใช้เขียนโน้ต (ศัพท์เทคนิคคงเป็นภาษาอังกฤษ)
+language: th

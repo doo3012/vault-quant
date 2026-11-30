@@ -1,0 +1,43 @@
+---
+type: concept
+title: "Cointegration และการทดสอบ stationarity ของ spread"
+summary: "cointegration คือ linear combination ของ series ที่ non-stationary ที่ได้ผลเป็น stationary · ทดสอบด้วย ADF (spread เดียว) หรือ Johansen (หลาย series) ก่อนใช้ spread เทรด"
+aliases: ["co-integration", "ADF test", "Augmented Dickey-Fuller", "Johansen test", "stationarity", "stationary process"]
+model: "claude-opus-5-5"
+tags: [concept]
+created: 2026-11-30
+---
+
+# Cointegration และการทดสอบ stationarity ของ spread
+
+## นิยาม
+series ที่ไม่ stationary หลายตัวมี cointegration เมื่อมี linear combination ที่ stationary (ค่าเฉลี่ย ความแปรปรวน autocorrelation คงที่ตามเวลา)
+([[marupanthorn-statistical-arbitrage-2025]] p. 6, 18)
+
+## ทำไมสำคัญ
+spread ที่ใช้เทรด StatArb ต้อง stationary จึงจะมีค่าเฉลี่ยให้กลับไปหา ถ้าไม่ผ่านการทดสอบ สัญญาณเข้าออกตามค่าเฉลี่ยก็ไม่มีฐาน ([[marupanthorn-statistical-arbitrage-2025]] p. 12, 16)
+
+## สิ่งที่เรารู้ตอนนี้
+- stationarity มีสองระดับ: strict (การแจกแจงร่วมไม่เปลี่ยน) และ weak (ค่าเฉลี่ยและความแปรปรวนคงที่ covariance ขึ้นกับ lag เท่านั้น)
+  ([[marupanthorn-statistical-arbitrage-2025]] p. 6)
+- ADF ทดสอบ spread หนึ่งเส้น: H0 มี unit root · ถ้า statistic ต่ำกว่า critical value ให้ปฏิเสธ H0 ว่า stationary
+  ([[marupanthorn-statistical-arbitrage-2025]] p. 16)
+- Johansen trace test ทดสอบหลาย series พร้อมกัน: H0 มี cointegration ไม่เกิน r ความสัมพันธ์ ([[marupanthorn-statistical-arbitrage-2025]] p. 18)
+- Johansen ไม่ให้ p-value โดยตรง ผู้บรรยายเสนอประมาณจากระยะห่าง statistic กับ critical value และยอมรับว่าเป็น heuristic สำหรับกรองคู่จำนวนมาก
+  ([[marupanthorn-statistical-arbitrage-2025]] p. 19 interpretation ผู้เขียน)
+- Shapiro–Wilk ใช้ตรวจว่า spread แจกแจงปกติหรือไม่ เพื่อรองรับการตั้ง threshold เป็นจำนวน standard deviation
+  ([[marupanthorn-statistical-arbitrage-2025]] p. 17)
+
+## หลักฐาน
+| source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
+|---|---|---|---|
+| [[marupanthorn-statistical-arbitrage-2025]] | เพิ่ม | นิยาม stationarity และ hypothesis ของ ADF, Johansen, Shapiro–Wilk | p. 6, 16–19 |
+
+## ข้อมูลที่ขัดกัน
+(ยังไม่มี)
+
+## คำถามที่ยังเปิด
+- กรองคู่จำนวนมากด้วย heuristic p-value (p. 19) ทำให้เกิด multiple testing แค่ไหน และควรนับเป็น trial อย่างไรตามกติกาของ pack quant (interpretation เรา)
+
+## เกี่ยวข้องกับ
+- [[statistical-arbitrage]] · [[mean-reversion]]

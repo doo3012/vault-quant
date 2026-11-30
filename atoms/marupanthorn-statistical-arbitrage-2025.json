@@ -1,0 +1,24 @@
+{ "source": "marupanthorn-statistical-arbitrage-2025", "made_by": "claude-opus-5-5 · 2026-11-30",
+  "atoms": [
+    { "claim": 1, "label": "นิยาม StatArb", "concepts": ["statistical-arbitrage"] },
+    { "claim": 2, "label": "spread ∑F_i(X_i)=ε stationary", "concepts": ["statistical-arbitrage", "cointegration"] },
+    { "claim": 3, "label": "AR(1) / OU mean reversion", "concepts": ["mean-reversion"] },
+    { "claim": 4, "label": "ADF · Johansen · Shapiro–Wilk", "concepts": ["cointegration"] },
+    { "claim": 5, "label": "p-value Johansen แบบ heuristic", "concepts": ["cointegration"] },
+    { "claim": 6, "label": "half-life ของ OU", "concepts": ["mean-reversion"] },
+    { "claim": 7, "label": "จำนวนครั้งตัดค่าเฉลี่ย AR(1)", "concepts": ["mean-reversion"] },
+    { "claim": 8, "label": "ตาราง 7 คู่ Y/X ของ StatArb", "concepts": ["statistical-arbitrage"] },
+    { "claim": 9, "label": "taxonomy 5 มิติ", "concepts": ["statistical-arbitrage"] },
+    { "claim": 10, "label": "crypto ง่ายสุด · US · forex", "concepts": ["statistical-arbitrage"] },
+    { "claim": 11, "label": "รายย่อยไม่ควรทำ latency arb", "concepts": ["statistical-arbitrage"] },
+    { "claim": 12, "label": "cash-and-carry ตาม cost-of-carry", "concepts": ["statistical-arbitrage"] },
+    { "claim": 13, "label": "funding rate arb delta-neutral", "concepts": ["statistical-arbitrage"] },
+    { "claim": 14, "label": "ทิศ crack spread ขัดกัน p.67/68", "concepts": ["statistical-arbitrage"] },
+    { "claim": 15, "label": "สูตร p.55 น่าจะพิมพ์ผิด", "concepts": ["statistical-arbitrage"] }
+  ],
+  "edges": [
+    { "from": 2, "to": 1, "rel": "explains", "reason": "สูตร spread ใน p.11–12 คือรูปคณิตศาสตร์ของนิยามใน p.10" },
+    { "from": 4, "to": 2, "rel": "supports", "reason": "การทดสอบใน p.16–18 คือวิธีตรวจว่า ε ใน p.12 stationary จริง" },
+    { "from": 6, "to": 3, "rel": "explains", "reason": "half-life ใน p.21 คำนวณจากรูป AR(1)/OU ที่นิยามใน p.8" },
+    { "from": 15, "to": 12, "rel": "questions", "reason": "สูตรหลังแทนค่าใน p.55 ไม่ตรงกับสูตรกำไรใน p.57" }
+  ] }

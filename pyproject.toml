@@ -4,7 +4,9 @@
 name = "llm-wiki-base"
 version = "0.1.0"
 description = "Base for LLM wiki vaults: core rules, schema-driven lint, skills and domain packs"
-requires-python = ">=3.11"
+# เพดาน <3.15: dependency บางตัว (เช่น onnxruntime ที่ markitdown ใช้) ยังไม่มี wheel ของ Python รุ่นใหม่กว่า
+# uv เลือกรุ่นตาม .python-version (3.13) และดาวน์โหลดให้เองถ้าเครื่องยังไม่มี
+requires-python = ">=3.11,<3.15"
 dependencies = [
     "pyyaml>=6.0",
     "pymupdf>=1.24",

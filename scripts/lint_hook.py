@@ -36,7 +36,7 @@ def main() -> int:
         from wiki_lint import lint
     except ImportError as exc:
         # Exit 1 is shown to the user without blocking: a lint that cannot run must not be silent.
-        print(f"wiki_lint hook: import ไม่ได้ ({exc}) รัน sh scripts/setup.sh ก่อน", file=sys.stderr)
+        print(f"wiki_lint hook: import ไม่ได้ ({exc}) รัน sh scripts/setup.sh ก่อน (ต้องมี uv)", file=sys.stderr)
         return 1
 
     # Keep the map current for the next read: index.md is derived from the frontmatter just written.

@@ -14,3 +14,4 @@
 - 2026-11-30 · hypothesis · [[H-001]], [[H-002]] · สร้างโปรเจกต์ [[statarb-research]] (code_repo: doo3012/statistical-arbitrage) · hypothesis ใหม่ 2 ข้อ status: idea · model: claude-opus-5-5
 - 2026-11-30 · ingest-paper · [[mikolov-2013-word2vec]] · basis: working_paper (arXiv v3) · article: [[mikolov-2013-word2vec-explained]] · concepts: [[asset-embeddings]] · หมายเหตุใน [[H-002]] · reading-list ✅ 📄 📖 · model: claude-opus-5-5
 - 2026-11-30 · ingest-paper · [[mikolov-2013-phrases]] · basis: fulltext (NIPS 2013 proceedings) · article: [[mikolov-2013-phrases-explained]] · concepts: [[asset-embeddings]] · หมายเหตุใน [[H-002]] · reading-list ✅ 📄 📖 · model: claude-opus-5-5
+- 2026-11-30 · ingest-paper · [[gabaix-2025-asset-embeddings]] · basis: working_paper (NBER w33651) · article: [[gabaix-2025-asset-embeddings-explained]] · concepts: [[asset-embeddings]], [[look-ahead-bias]] · หมายเหตุใน [[H-002]] · reading-list ✅ 📄 📖 · model: claude-opus-5-5

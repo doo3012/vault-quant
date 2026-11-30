@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 17 โน้ต
+vault: **vault-quant** · 19 โน้ต
 
 ## sources (3)
 
@@ -12,14 +12,15 @@ vault: **vault-quant** · 17 โน้ต
 
 ## concepts (5)
 
-- [[asset-embeddings]] — แทนหุ้นแต่ละตัวด้วยเวกเตอร์ที่เรียนจากการถือร่วมกันในพอร์ตสถาบัน (13F) แล้วใช้ cosine similarity เลือกคู่หุ้นสำหรับ StatArb · ใช้เลือกคู่ ไม่ได้พยากรณ์ราคา
+- [[asset-embeddings]] — แทนหุ้นแต่ละตัวด้วยเวกเตอร์ที่เรียนจากพอร์ตของนักลงทุนสถาบัน (13F / holdings ระดับกองทุน) · อธิบาย valuation และ comovement ได้ดีตาม Gabaix et al. แต่ยังไม่มีหลักฐานว่าใช้เลือกคู่ pairs trading แล้วทำกำไร
 - [[cointegration]] — cointegration คือ linear combination ของ series ที่ non-stationary ที่ได้ผลเป็น stationary · ทดสอบด้วย ADF (spread เดียว) หรือ Johansen (หลาย series) ก่อนใช้ spread เทรด
 - [[look-ahead-bias]] — การใช้ข้อมูลที่ยังไม่มีให้ใช้ ณ เวลาตัดสินใจ ทำให้ backtest ดีเกินจริง · กันได้ด้วยการเลื่อน position หนึ่งงวดและใช้วันที่ข้อมูลเผยแพร่จริง (เช่น 13F ยื่นภายใน 45 วัน)
 - [[mean-reversion]] — process ที่ดึงกลับสู่ค่าเฉลี่ย · รูป AR(1) / Ornstein–Uhlenbeck · วัดความเร็วด้วย half-life และจำนวนครั้งที่ตัดค่าเฉลี่ย
 - [[statistical-arbitrage]] — StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน
 
-## articles (4)
+## articles (5)
 
+- [[gabaix-2025-asset-embeddings-explained]] — บทความอ่านเข้าใจ: ทำไม holdings จึงเป็นข้อมูลที่ดีสำหรับแทนบริษัท วิธีประมาณ embedding สามแบบ ผลบน benchmark สามตัว และทำไมผลนี้ยังไม่ใช่หลักฐานว่าเลือกคู่ pairs trading ได้ดี (status: draft)
 - [[marupanthorn-statistical-arbitrage-2025-explained]] — บทความอ่านเข้าใจ: StatArb ตามสไลด์นี้คือการสร้าง spread ที่ stationary ตรวจด้วยสถิติ 5 ตัว แล้วใช้กับ 4 กรณีศึกษา พร้อมจุดที่สไลด์พิมพ์ผิดหรือขัดกันเอง (status: draft)
 - [[mikolov-2013-phrases-explained]] — บทความอ่านเข้าใจ: เทคนิคสามอย่างที่ทำให้ Word2Vec เร็วและแม่นขึ้น ผลเทียบ NEG กับ hierarchical softmax ที่กลับด้านระหว่างคำกับ phrase และความหมายต่อการใช้กับพอร์ต 13F (status: draft)
 - [[mikolov-2013-word2vec-explained]] — บทความอ่านเข้าใจ: CBOW กับ Skip-gram คืออะไร ทำไมเร็วกว่าโมเดลก่อนหน้า วัดผลอย่างไร และต่างจากการนำไปใช้กับพอร์ต 13F ของ PopQuants ตรงไหน (status: draft)
@@ -29,8 +30,9 @@ vault: **vault-quant** · 17 โน้ต
 
 - [[statarb-research]] — วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่ (embedding จากการถือหุ้นร่วม vs baseline) โดยวัดผลสุทธิหลังต้นทุนแบบ out-of-sample (status: active)
 
-## papers (2)
+## papers (3)
 
+- [[gabaix-2025-asset-embeddings]] — เสนอ asset embeddings จาก holdings ของกองทุน (PCA/recommender, Word2Vec, BERT) · อธิบาย relative valuation ได้ดีกว่า firm characteristics มาก แต่ comovement ต้องใช้มิติสูงจึงชนะ FF5+momentum · ไม่มีการทดสอบกลยุทธ์เทรดหรือ expected returns (status: ingested)
 - [[mikolov-2013-phrases]] — ต่อยอด Skip-gram ด้วย negative sampling, subsampling คำที่พบบ่อย และการเรียน phrase · NEG ชนะ hierarchical softmax ใน word analogy แต่ HS + subsampling ดีที่สุดใน phrase analogy · ผู้เขียนเตือนว่า hyperparameter ที่ดีที่สุดขึ้นกับงาน (status: ingested)
 - [[mikolov-2013-word2vec]] — paper ต้นทางของ Word2Vec: เสนอ CBOW และ Skip-gram ที่ตัด hidden layer ออกจึงฝึกบนข้อมูลหลายพันล้านคำได้ถูกกว่า NNLM · Skip-gram ดีที่สุดด้าน semantic · ฉบับนี้ใช้ hierarchical softmax ไม่มี negative sampling (status: ingested)
 

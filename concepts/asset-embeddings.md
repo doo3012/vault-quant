@@ -1,7 +1,7 @@
 ---
 type: concept
 title: "Asset embeddings จากข้อมูลการถือหุ้น (13F + Word2Vec)"
-summary: "แทนหุ้นแต่ละตัวด้วยเวกเตอร์ที่เรียนจากการถือร่วมกันในพอร์ตสถาบัน (13F) แล้วใช้ cosine similarity เลือกคู่หุ้นสำหรับ StatArb · ใช้เลือกคู่ ไม่ได้พยากรณ์ราคา"
+summary: "แทนหุ้นแต่ละตัวด้วยเวกเตอร์ที่เรียนจากพอร์ตของนักลงทุนสถาบัน (13F / holdings ระดับกองทุน) · อธิบาย valuation และ comovement ได้ดีตาม Gabaix et al. แต่ยังไม่มีหลักฐานว่าใช้เลือกคู่ pairs trading แล้วทำกำไร"
 aliases: ["Word2Vec", "13F", "Form 13F", "stock embeddings", "co-holdings", "cosine similarity", "mutual top-K"]
 model: "claude-opus-5-5"
 tags: [concept]
@@ -32,6 +32,14 @@ created: 2026-11-30
 - ยังไม่มีหลักฐานใน vault ว่าการเลือกคู่ด้วยวิธีนี้ดีกว่า baseline เพราะผลที่มีเป็นช่วงเดียวไม่มี out-of-sample
   ([[popquants-statistical-arbitrage-workshop-2026]] p. 82, 97 interpretation เรา)
 
+### หลักฐานเชิงวิชาการจากข้อมูล holdings
+- งานวิชาการที่ใช้ embedding จาก holdings โดยตรง: [[gabaix-2025-asset-embeddings]] ใช้ holdings ระดับกองทุน 2005.Q1–2022.Q4 เทียบ recommender system (PCA), Word2Vec และ BERT (WP p. 9–17, 22)
+- embeddings อธิบาย relative valuation ได้ดีกว่า firm characteristics มาก (4 มิติเกิน 50% เทียบ 15%) แต่บน return comovement ต้องใช้มิติสูงจึงแซง Fama-French 5 + momentum (7.2% เทียบ 5.3%) ([[gabaix-2025-asset-embeddings]] WP p. 4, 26, 30–31)
+- วิธีที่ดีที่สุดขึ้นกับงาน: recommender system ดีกว่าบน valuation และ comovement ส่วน Word2Vec / BERT ดีกว่าบนการทายหุ้นในพอร์ต ([[gabaix-2025-asset-embeddings]] WP p. 4) สอดคล้องกับข้อสรุปเรื่อง hyperparameter ใน [[mikolov-2013-phrases]] p. 8
+- holdings ระดับกองทุนให้ผลดีกว่า 13F ระดับสถาบัน ([[gabaix-2025-asset-embeddings]] WP p. 22 เชิงอรรถ 9) ส่วน PopQuants ใช้ 13F ระดับผู้ยื่น ([[popquants-statistical-arbitrage-workshop-2026]] p. 65)
+- paper ใช้ Word2Vec แบบ CBOW เรียงตามน้ำหนักพอร์ต ส่วน PopQuants ใช้ Skip-gram เรียงตาม Active Tilt ซึ่ง paper ระบุว่าเป็นทางเลือกได้ ([[gabaix-2025-asset-embeddings]] WP p. 10, 12 เชิงอรรถ 2–3)
+- ยังไม่มีงานใน vault ที่ทดสอบว่าคู่หุ้นที่เลือกจาก embedding ทำกำไรใน pairs trading ได้ [[gabaix-2025-asset-embeddings]] วัดแค่ valuation, comovement และการทายพอร์ต (WP p. 18–21 interpretation เรา)
+
 ### วิธีต้นทางของ Word2Vec
 - Word2Vec มาจากสองสถาปัตยกรรมใน [[mikolov-2013-word2vec]]: CBOW เดาคำกลางจากค่าเฉลี่ยของคำรอบข้าง (ลำดับในบริบทไม่มีผล) และ Skip-gram เดาคำรอบข้างจากคำกลาง ([[mikolov-2013-word2vec]] p. 4–5)
 - Skip-gram สุ่มระยะบริบทระหว่าง 1 ถึง C ทำให้คำไกลถูกใช้ฝึกน้อยกว่าคำใกล้ ([[mikolov-2013-word2vec]] p. 4–5) · ถ้าใช้กับพอร์ต ลำดับที่เรียงหุ้นจึงมีผล สอดคล้องกับข้อเตือนของ PopQuants
@@ -51,6 +59,7 @@ created: 2026-11-30
 | [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | pipeline 13F → Word2Vec → cosine → mutual top-K พร้อมพารามิเตอร์ที่ใช้ และผล backtest ปี 2026 หนึ่งช่วง | p. 63–98 |
 | [[mikolov-2013-word2vec]] | เพิ่ม | วิธีต้นทาง: CBOW / Skip-gram, hierarchical softmax, วัดด้วยคำถามเปรียบเทียบคำ · Skip-gram ดีที่สุดด้าน semantic | p. 3–7 |
 | [[popquants-13f-word2vec-strategy3-2026]] | ยืนยัน | Word2Vec เลือกคู่เท่านั้น การตัดสิน long/short มาจาก z-score + vote · universe สอน 4 หุ้น | p. 8, 13, 18 |
+| [[gabaix-2025-asset-embeddings]] | เพิ่ม | งานวิชาการแรกที่ใช้ holdings สร้าง embedding และเทียบกับ characteristics บน benchmark 3 ตัว · ไม่มีการทดสอบกลยุทธ์เทรด | WP p. 2–33 |
 | [[mikolov-2013-phrases]] | เพิ่ม | negative sampling, subsampling, phrase · วิธีที่ดีที่สุดขึ้นกับงาน · ข้อมูลมากขึ้นผลดีขึ้น | p. 3–8 |
 
 ## ข้อมูลที่ขัดกัน
@@ -61,6 +70,7 @@ created: 2026-11-30
 - negative sampling ทำงานอย่างไร และต่างจาก hierarchical softmax ใน [[mikolov-2013-word2vec]] แค่ไหน ต้อง ingest paper NIPS 2013 (มีไฟล์ใน `raw/pdf/mikolov-2013-phrases.pdf`)
   (ตอบแล้ว 2026-11-30 จาก [[mikolov-2013-phrases]] p. 3–6 ดู "สิ่งที่เรารู้ตอนนี้")
 - workshop ใช้ subsampling (`sample`) หรือไม่ และหุ้นที่เกือบทุกกองทุนถือทำให้เวกเตอร์ของหุ้นอื่นด้อยลงเหมือนคำว่า "the" หรือไม่
+- ใช้ embedding แบบ RS-L-Min (ดีที่สุดบน comovement ใน [[gabaix-2025-asset-embeddings]] WP p. 30–31) เลือกคู่จะได้คู่ที่ mean revert ดีกว่า Word2Vec หรือไม่
 - เทียบกับ baseline ที่ง่ายกว่า เช่น co-holdings matrix หรือ GICS ได้ผลต่างกันหรือไม่
 
 ## เกี่ยวข้องกับ

@@ -26,10 +26,14 @@ backtest ใช้ข้อมูลที่ ณ เวลาตัดสิน
 - ความล่าช้าในการเทรดมีผลมาก: สไลด์รายงานว่าในบทความ Triangulated alpha ลดลงราวครึ่งหนึ่งเมื่อเลื่อนการเทรดไปหนึ่งวัน (เราอ้างผ่านสไลด์ ยังไม่ได้อ่านบทความ)
   ([[popquants-statistical-arbitrage-workshop-2026]] p. 36 (OCR: claude-opus-5-5))
 
+- text embeddings จากโมเดล AI สำเร็จรูป (Cohere, OpenAI) เป็น snapshot ปัจจุบัน จึงใช้ backtest ย้อนหลังไม่ได้เพราะมี look-ahead bias · [[gabaix-2025-asset-embeddings]] จึงทดสอบได้แค่ไตรมาสสุดท้าย (WP p. 24)
+  ตรงกับกติกาข้อ 5 ของ pack quant เรื่องห้ามใช้ LLM ให้คะแนนข้อมูลในอดีต
+
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
 |---|---|---|---|
 | [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | lag หนึ่งวันระหว่างสัญญาณกับ position · ใช้ 13F หลัง quarter-end + 46 วัน · alpha ลดเมื่อเทรดช้าหนึ่งวัน | p. 27, 36, 61, 79, 95 |
+| [[gabaix-2025-asset-embeddings]] | เพิ่ม | text embeddings สำเร็จรูปมี look-ahead จึง backtest ย้อนหลังไม่ได้ | WP p. 24 |
 | [[popquants-13f-word2vec-strategy3-2026]] | ยืนยัน | shift(1) ทั้ง rolling mean/SD และ target ก่อนคูณผลตอบแทนวัน t+1 | p. 17 |
 
 ## ข้อมูลที่ขัดกัน

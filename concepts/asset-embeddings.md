@@ -32,10 +32,20 @@ created: 2026-11-30
 - ยังไม่มีหลักฐานใน vault ว่าการเลือกคู่ด้วยวิธีนี้ดีกว่า baseline เพราะผลที่มีเป็นช่วงเดียวไม่มี out-of-sample
   ([[popquants-statistical-arbitrage-workshop-2026]] p. 82, 97 interpretation เรา)
 
+### วิธีต้นทางของ Word2Vec
+- Word2Vec มาจากสองสถาปัตยกรรมใน [[mikolov-2013-word2vec]]: CBOW เดาคำกลางจากค่าเฉลี่ยของคำรอบข้าง (ลำดับในบริบทไม่มีผล) และ Skip-gram เดาคำรอบข้างจากคำกลาง ([[mikolov-2013-word2vec]] p. 4–5)
+- Skip-gram สุ่มระยะบริบทระหว่าง 1 ถึง C ทำให้คำไกลถูกใช้ฝึกน้อยกว่าคำใกล้ ([[mikolov-2013-word2vec]] p. 4–5) · ถ้าใช้กับพอร์ต ลำดับที่เรียงหุ้นจึงมีผล สอดคล้องกับข้อเตือนของ PopQuants
+  ([[mikolov-2013-word2vec]] p. 4–5 · [[popquants-statistical-arbitrage-workshop-2026]] p. 78 interpretation เรา)
+- ฉบับต้นทางใช้ hierarchical softmax ส่วน negative sampling ที่ workshop ตั้ง `negative=6` มาจากงานต่อยอดที่ยังไม่ได้ ingest ([[mikolov-2013-word2vec]] p. 3, 11 · [[popquants-statistical-arbitrage-workshop-2026]] p. 77)
+- คุณภาพเวกเตอร์ขึ้นกับขนาดข้อมูลและมิติพร้อมกัน paper ใช้ข้อมูลหลายร้อยล้านถึงหลายพันล้านคำ ([[mikolov-2013-word2vec]] p. 6–7 Table 2) ส่วน 13F ใน workshop มีคำศัพท์ไม่เกิน 3,000 CUSIP
+  ([[popquants-statistical-arbitrage-workshop-2026]] p. 71) ยังไม่มีหลักฐานว่าข้อมูลขนาดนี้พอ (interpretation เรา)
+- paper วัดผลด้วยงานภาษาเท่านั้น ไม่มีการทดสอบกับข้อมูลที่ไม่ใช่ข้อความ ([[mikolov-2013-word2vec]] p. 5–10)
+
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
 |---|---|---|---|
 | [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | pipeline 13F → Word2Vec → cosine → mutual top-K พร้อมพารามิเตอร์ที่ใช้ และผล backtest ปี 2026 หนึ่งช่วง | p. 63–98 |
+| [[mikolov-2013-word2vec]] | เพิ่ม | วิธีต้นทาง: CBOW / Skip-gram, hierarchical softmax, วัดด้วยคำถามเปรียบเทียบคำ · Skip-gram ดีที่สุดด้าน semantic | p. 3–7 |
 | [[popquants-13f-word2vec-strategy3-2026]] | ยืนยัน | Word2Vec เลือกคู่เท่านั้น การตัดสิน long/short มาจาก z-score + vote · universe สอน 4 หุ้น | p. 8, 13, 18 |
 
 ## ข้อมูลที่ขัดกัน
@@ -43,6 +53,7 @@ created: 2026-11-30
 
 ## คำถามที่ยังเปิด
 - ถ้าสลับลำดับหุ้นในพอร์ต หรือเปลี่ยน seed คู่ที่ได้เปลี่ยนไปแค่ไหน (ผู้สอนเสนอไว้ p. 78)
+- negative sampling ทำงานอย่างไร และต่างจาก hierarchical softmax ใน [[mikolov-2013-word2vec]] แค่ไหน ต้อง ingest paper NIPS 2013 (มีไฟล์ใน `raw/pdf/mikolov-2013-phrases.pdf`)
 - เทียบกับ baseline ที่ง่ายกว่า เช่น co-holdings matrix หรือ GICS ได้ผลต่างกันหรือไม่
 
 ## เกี่ยวข้องกับ

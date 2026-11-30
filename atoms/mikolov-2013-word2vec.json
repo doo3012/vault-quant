@@ -1,0 +1,87 @@
+{
+ "source": "mikolov-2013-word2vec",
+ "made_by": "claude-opus-5-5 · 2026-11-30",
+ "atoms": [
+  {
+   "claim": 3,
+   "label": "CBOW: เดาคำกลาง ไม่สนลำดับ",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 4,
+   "label": "Skip-gram: คำไกลน้ำหนักน้อย",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "hierarchical softmax ไม่มี NEG",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 7,
+   "label": "Skip-gram ดีสุดด้าน semantic",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "ต้องเพิ่มข้อมูลและมิติพร้อมกัน",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "วัดผลด้วยงานภาษาเท่านั้น",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 15,
+   "label": "ลำดับหุ้นมีผลกับ Skip-gram",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 4,
+   "to": "popquants-statistical-arbitrage-workshop-2026#9",
+   "rel": "explains",
+   "reason": "Skip-gram (sg=1) ที่ workshop ใช้มาจาก paper นี้ และ paper อธิบายว่าบริบทขึ้นกับระยะห่างในลำดับ"
+  },
+  {
+   "from": 5,
+   "to": "popquants-statistical-arbitrage-workshop-2026#9",
+   "rel": "differs",
+   "reason": "paper ใช้ hierarchical softmax ส่วน workshop ตั้ง negative=6 ซึ่งมาจากงานต่อยอด"
+  },
+  {
+   "from": 15,
+   "to": "popquants-statistical-arbitrage-workshop-2026#14",
+   "rel": "supports",
+   "reason": "กลไกสุ่มระยะบริบทของ Skip-gram รองรับข้อเตือนของผู้สอนว่าผลขึ้นกับวิธีเรียงหุ้น"
+  },
+  {
+   "from": 14,
+   "to": "H-002",
+   "rel": "questions",
+   "reason": "paper ไม่มีหลักฐานกับข้อมูลที่ไม่ใช่ข้อความ H-002 ต้องทดสอบเอง"
+  },
+  {
+   "from": 8,
+   "to": "H-002",
+   "rel": "questions",
+   "reason": "คุณภาพขึ้นกับขนาดข้อมูล ส่วนคำศัพท์ 13F ใน workshop ไม่เกิน 3,000 CUSIP"
+  }
+ ]
+}

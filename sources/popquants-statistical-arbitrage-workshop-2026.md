@@ -62,6 +62,7 @@ created: 2026-11-30
 - บทความ "Triangulated Statistical Arbitrage" ที่สไลด์อ้างคือ paper ใด ต้องตรวจด้วย `find-paper` ก่อนอ้างตรง (บทความเต็มใช้ 50 หุ้นตาม p. 60)
 - ต้นทุน 5 bps ต่อ turnover ครอบคลุม short borrow ของหุ้น US จริงแค่ไหน สไลด์บอกเองว่ายังไม่รวม (p. 61)
 - universe ของ Strategy 3 ในปี 2026 มีกี่หุ้น คู่ที่ผ่าน (claim 11) มีแค่หุ้น semiconductor equipment สามตัว สะท้อนว่า universe ถูกจำกัดไว้ก่อนหรือไม่
+  (เพิ่มเติม 2026-11-30: [[popquants-13f-word2vec-strategy3-2026]] p. 18 ระบุว่าโค้ดสอน Strategy 3 ใช้ universe 4 หุ้น แต่ไม่ได้ยืนยันว่าเป็นโค้ดที่ให้ผลใน p. 97)
 - ไฟล์อีกชิ้น `popquants_statistical_arbitrage_strategy3.pdf` น่าจะเป็นรายละเอียดของ Strategy 3 ยังไม่ได้ ingest
 
 ## เกี่ยวข้องกับ

@@ -38,6 +38,10 @@ created: 2026-11-30
   ([[popquants-statistical-arbitrage-workshop-2026]] p. 33–35, 58–60)
 - ต้นทุนกิน Sharpe มาก: สไลด์ PopQuants รายงานตัวเลขจากบทความ Triangulated ที่ Sharpe ลดลงเมื่อสมมติต้นทุน 2 และ 5 bps
   ([[popquants-statistical-arbitrage-workshop-2026]] p. 36, 39 ตัวเลขดู claim 6 ใน source note · เราอ้างผ่านสไลด์ ยังไม่ได้อ่านบทความ)
+- เกณฑ์ Depth ของระบบ vote ต่างกันตามแหล่ง: บทความ Triangulated ≥ 4 ตามที่ workshop สรุป ([[popquants-statistical-arbitrage-workshop-2026]] p. 35) · ต้นแบบ Strategy 2 ≥ 2 ([[popquants-statistical-arbitrage-workshop-2026]] p. 60) · โค้ดสอน Strategy 3 ≥ 1 ([[popquants-13f-word2vec-strategy3-2026]] p. 4, 12)
+  ทั้งสามใช้ Consistency > 0.5 เหมือนกัน · ทั้งสามเป็นระบบคนละตัว จึงยังไม่นับว่าขัดกัน
+- โค้ดสอน Strategy 3 ถือหุ้นแค่ long 1 ตัว short 1 ตัว (±50%) และ flat ถ้าไม่ครบสองฝั่ง ไม่มีโหมดฝั่งเดียว ([[popquants-13f-word2vec-strategy3-2026]] p. 5, 13–14)
+  ส่วนบทความ Triangulated ตามที่ workshop สรุปถือ 25 + 25 ตัว ([[popquants-statistical-arbitrage-workshop-2026]] p. 35)
 - source แรกที่มีผล backtest คือ workshop ของ PopQuants แต่เป็นตัวเลขที่ผู้สอนรายงาน ช่วงเดียว ไม่มี out-of-sample จึงยังไม่ใช่หลักฐานว่ามี edge
   ([[popquants-statistical-arbitrage-workshop-2026]] p. 53, 97 interpretation เรา)
 
@@ -46,6 +50,7 @@ created: 2026-11-30
 |---|---|---|---|
 | [[marupanthorn-statistical-arbitrage-2025]] | เพิ่ม | นิยาม สูตรทั่วไป taxonomy 5 มิติ และกรณีศึกษา 4 แบบ (ไม่มีผล backtest) | p. 10–12, 22–28, 44–71 |
 | [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | pairs → triangulated votes → เลือกคู่ด้วย 13F embeddings พร้อมผล backtest ที่ผู้สอนรายงาน | p. 47–98 |
+| [[popquants-13f-word2vec-strategy3-2026]] | เพิ่ม | กฎของโค้ดสอน Strategy 3: เฉลี่ย vote ไม่ถ่วงน้ำหนัก · Depth ≥ 1 · Consistency > 0.5 · long 1 short 1 หรือ flat · universe 4 หุ้น | p. 3–5, 12–14, 18 |
 | [[popquants-statistical-arbitrage-workshop-2026]] | แย้ง (บางส่วน) | ใช้ spread 1:1 ไม่มี hedge ratio และไม่ทดสอบ cointegration ต่างจากแนวของ Marupanthorn | p. 50 |
 
 ## ข้อมูลที่ขัดกัน

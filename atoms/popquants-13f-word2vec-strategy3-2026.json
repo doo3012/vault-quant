@@ -1,0 +1,143 @@
+{
+ "source": "popquants-13f-word2vec-strategy3-2026",
+ "made_by": "claude-opus-5-5 · 2026-11-30",
+ "atoms": [
+  {
+   "claim": 1,
+   "label": "vote = เทียบในคู่ ไม่ใช่ทายตลาด",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 2,
+   "label": "log spread + z 60 วัน",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 3,
+   "label": "Aggregate = ค่าเฉลี่ยไม่ถ่วง",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 4,
+   "label": "Consistency > 0.5 แบบเข้ม",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "Depth ≥ 1 ในโค้ดสอน",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 6,
+   "label": "long 1 + short 1 ที่ ±50%",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 7,
+   "label": "ไม่ครบสองฝั่ง → flat",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "สองขาไม่ต้องเป็นคู่เดียวกัน",
+   "concepts": [
+    "asset-embeddings",
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 9,
+   "label": "shift(1) + ต้นทุน 5 bps",
+   "concepts": [
+    "look-ahead-bias"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "ยังไม่รวม borrow/slippage",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 11,
+   "label": "dollar-neutral ≠ beta-neutral",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 12,
+   "label": "universe สอน 4 หุ้น",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 13,
+   "label": "ถือแค่ 2 หุ้น เสี่ยงรายตัว",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "ผล 2026 มาจาก 4 หุ้นหรือไม่?",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 5,
+   "to": "popquants-statistical-arbitrage-workshop-2026#5",
+   "rel": "differs",
+   "reason": "โค้ดสอนใช้ Depth ≥ 1 ส่วนบทความ Triangulated ตามที่ workshop สรุปใช้ Depth ≥ 4"
+  },
+  {
+   "from": 5,
+   "to": "popquants-statistical-arbitrage-workshop-2026#8",
+   "rel": "differs",
+   "reason": "Strategy 3 ใช้ Depth ≥ 1 ส่วนต้นแบบ Strategy 2 ใช้ Depth ≥ 2"
+  },
+  {
+   "from": 6,
+   "to": "popquants-statistical-arbitrage-workshop-2026#12",
+   "rel": "explains",
+   "reason": "อธิบายว่า Strategy 3 ถือ long 1 short 1 ตัวที่ ±50% ซึ่งเป็นกฎที่อยู่เบื้องหลังผลปี 2026"
+  },
+  {
+   "from": 9,
+   "to": "popquants-statistical-arbitrage-workshop-2026#10",
+   "rel": "supports",
+   "reason": "ยืนยัน lag หนึ่งวัน: ตัดสินใจวัน t รับผลวัน t+1"
+  },
+  {
+   "from": 14,
+   "to": "popquants-statistical-arbitrage-workshop-2026#12",
+   "rel": "questions",
+   "reason": "ถ้าใช้โค้ดสอนเดียวกัน ผลปี 2026 ของ Strategy 3 มาจาก universe แค่ 4 หุ้น"
+  },
+  {
+   "from": 13,
+   "to": 6,
+   "rel": "questions",
+   "reason": "ถือแค่สองหุ้นทำให้ผลขึ้นกับหุ้นรายตัว"
+  }
+ ]
+}

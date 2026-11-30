@@ -26,6 +26,9 @@ created: 2026-11-30
 - เลือกคู่ด้วย cosine similarity ในเวกเตอร์ต้นฉบับ (ไม่ใช่ระยะในภาพ PCA) และเก็บเฉพาะคู่ที่ต่างอยู่ใน top-K ของกันและกัน (mutual top-K)
   ([[popquants-statistical-arbitrage-workshop-2026]] p. 88–89)
 - ผู้สอนเตือนว่าพอร์ตไม่มีลำดับแบบประโยค ผลจึงขึ้นกับวิธีเรียงหุ้นและขนาด window ([[popquants-statistical-arbitrage-workshop-2026]] p. 78 interpretation ผู้เขียน)
+- Word2Vec ทำหน้าที่เลือกแค่ "ใครเทียบกับใคร" ส่วนการเลือก long / short มาจาก z-score และ vote และหุ้นที่ถูกเลือกสองฝั่งไม่จำเป็นต้องเป็นคู่ mutual top-K เดียวกัน
+  ([[popquants-13f-word2vec-strategy3-2026]] p. 8, 13, 18 · ยืนยัน [[popquants-statistical-arbitrage-workshop-2026]] p. 81)
+- โค้ดสอนของ Strategy 3 ใช้ universe 4 หุ้น ([[popquants-13f-word2vec-strategy3-2026]] p. 18) ยังไม่รู้ว่าผล backtest ปี 2026 ใน workshop มาจากโค้ดเดียวกันหรือไม่
 - ยังไม่มีหลักฐานใน vault ว่าการเลือกคู่ด้วยวิธีนี้ดีกว่า baseline เพราะผลที่มีเป็นช่วงเดียวไม่มี out-of-sample
   ([[popquants-statistical-arbitrage-workshop-2026]] p. 82, 97 interpretation เรา)
 
@@ -33,6 +36,7 @@ created: 2026-11-30
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
 |---|---|---|---|
 | [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | pipeline 13F → Word2Vec → cosine → mutual top-K พร้อมพารามิเตอร์ที่ใช้ และผล backtest ปี 2026 หนึ่งช่วง | p. 63–98 |
+| [[popquants-13f-word2vec-strategy3-2026]] | ยืนยัน | Word2Vec เลือกคู่เท่านั้น การตัดสิน long/short มาจาก z-score + vote · universe สอน 4 หุ้น | p. 8, 13, 18 |
 
 ## ข้อมูลที่ขัดกัน
 (ยังไม่มี)

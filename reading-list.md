@@ -20,3 +20,9 @@
 |---|---|---|
 | Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). *Efficient Estimation of Word Representations in Vector Space*. arXiv:1301.3781. | [DOI: 10.48550/arXiv.1301.3781](https://doi.org/10.48550/arXiv.1301.3781) · [arXiv:1301.3781](https://arxiv.org/pdf/1301.3781) | ✅ 📄 📖 [[mikolov-2013-word2vec]] · [[mikolov-2013-word2vec-explained]] (working paper: `raw/pdf/mikolov-2013-word2vec-wp.pdf` · 12 หน้า · ingest 2026-11-30) |
 | Mikolov, T., Sutskever, I., Chen, K., Corrado, G., & Dean, J. (2013). *Distributed Representations of Words and Phrases and their Compositionality*. NeurIPS 2013. | [DOI: 10.48550/arXiv.1310.4546](https://doi.org/10.48550/arXiv.1310.4546) · [NeurIPS 2013 PDF](https://proceedings.neurips.cc/paper_files/paper/2013/file/9aa42b31882ec039965f3c4923ce901b-Paper.pdf) · [arXiv:1310.4546](https://arxiv.org/pdf/1310.4546) | ✅ 📄 📖 [[mikolov-2013-phrases]] · [[mikolov-2013-phrases-explained]] (fulltext: `raw/pdf/mikolov-2013-phrases.pdf` · 9 หน้า pp. 3111–3119 · ingest 2026-11-30) |
+
+## Asset Pricing & Representation Learning
+
+| Paper | ที่มา | สถานะ |
+|---|---|---|
+| Gabaix, X., Koijen, R. S. J., Richmond, R., & Yogo, M. (2025). *Asset Embeddings*. NBER Working Paper No. 33651 (เวอร์ชันก่อนหน้า 2023: *Asset and Investor Embeddings*). | [NBER DOI: 10.3386/w33651](https://doi.org/10.3386/w33651) · [NBER PDF](https://www.nber.org/system/files/working_papers/w33651/w33651.pdf) · [SSRN 2025](https://doi.org/10.2139/ssrn.5212742) · [SSRN 2023](https://doi.org/10.2139/ssrn.4507511) | ✅ (working paper: `raw/pdf/gabaix-2025-asset-embeddings-wp.pdf` · 58 หน้า NBER WP 33651 ตรวจต้นฉบับแล้ว) |

@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 10 โน้ต
+vault: **vault-quant** · 13 โน้ต
 
 ## sources (3)
 
@@ -22,3 +22,12 @@ vault: **vault-quant** · 10 โน้ต
 
 - [[marupanthorn-statistical-arbitrage-2025-explained]] — บทความอ่านเข้าใจ: StatArb ตามสไลด์นี้คือการสร้าง spread ที่ stationary ตรวจด้วยสถิติ 5 ตัว แล้วใช้กับ 4 กรณีศึกษา พร้อมจุดที่สไลด์พิมพ์ผิดหรือขัดกันเอง (status: draft)
 - [[popquants-statistical-arbitrage-workshop-2026-explained]] — บทความอ่านเข้าใจ: workshop สร้าง StatArb สามขั้น (pairs → triangulated votes → 13F Word2Vec) เน้นเหตุผลทางเศรษฐกิจก่อนสถิติ แต่ผลที่แสดงยังไม่มี out-of-sample (status: draft)
+
+## projects (1)
+
+- [[statarb-research]] — วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่ (embedding จากการถือหุ้นร่วม vs baseline) โดยวัดผลสุทธิหลังต้นทุนแบบ out-of-sample (status: active)
+
+## hypotheses (2)
+
+- [[H-001]] — pairs trading ที่สร้าง spread ด้วย hedge ratio ที่ประมาณจากข้อมูล (Y − βX) ให้ผลสุทธิ out-of-sample ดีกว่า spread 1:1 หรือไม่ (status: idea · project: statarb-research)
+- [[H-002]] — เลือกคู่หุ้นด้วย embedding จากการถือหุ้นร่วมใน 13F (Word2Vec หรือวิธีคล้ายกัน) ให้ pairs ที่ผลสุทธิ out-of-sample ดีกว่าคู่จาก baseline ที่ง่ายกว่าหรือไม่ (status: idea · project: statarb-research)

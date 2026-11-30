@@ -39,12 +39,15 @@ packs: [papers, quant]
 ```
 
 ```bash
-sh scripts/setup.sh        # venv + dependency + git hooks + skill ของ pack ที่เปิด + index.md
+sh scripts/setup.sh        # .venv ด้วย uv + dependency ของ pack ที่เปิด + git hooks + skill + index.md
 git add -A && git commit -m "init vault-quant: packs papers, quant"
 git push -u origin main
 ```
 
 จากนั้นเปิด Obsidian ที่โฟลเดอร์นี้ และเปิด agent ที่ root ของ vault (เช่น `claude`) พิมพ์ `/` ต้องเห็น skill ของ core และของ pack ที่เปิด
+
+ต้องมี [uv](https://docs.astral.sh/uv/) (`brew install uv`) environment อยู่ที่ `.venv` กำหนดด้วย `pyproject.toml` และ `uv.lock`
+dependency ของแต่ละ pack เป็น extra ชื่อเดียวกับ pack รันสคริปต์ด้วย `uv run python scripts/<ชื่อ>.py`
 
 ## ดึงอัปเดตจากฐาน
 
@@ -53,6 +56,7 @@ git fetch upstream && git merge upstream/main
 ```
 
 post-merge hook สร้าง skill และ index ใหม่ให้ตรงกับต้นฉบับชุดใหม่ ถ้ามีไฟล์เปลี่ยนให้ commit ต่อ
+ถ้า `pyproject.toml` หรือ `uv.lock` เปลี่ยน ให้รัน `sh scripts/setup.sh` อีกครั้ง
 
 ## ใช้งานประจำวัน
 
@@ -83,7 +87,7 @@ skill ของ pack ดูใน `AGENTS.packs.md` หลังเปิด pac
 | `AGENTS.packs.md` | กติกาของ pack ที่เปิด + `local/AGENTS.md` (สร้างจากสคริปต์) |
 | `wiki.yaml` | ชื่อ vault, pack ที่เปิด, ภาษา |
 | `core/` | `schema.yaml` · `skills/` · `templates/` · `examples/` (ตัวอย่างรูปแบบ เนื้อหาสมมติ) · `ingest-common.md` |
-| `packs/<pack>/` | `schema.yaml` · `AGENTS.md` · `skills/` · `agents/` · `templates/` · `lint_rules.py` · `after-ingest.md` · `scripts/` · `requirements.txt` |
+| `packs/<pack>/` | `schema.yaml` · `AGENTS.md` · `skills/` · `agents/` · `templates/` · `lint_rules.py` · `after-ingest.md` · `scripts/` (dependency ของ pack เป็น extra ใน `pyproject.toml`) |
 | `local/` | ส่วนขยายของ vault (ดู `local/README.md`) |
 | `scripts/` | `wiki_lint.py` · `build_index.py` · `sync_skills.py` · `source_to_text.py` · `pdf_ocr.py` · `crop_figure.py` · `lint_hook.py` · `setup.sh` · `py` |
 | `.githooks/` | `pre-commit` (sync + index + lint) · `post-merge` (sync + index) |
@@ -98,7 +102,7 @@ skill ของ pack ดูใน `AGENTS.packs.md` หลังเปิด pac
 ต้นฉบับและผล OCR จึงมีชุดเดียว ตั้ง setup script ของ repo ใน Orca (Settings → Repository) เป็น `sh scripts/setup.sh`
 vault ควรมี workspace ที่เขียนได้ตัวเดียว (checkout หลักบน `main`) ตามกติกา "เขียนทีละตัว" · workspace อื่นใช้กับงานอ่านอย่างเดียว
 
-OCR ต้องมี Tesseract ในเครื่อง: macOS `brew install tesseract tesseract-lang` (ตัว `ocrmypdf` ติดตั้งผ่าน `requirements.txt`)
+OCR ต้องมี Tesseract ในเครื่อง: macOS `brew install tesseract tesseract-lang` (ตัว `ocrmypdf` ติดตั้งผ่าน `pyproject.toml`)
 
 ## ขยาย
 
@@ -109,8 +113,9 @@ OCR ต้องมี Tesseract ในเครื่อง: macOS `brew instal
 
 ```bash
 sh scripts/setup.sh
-python -m pytest scripts packs/quant/scripts      # packs/quant ต้องติดตั้ง packs/quant/requirements.txt ก่อน
-python scripts/sync_skills.py --check
+uv sync --all-extras                              # dependency ของทุก pack
+uv run pytest
+uv run python scripts/sync_skills.py --check
 ```
 
 ## เครดิตและ License

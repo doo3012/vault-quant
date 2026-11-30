@@ -42,7 +42,7 @@ vault นี้คือ wiki ที่ LLM เป็นผู้เขียน
 | โฟลเดอร์ของ pack | ดู `AGENTS.packs.md` | agent |
 | `index.md` | แผนที่ของ vault หนึ่งบรรทัดต่อโน้ต สร้างจาก `summary` ใน frontmatter | สคริปต์ |
 | `log.md` | บันทึกงานเรียงตามเวลา ต่อท้ายเท่านั้น | agent |
-| `core/` `packs/` `scripts/` | กติกา schema skill template และสคริปต์ของ base | repo ฐาน |
+| `core/` `packs/` `scripts/` `pyproject.toml` `uv.lock` | กติกา schema skill template สคริปต์ และ environment ของ base | repo ฐาน |
 | `local/` | ส่วนขยายของ vault นี้ | vault |
 
 โน้ตแต่ละชนิดอยู่ในโฟลเดอร์ของตัวเองโดยตรง ไม่มีโฟลเดอร์ย่อย ชื่อไฟล์ไม่ซ้ำกันทั้ง vault (wikilink อ้างด้วยชื่อไฟล์)
@@ -76,7 +76,9 @@ python scripts/wiki_lint.py       # ต้องไม่มี error
 git status --short                # ต้องไม่มีไฟล์จาก raw/
 ```
 pre-commit hook รันสามอย่างนี้ซ้ำให้ทุก agent (ติดตั้งด้วย `sh scripts/setup.sh`)
-ถ้าคำสั่ง `python` ไม่มีในเครื่อง ใช้ `sh scripts/py <สคริปต์>` แทน ซึ่งเลือก `.venv` ของ vault ให้เอง
+environment ของ vault อยู่ที่ `.venv` จัดการด้วย uv (`pyproject.toml` + `uv.lock`) คำสั่ง `python scripts/...` ใน skill ทุกตัว
+ให้รันเป็น `uv run python scripts/...` หรือ `sh scripts/py scripts/...` ถ้ายังไม่ได้ activate `.venv` ห้ามติดตั้ง package ด้วย pip ลงเครื่องโดยตรง
+ต้องการ package เพิ่มให้บอกผู้ใช้ (dependency ของ base แก้ที่ repo ฐาน)
 
 ## ภาษา
 เขียนตาม `language` ใน `wiki.yaml` (ค่าเริ่มต้นภาษาไทย) คงศัพท์เทคนิคเป็นภาษาอังกฤษ ไฟล์ทั้งหมดใช้ชื่อ kebab-case ภาษาอังกฤษ

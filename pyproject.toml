@@ -1,0 +1,33 @@
+# Python environment ของ vault จัดการด้วย uv: sh scripts/setup.sh (เรียก uv sync พร้อม extra ของ pack ใน wiki.yaml)
+# dependency ของแต่ละ pack เป็น extra ชื่อเดียวกับ pack · pack ใหม่ต้องเพิ่ม extra ของตัวเองที่นี่ (ว่างได้)
+[project]
+name = "llm-wiki-base"
+version = "0.1.0"
+description = "Base for LLM wiki vaults: core rules, schema-driven lint, skills and domain packs"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0",
+    "pymupdf>=1.24",
+    "ocrmypdf>=16.0",
+]
+
+[project.optional-dependencies]
+papers = ["pypdf>=5.0"]
+quant = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "yfinance>=1.7",
+    "pypdf>=5.0",
+    "markitdown[pdf]>=0.1.7",
+    "yt-dlp>=2026.8",
+]
+ai-engineering = []
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.uv]
+package = false          # vault ไม่ใช่ Python package ใช้ uv จัดการ environment อย่างเดียว
+
+[tool.pytest.ini_options]
+testpaths = ["scripts", "packs/quant/scripts"]

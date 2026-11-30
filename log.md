@@ -5,6 +5,8 @@
 
 - 2026-11-30 · ingest · [[marupanthorn-statistical-arbitrage-2025]] · concepts: [[statistical-arbitrage]], [[cointegration]], [[mean-reversion]] · article: [[marupanthorn-statistical-arbitrage-2025-explained]] · model: claude-opus-5-5
 - 2026-11-30 · find-paper · [[reading-list]] · ค้นและตรวจ metadata 7 paper ด้าน statistical arbitrage และ hedge ratio (Crossref + OpenAlex) · model: Gemini 4 Hydrogen
+- 2026-11-30 · find-paper · [[reading-list]] · ตรวจ metadata 2 paper หลักของ Word2Vec (Mikolov et al. 2013) ผ่าน arXiv + DataCite + OpenAlex · model: Gemini 4 Hydrogen
+- 2026-11-30 · find-paper · [[reading-list]] · ดาวน์โหลดและตรวจต้นฉบับ PDF ทั้ง 2 ฉบับของ Word2Vec ลง raw/pdf/ (ยังไม่ ingest) · model: Gemini 4 Hydrogen
 - 2026-11-30 · ingest · [[popquants-statistical-arbitrage-workshop-2026]] · concepts: [[statistical-arbitrage]], [[cointegration]], [[mean-reversion]], [[asset-embeddings]] (ใหม่), [[look-ahead-bias]] (ใหม่) · article: [[popquants-statistical-arbitrage-workshop-2026-explained]] · OCR tesseract p. 1–54 + โมเดลอ่านซ้ำ p. 34–36, 50, 53 · model: claude-opus-5-5
 - 2026-11-30 · ingest · [[popquants-13f-word2vec-strategy3-2026]] · concepts: [[statistical-arbitrage]], [[asset-embeddings]], [[look-ahead-bias]] · เพิ่มหมายเหตุ cross-link ใน [[popquants-statistical-arbitrage-workshop-2026]] · ไม่เขียนบทความแยก · model: claude-opus-5-5
 - 2026-11-30 · hypothesis · [[H-001]], [[H-002]] · สร้างโปรเจกต์ [[statarb-research]] (code_repo: doo3012/statistical-arbitrage) · hypothesis ใหม่ 2 ข้อ status: idea · model: claude-opus-5-5

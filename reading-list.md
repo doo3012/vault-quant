@@ -1,0 +1,22 @@
+# Reading list
+
+✅ = ตรวจ metadata แล้ว · ⏳ = ยังไม่ตรวจ · 📄 = มี source note ใน `papers/` · 📖 = มีบทความใน `articles/`
+
+## Statistical Arbitrage & Hedge Ratio
+
+| Paper | ที่มา | สถานะ |
+|---|---|---|
+| Triantafyllopoulos, K., & Montana, G. (2011). *Dynamic modeling of mean-reverting spreads for statistical arbitrage*. Computational Management Science, 8(1–2), 23–49. | [DOI: 10.1007/s10287-009-0105-8](https://doi.org/10.1007/s10287-009-0105-8) · [arXiv:0808.1710](https://arxiv.org/pdf/0808.1710) | ✅ (working paper: arXiv PDF 546,718 bytes · published ฉบับวารสารเป็น closed access) |
+| Clegg, M., & Krauss, C. (2018). *Pairs trading with partial cointegration*. Quantitative Finance, 18(1), 121–138. | [DOI: 10.1080/14697688.2017.1370122](https://doi.org/10.1080/14697688.2017.1370122) · [EconStor WP](https://www.econstor.eu/bitstream/10419/140632/1/858609614.pdf) | ✅ (working paper: EconStor PDF · published ฉบับวารสารเป็น closed access) |
+| de Moura, C. E., Pizzinga, A., & Zubelli, J. (2016). *A pairs trading strategy based on linear state space models and the Kalman filter*. Quantitative Finance, 16(10), 1559–1573. | [DOI: 10.1080/14697688.2016.1164886](https://doi.org/10.1080/14697688.2016.1164886) | ✅ (ยังไม่มีไฟล์ · closed access ไม่มี OA URL ใน OpenAlex) |
+| Avellaneda, M., & Lee, J.-H. (2010). *Statistical arbitrage in the US equities market*. Quantitative Finance, 10(7), 761–782. | [DOI: 10.1080/14697680903124632](https://doi.org/10.1080/14697680903124632) · [SSRN WP: 10.2139/ssrn.1153505](https://doi.org/10.2139/ssrn.1153505) | ✅ (working paper: SSRN OA ต้องเปิดโหลดผ่านเบราว์เซอร์ · published เป็น closed access) |
+| Rad, H., Low, R. K. Y., & Faff, R. (2016). *The profitability of pairs trading strategies: distance, cointegration and copula methods*. Quantitative Finance, 16(10), 1541–1558. | [DOI: 10.1080/14697688.2016.1164337](https://doi.org/10.1080/14697688.2016.1164337) · [SSRN WP: 10.2139/ssrn.2614233](https://doi.org/10.2139/ssrn.2614233) | ✅ (working paper: SSRN OA ต้องเปิดโหลดผ่านเบราว์เซอร์ · published เป็น closed access) |
+| Miao, G. J. (2014). *High Frequency and Dynamic Pairs Trading Based on Statistical Arbitrage Using a Two-Stage Correlation and Cointegration Approach*. International Journal of Economics and Finance, 6(3). | [DOI: 10.5539/ijef.v6n3p96](https://doi.org/10.5539/ijef.v6n3p96) · [PDF (CCSE)](https://ccsenet.org/journal/index.php/ijef/article/download/33007/19708) | ✅ (fulltext: hybrid OA PDF 945,789 bytes) |
+| Baskaran, P. V. (2026). *Hedge Ratio Estimation and Risk-Return Dissociation in Pairs Trading: Kalman Filtering under Structural Instability*. SSRN Working Paper. | [DOI: 10.2139/ssrn.6727238](https://doi.org/10.2139/ssrn.6727238) | ✅ (working paper: SSRN OA, 0 citations) |
+
+## NLP / Representation Learning
+
+| Paper | ที่มา | สถานะ |
+|---|---|---|
+| Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). *Efficient Estimation of Word Representations in Vector Space*. arXiv:1301.3781. | [DOI: 10.48550/arXiv.1301.3781](https://doi.org/10.48550/arXiv.1301.3781) · [arXiv:1301.3781](https://arxiv.org/pdf/1301.3781) | ✅ (working paper: `raw/pdf/mikolov-2013-word2vec-wp.pdf` · 12 หน้า ตรวจต้นฉบับแล้ว) |
+| Mikolov, T., Sutskever, I., Chen, K., Corrado, G., & Dean, J. (2013). *Distributed Representations of Words and Phrases and their Compositionality*. NeurIPS 2013. | [DOI: 10.48550/arXiv.1310.4546](https://doi.org/10.48550/arXiv.1310.4546) · [NeurIPS 2013 PDF](https://proceedings.neurips.cc/paper_files/paper/2013/file/9aa42b31882ec039965f3c4923ce901b-Paper.pdf) · [arXiv:1310.4546](https://arxiv.org/pdf/1310.4546) | ✅ (fulltext: `raw/pdf/mikolov-2013-phrases.pdf` · 9 หน้า pp. 3111–3119 ตรวจต้นฉบับแล้ว) |

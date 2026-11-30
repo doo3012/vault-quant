@@ -39,4 +39,4 @@ vault: **vault-quant** · 19 โน้ต
 ## hypotheses (2)
 
 - [[H-001]] — pairs trading ที่สร้าง spread ด้วย hedge ratio ที่ประมาณจากข้อมูล (Y − βX) ให้ผลสุทธิ out-of-sample ดีกว่า spread 1:1 หรือไม่ (status: idea · project: statarb-research)
-- [[H-002]] — เลือกคู่หุ้นด้วย embedding จากการถือหุ้นร่วมใน 13F (Word2Vec หรือวิธีคล้ายกัน) ให้ pairs ที่ผลสุทธิ out-of-sample ดีกว่าคู่จาก baseline ที่ง่ายกว่าหรือไม่ (status: idea · project: statarb-research)
+- [[H-002]] — เลือกคู่หุ้นด้วย embedding จากการถือหุ้นร่วมใน 13F (Word2Vec หรือวิธีคล้ายกัน) ให้ pairs ที่ผลสุทธิ out-of-sample ดีกว่าคู่จาก baseline (รวม PCA แบบ RS-L-Min) หรือไม่ (status: idea · project: statarb-research)

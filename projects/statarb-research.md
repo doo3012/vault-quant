@@ -41,6 +41,7 @@ created: 2026-11-30
 |---|---|---|---|
 | 2026-11-30 | เปิดโปรเจกต์และเลือกไอเดียสองข้อจากการ ingest เป็น hypothesis ([[H-001]], [[H-002]]) | ผู้ใช้เลือก: hedge ratio เป็นแกนของ pairs trading และการหาคู่ด้วย Word2Vec หรือวิธีคล้ายกัน | บทสนทนากับผู้ใช้ · `log.md` 2026-11-30 |
 | 2026-11-30 | ตั้งชื่อโปรเจกต์ `statarb-research` และเชื่อม repo โค้ดผ่าน `code_repo` | ชื่อ `statistical-arbitrage` ชนกับหน้า concept [[statistical-arbitrage]] ส่วนชื่อ repo ไม่จำเป็นต้องตรงกับชื่อไฟล์โปรเจกต์ | บทสนทนากับผู้ใช้ |
+| 2026-12-01 | ใช้ PCA แบบ RS-L-Min เป็น baseline หลักของ Word2Vec ใน [[H-002]] แทนการสร้าง hypothesis ใหม่ | RS-L-Min ดีที่สุดบน comovement ใน [[gabaix-2025-asset-embeddings]] (WP p. 30–31) และเป็นการเทียบวิธีเลือกคู่ในคำถามเดียวกัน | บทสนทนากับผู้ใช้ |
 
 ## คำถามที่ยังเปิด
 - สคริปต์ทดสอบของ hypothesis ต้องอยู่ใน `scripts/test_*.py` ของ vault

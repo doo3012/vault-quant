@@ -5,7 +5,8 @@ The schema is data, not code: core/schema.yaml + packs/<pack>/schema.yaml + loca
 check(notes, vault, schema) -> (errors, warnings).
 
 Errors (exit 1): bad YAML, missing frontmatter, wrong type for the folder, missing required field,
-value outside an enum, nested object in frontmatter, broken wikilink, unknown project, pack rules.
+value outside an enum, nested object in frontmatter, broken wikilink, unknown project, OCR text without
+ocr_by, pack rules.
 Warnings (exit 0, or 1 with --strict): missing recommended field, orphan note, stale as_of.
 
 Usage: python scripts/wiki_lint.py [--vault PATH] [--strict] [--quiet]
@@ -85,6 +86,9 @@ def lint_full(vault: Path, packs: list[str] | None = None, today: dt.date | None
             allowed = spec["enums"].get(key)
             if allowed is not None and (value or "") not in allowed:
                 errors.append(f"{note.rel}: {key}='{value}' ไม่อยู่ใน {sorted(map(str, allowed))}")
+
+        if str(meta.get("text_origin") or "").startswith("ocr") and empty(meta.get("ocr_by")):
+            errors.append(f"{note.rel}: text_origin '{meta['text_origin']}' ต้องมี 'ocr_by' (engine หรือโมเดลที่ใช้ OCR)")
 
         project = meta.get("project")
         if not empty(project) and "project" in schema:

@@ -77,6 +77,15 @@ def test_project_field_accepts_existing_project(tmp_path):
     assert wiki_lint.lint_full(vault, packs=[])[0] == []
 
 
+def test_ocr_text_needs_ocr_by(tmp_path):
+    vault = vault_with(tmp_path, extra="text_origin: ocr-llm\n")
+    assert any("ต้องมี 'ocr_by'" in e for e in wiki_lint.lint_full(vault, packs=[])[0])
+    vault = vault_with(tmp_path, extra='text_origin: ocr-llm\nocr_by: "some-model"\n')
+    assert wiki_lint.lint_full(vault, packs=[])[0] == []
+    vault = vault_with(tmp_path, extra="text_origin: guessed\n")
+    assert any("text_origin='guessed'" in e for e in wiki_lint.lint_full(vault, packs=[])[0])
+
+
 def test_warnings_orphan_summary_stale(tmp_path):
     write(tmp_path, "concepts/lonely.md", "---\ntype: concept\ntitle: c\n---\n")
     write(tmp_path, "companies/ABC.md",

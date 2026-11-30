@@ -1,0 +1,11 @@
+# ตั้งค่าสำหรับ Orca (https://orca.dev) ไม่ใช้ Orca ก็ไม่มีผลอะไร
+# โฟลเดอร์ที่ git ไม่เก็บ ถูกแชร์ (symlink) จาก checkout หลักเข้าทุก worktree ใหม่
+# ต้นฉบับ ผล OCR ภาพ ข้อมูลราคา และ venv จึงมีชุดเดียว ไม่ต้องคัดลอกต่อ worktree
+# โฟลเดอร์ที่ยังไม่มีใน checkout หลักจะถูกข้าม สร้างก่อนด้วย: mkdir -p raw/pdf raw/sources assets data
+worktree:
+  sharedDirectories:
+    - raw/pdf
+    - raw/sources
+    - assets
+    - data
+    - .venv

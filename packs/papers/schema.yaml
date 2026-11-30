@@ -6,3 +6,4 @@ types:
     enums:
       status: [queued, ingested, reviewed]
       verified_against: [fulltext, working_paper, abstract, ""]
+      text_origin: ["", text-layer, ocr-engine, ocr-llm]

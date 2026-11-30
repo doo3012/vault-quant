@@ -10,6 +10,8 @@ url: ""                      # ลิงก์ต้นฉบับจาก SEC
 sha256: ""                   # hash ของไฟล์ต้นฉบับใน raw/ (ถ้าเป็นไฟล์)
 locator: page                # page | section | timestamp: ที่มาในตารางใช้หน่วยไหน
 status: queued
+text_origin:                 # text-layer | ocr-engine | ocr-llm (ดู skill ocr-source)
+ocr_by: ""                   # engine หรือโมเดลที่ใช้ OCR (บังคับเมื่อ text_origin เป็น ocr-*)
 summary: ""                  # หนึ่งบรรทัด ใช้สร้าง index.md
 model: ""                    # โมเดลที่เขียนโน้ตนี้
 tags: [source]

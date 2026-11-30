@@ -17,7 +17,7 @@
 | `quant` | งานวิจัย quant และการลงทุน | `companies/` `hypotheses/` `experiments/` `factors/` `facts/` `atoms/` · skill `find-source`, `ingest-source`, `log-experiment` · subagent `reviewer` · dashboard |
 | `ai-engineering` | งานสร้างระบบด้วย LLM | `evals/` `decisions/` · skill `log-eval` |
 
-`core` (เปิดเสมอ): `sources/` `concepts/` `articles/` `projects/` · skill `ingest`, `ask-wiki`, `wiki-lint`
+`core` (เปิดเสมอ): `sources/` `concepts/` `articles/` `projects/` · skill `ingest`, `ocr-source`, `ask-wiki`, `wiki-lint`
 
 ## สร้าง vault ใหม่จากฐานนี้
 
@@ -58,6 +58,7 @@ post-merge hook สร้าง skill และ index ใหม่ให้ต�
 
 ```
 /ingest <ไฟล์หรือ URL>      เอกสารทั่วไป → source note → อัปเดต concept → log
+/ocr-source <ไฟล์ PDF>      PDF สแกน → ข้อความพร้อมเลขหน้า (engine ก่อน โมเดลเฉพาะหน้าที่จำเป็น)
 /ask-wiki <คำถาม>           ตอบจาก vault เท่านั้น ทุกประโยคมีที่มา
 /wiki-lint                  ตรวจและแก้ปัญหาโครงสร้าง
 ```
@@ -84,12 +85,20 @@ skill ของ pack ดูใน `AGENTS.packs.md` หลังเปิด pac
 | `core/` | `schema.yaml` · `skills/` · `templates/` · `examples/` (ตัวอย่างรูปแบบ เนื้อหาสมมติ) · `ingest-common.md` |
 | `packs/<pack>/` | `schema.yaml` · `AGENTS.md` · `skills/` · `agents/` · `templates/` · `lint_rules.py` · `after-ingest.md` · `scripts/` · `requirements.txt` |
 | `local/` | ส่วนขยายของ vault (ดู `local/README.md`) |
-| `scripts/` | `wiki_lint.py` · `build_index.py` · `sync_skills.py` · `source_to_text.py` · `crop_figure.py` · `lint_hook.py` · `setup.sh` · `py` |
+| `scripts/` | `wiki_lint.py` · `build_index.py` · `sync_skills.py` · `source_to_text.py` · `pdf_ocr.py` · `crop_figure.py` · `lint_hook.py` · `setup.sh` · `py` |
 | `.githooks/` | `pre-commit` (sync + index + lint) · `post-merge` (sync + index) |
 | `.claude/` · `.agents/` | skill ที่ agent โหลดจริง (สร้างจากสคริปต์ ห้ามแก้ตรง) · hook ของ Claude Code |
 | `index.md` · `log.md` | แผนที่ของ vault (สร้างจากสคริปต์) · บันทึกงานเรียงตามเวลา |
 
 เนื้อหาของ vault (`sources/` `concepts/` ... และ `raw/` ที่ไม่ commit) สร้างขึ้นเมื่อเริ่มใช้งาน ฐานนี้ไม่มีเนื้อหา
+
+## ใช้กับ Orca (ไม่บังคับ)
+
+`orca.yaml` ที่ root แชร์โฟลเดอร์ที่ git ไม่เก็บ (`raw/pdf` `raw/sources` `assets` `data` `.venv`) ให้ทุก worktree ที่ Orca สร้าง
+ต้นฉบับและผล OCR จึงมีชุดเดียว ตั้ง setup script ของ repo ใน Orca (Settings → Repository) เป็น `sh scripts/setup.sh`
+vault ควรมี workspace ที่เขียนได้ตัวเดียว (checkout หลักบน `main`) ตามกติกา "เขียนทีละตัว" · workspace อื่นใช้กับงานอ่านอย่างเดียว
+
+OCR ต้องมี Tesseract ในเครื่อง: macOS `brew install tesseract tesseract-lang` (ตัว `ocrmypdf` ติดตั้งผ่าน `requirements.txt`)
 
 ## ขยาย
 

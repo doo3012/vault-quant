@@ -22,6 +22,7 @@ Argument: `$ARGUMENTS` · รูปแบบตัวอย่าง (เนื�
    ```bash
    python -c "import pymupdf,sys;d=pymupdf.open(sys.argv[1]);open(sys.argv[2],'w',encoding='utf-8').write('\n'.join(f'=== pdf page {i+1} ===\n'+p.get_text() for i,p in enumerate(d)))" raw/pdf/<ไฟล์>.pdf raw/pdf/<citekey>.txt
    ```
+   ถ้าได้ข้อความแทบว่าง (ไฟล์สแกน) ให้ทำ skill `ocr-source` ก่อน แล้วอ่านจากไฟล์ `.source.txt` ที่ได้
    **เลขหน้าที่อ้างคือเลขที่พิมพ์บนหน้ากระดาษ** (เลขวารสาร หรือเลขท้ายหน้าของ WP) ไม่ใช่ลำดับหน้าของไฟล์ (`pdf page N`)
    ซึ่งมักเลื่อนเพราะปกหรือหน้าแรกไม่มีเลข เช่น DM WP: pdf page 9 = WP p. 7 ก่อนเขียน ให้เปิดดูเลขที่พิมพ์ของหน้าแรกๆ
    แล้วบันทึกส่วนต่างไว้ใต้ claim table เช่น "WP p. = pdf page − 2"

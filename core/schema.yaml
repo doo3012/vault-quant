@@ -8,6 +8,7 @@
 #
 # field เสริมที่ใช้ได้กับทุกชนิด: summary (หนึ่งบรรทัด ใช้สร้าง index.md) · project (ชื่อไฟล์ใน projects/)
 # · model (โมเดลที่เขียนโน้ต) · as_of (วันที่ข้อมูลในโน้ตเป็นจริงล่าสุด)
+# · text_origin + ocr_by (ข้อความของต้นฉบับมาจากไหน ดู skill ocr-source): ถ้า text_origin เป็น ocr-* ต้องมี ocr_by
 types:
   source:
     folder: sources
@@ -16,6 +17,7 @@ types:
     enums:
       status: [queued, ingested, reviewed]
       doc_type: [article, web, docs, book, report, transcript, video, podcast, other]
+      text_origin: ["", text-layer, ocr-engine, ocr-llm]
   concept:
     folder: concepts
     required: [title]

@@ -7,6 +7,8 @@ authors: []
 published:                   # วันที่เอกสารเผยแพร่ YYYY-MM-DD
 url: ""
 sha256: ""                   # hash ของไฟล์ต้นฉบับใน raw/ (ถ้าเป็นไฟล์)
+text_origin:                 # text-layer | ocr-engine | ocr-llm (ดู skill ocr-source)
+ocr_by: ""                   # engine หรือโมเดลที่ใช้ OCR (บังคับเมื่อ text_origin เป็น ocr-*)
 locator: page                # page | section | timestamp: ที่มาในตารางใช้หน่วยไหน
 status: queued               # queued | ingested | reviewed
 summary: ""                  # หนึ่งบรรทัด ใช้สร้าง index.md

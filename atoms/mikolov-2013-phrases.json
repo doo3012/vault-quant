@@ -1,0 +1,101 @@
+{
+ "source": "mikolov-2013-phrases",
+ "made_by": "claude-opus-5-5 · 2026-11-30",
+ "atoms": [
+  {
+   "claim": 3,
+   "label": "negative sampling แทน softmax",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 4,
+   "label": "k 5–20 ข้อมูลเล็ก / 2–5 ใหญ่",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 6,
+   "label": "subsampling คำที่พบบ่อย",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "NEG ชนะ HS บน word analogy",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "HS+subsampling ชนะบน phrase",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 11,
+   "label": "ข้อมูลมาก → phrase ดีขึ้น",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 13,
+   "label": "hyperparameter ขึ้นกับงาน",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "negative=6 อยู่ในช่วงแนะนำ",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 15,
+   "label": "ลองหลายชุดค่า = หลาย trial",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 3,
+   "to": "mikolov-2013-word2vec#5",
+   "rel": "updates",
+   "reason": "paper แรกใช้ hierarchical softmax เท่านั้น paper นี้เพิ่ม negative sampling เป็นทางเลือก"
+  },
+  {
+   "from": 8,
+   "to": 10,
+   "rel": "differs",
+   "reason": "word analogy: NEG-15 61% vs HS 55% (subsampled) · phrase analogy: HS 47% vs NEG-15 42% (subsampled)"
+  },
+  {
+   "from": 4,
+   "to": "popquants-statistical-arbitrage-workshop-2026#9",
+   "rel": "supports",
+   "reason": "workshop ตั้ง negative=6 ซึ่งอยู่ในช่วง 5–20 ที่ paper แนะนำสำหรับข้อมูลเล็ก"
+  },
+  {
+   "from": 11,
+   "to": "mikolov-2013-word2vec#8",
+   "rel": "supports",
+   "reason": "ทั้งสอง paper พบว่าข้อมูลมากขึ้นทำให้เวกเตอร์ดีขึ้น"
+  },
+  {
+   "from": 15,
+   "to": "H-002",
+   "rel": "questions",
+   "reason": "ถ้า hyperparameter ที่ดีที่สุดขึ้นกับงาน การจูนกับ 13F ต้องนับทุกชุดเป็น trial"
+  }
+ ]
+}

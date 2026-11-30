@@ -67,6 +67,7 @@ created: 2026-11-30
 
 ## Open questions
 - negative sampling ที่ workshop ใช้มีรายละเอียดอย่างไร ต้อง ingest paper NIPS 2013 (`raw/pdf/mikolov-2013-phrases.pdf` อยู่ในเครื่องแล้ว)
+  (ตอบแล้ว 2026-11-30: ดู [[mikolov-2013-phrases]] p. 3–4)
 - ขนาดข้อมูล 13F (คำศัพท์หลักพัน) พอให้ได้เวกเตอร์ที่คงที่หรือไม่ paper ไม่ได้ทดสอบข้อมูลขนาดนี้
 - ควรใช้ CBOW แทน Skip-gram กับพอร์ตหรือไม่ เพราะ CBOW ไม่สนลำดับในบริบท (p. 4) แต่หน้าต่างบริบทยังขึ้นกับตำแหน่ง (interpretation ของเรา)
 

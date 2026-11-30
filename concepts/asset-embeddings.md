@@ -39,6 +39,10 @@ created: 2026-11-30
 - ฉบับต้นทางใช้ hierarchical softmax ส่วน negative sampling ที่ workshop ตั้ง `negative=6` มาจากงานต่อยอดที่ยังไม่ได้ ingest ([[mikolov-2013-word2vec]] p. 3, 11 · [[popquants-statistical-arbitrage-workshop-2026]] p. 77)
 - คุณภาพเวกเตอร์ขึ้นกับขนาดข้อมูลและมิติพร้อมกัน paper ใช้ข้อมูลหลายร้อยล้านถึงหลายพันล้านคำ ([[mikolov-2013-word2vec]] p. 6–7 Table 2) ส่วน 13F ใน workshop มีคำศัพท์ไม่เกิน 3,000 CUSIP
   ([[popquants-statistical-arbitrage-workshop-2026]] p. 71) ยังไม่มีหลักฐานว่าข้อมูลขนาดนี้พอ (interpretation เรา)
+- negative sampling (ที่ workshop ตั้ง `negative=6`) มาจาก [[mikolov-2013-phrases]]: แยกคำในบริบทจริงออกจาก k คำที่สุ่มด้วย logistic regression · k 5–20 เหมาะกับข้อมูลเล็ก 2–5 กับข้อมูลใหญ่ ([[mikolov-2013-phrases]] p. 3–4)
+- subsampling คำที่พบบ่อยช่วยทั้งความเร็วและความแม่นยำของคำหายาก ([[mikolov-2013-phrases]] p. 4–5 Table 1) · workshop ไม่ได้ระบุว่าใช้หรือไม่ ([[popquants-statistical-arbitrage-workshop-2026]] p. 77)
+- วิธีที่ดีที่สุดกลับด้านระหว่างงาน: NEG ชนะ hierarchical softmax บน word analogy แต่ HS + subsampling ชนะบน phrase analogy และผู้เขียนสรุปว่า hyperparameter ที่ดีที่สุดขึ้นกับงาน
+  ([[mikolov-2013-phrases]] p. 5 Table 1, p. 6 Table 3, p. 8) · ค่าที่ดีกับข้อความจึงไม่ได้รับประกันว่าดีกับพอร์ต (interpretation เรา)
 - paper วัดผลด้วยงานภาษาเท่านั้น ไม่มีการทดสอบกับข้อมูลที่ไม่ใช่ข้อความ ([[mikolov-2013-word2vec]] p. 5–10)
 
 ## หลักฐาน
@@ -47,6 +51,7 @@ created: 2026-11-30
 | [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | pipeline 13F → Word2Vec → cosine → mutual top-K พร้อมพารามิเตอร์ที่ใช้ และผล backtest ปี 2026 หนึ่งช่วง | p. 63–98 |
 | [[mikolov-2013-word2vec]] | เพิ่ม | วิธีต้นทาง: CBOW / Skip-gram, hierarchical softmax, วัดด้วยคำถามเปรียบเทียบคำ · Skip-gram ดีที่สุดด้าน semantic | p. 3–7 |
 | [[popquants-13f-word2vec-strategy3-2026]] | ยืนยัน | Word2Vec เลือกคู่เท่านั้น การตัดสิน long/short มาจาก z-score + vote · universe สอน 4 หุ้น | p. 8, 13, 18 |
+| [[mikolov-2013-phrases]] | เพิ่ม | negative sampling, subsampling, phrase · วิธีที่ดีที่สุดขึ้นกับงาน · ข้อมูลมากขึ้นผลดีขึ้น | p. 3–8 |
 
 ## ข้อมูลที่ขัดกัน
 (ยังไม่มี)
@@ -54,6 +59,8 @@ created: 2026-11-30
 ## คำถามที่ยังเปิด
 - ถ้าสลับลำดับหุ้นในพอร์ต หรือเปลี่ยน seed คู่ที่ได้เปลี่ยนไปแค่ไหน (ผู้สอนเสนอไว้ p. 78)
 - negative sampling ทำงานอย่างไร และต่างจาก hierarchical softmax ใน [[mikolov-2013-word2vec]] แค่ไหน ต้อง ingest paper NIPS 2013 (มีไฟล์ใน `raw/pdf/mikolov-2013-phrases.pdf`)
+  (ตอบแล้ว 2026-11-30 จาก [[mikolov-2013-phrases]] p. 3–6 ดู "สิ่งที่เรารู้ตอนนี้")
+- workshop ใช้ subsampling (`sample`) หรือไม่ และหุ้นที่เกือบทุกกองทุนถือทำให้เวกเตอร์ของหุ้นอื่นด้อยลงเหมือนคำว่า "the" หรือไม่
 - เทียบกับ baseline ที่ง่ายกว่า เช่น co-holdings matrix หรือ GICS ได้ผลต่างกันหรือไม่
 
 ## เกี่ยวข้องกับ

@@ -1,0 +1,153 @@
+{
+ "source": "popquants-statistical-arbitrage-workshop-2026",
+ "made_by": "claude-opus-5-5 · 2026-11-30",
+ "atoms": [
+  {
+   "claim": 1,
+   "label": "ชั่วคราว vs พื้นฐานเปลี่ยน",
+   "concepts": [
+    "mean-reversion"
+   ]
+  },
+  {
+   "claim": 2,
+   "label": "3 คำถามก่อนเทรด + ขั้นทดสอบ",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 3,
+   "label": "log spread 1:1 + rolling z",
+   "concepts": [
+    "statistical-arbitrage",
+    "cointegration"
+   ]
+  },
+  {
+   "claim": 4,
+   "label": "votes: Signal·Depth·Consistency",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "เกณฑ์ของบทความ Triangulated",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 6,
+   "label": "Sharpe ลดตามต้นทุน (บทความ)",
+   "concepts": [
+    "statistical-arbitrage",
+    "look-ahead-bias"
+   ]
+  },
+  {
+   "claim": 7,
+   "label": "ผล Strategy 1 AMAT/LRCX",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "Strategy 2: 4 หุ้น 6 คู่",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 9,
+   "label": "13F → Word2Vec → mutual top-K",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "กัน look-ahead 13F +46 วัน",
+   "concepts": [
+    "look-ahead-bias",
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 11,
+   "label": "จำนวนพอร์ตและคู่ที่ผ่าน",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 12,
+   "label": "ผลปี 2026 สามกลยุทธ์",
+   "concepts": [
+    "statistical-arbitrage",
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 13,
+   "label": "ไม่มี OOS ยังสรุป edge ไม่ได้",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "ข้อจำกัดของ Word2Vec กับพอร์ต",
+   "concepts": [
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 15,
+   "label": "ผล S1 สองช่วงไม่ตรงกัน",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 3,
+   "to": "marupanthorn-statistical-arbitrage-2025#2",
+   "rel": "differs",
+   "reason": "PopQuants ใช้ spread 1:1 ไม่มี hedge ratio ส่วน Marupanthorn ใช้ Y − βX"
+  },
+  {
+   "from": 3,
+   "to": "marupanthorn-statistical-arbitrage-2025#4",
+   "rel": "differs",
+   "reason": "PopQuants ไม่ทดสอบ cointegration ส่วน Marupanthorn ให้ใช้ ADF / Johansen"
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "rel": "differs",
+   "reason": "ต้นแบบใน workshop ใช้ Depth ≥ 2 ส่วนบทความใช้ Depth ≥ 4"
+  },
+  {
+   "from": 13,
+   "to": 12,
+   "rel": "questions",
+   "reason": "ผลปี 2026 เป็นช่วงเดียว ไม่มี out-of-sample"
+  },
+  {
+   "from": 15,
+   "to": 7,
+   "rel": "questions",
+   "reason": "Sharpe ของ Strategy 1 ใน p.53 (0.343) กับ p.97 (1.238) มาจากคนละช่วง ไม่มีคำอธิบาย"
+  },
+  {
+   "from": 10,
+   "to": 9,
+   "rel": "supports",
+   "reason": "lag 46 วันทำให้ pipeline ใช้เฉพาะ 13F ที่เผยแพร่แล้ว"
+  }
+ ]
+}

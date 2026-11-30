@@ -1,8 +1,8 @@
 ---
 type: concept
 title: "Statistical Arbitrage (StatArb)"
-summary: "StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวมรูปแบบ pairs, cash-and-carry, funding rate, crack spread, latency"
-aliases: ["StatArb", "stat arb", "pairs trading", "pair trading", "สถิติอาร์บิทราจ"]
+summary: "StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน"
+aliases: ["StatArb", "stat arb", "pairs trading", "pair trading", "สถิติอาร์บิทราจ", "triangulated statistical arbitrage", "relative value"]
 model: "claude-opus-5-5"
 tags: [concept]
 created: 2026-11-30
@@ -32,14 +32,28 @@ created: 2026-11-30
   ([[marupanthorn-statistical-arbitrage-2025]] p. 61, 63)
 - ผู้บรรยายมองว่า crypto เป็นตลาดที่เริ่มง่ายที่สุด และไม่แนะนำ latency arbitrage สำหรับรายย่อย
   ([[marupanthorn-statistical-arbitrage-2025]] p. 31, 51 interpretation ผู้เขียน)
-- ยังไม่มี source ใน vault ที่รายงานผล backtest ของกลยุทธ์เหล่านี้
+- การสร้าง spread มีสองแนวใน vault: แบบมี hedge ratio β ที่ตรวจด้วยการทดสอบ cointegration ([[marupanthorn-statistical-arbitrage-2025]] p. 11, 16–18)
+  กับแบบ log-price spread 1:1 และ rolling z-score ที่ไม่มีการทดสอบ cointegration แต่ให้มีเหตุผลทางเศรษฐกิจรองรับก่อน ([[popquants-statistical-arbitrage-workshop-2026]] p. 18, 50–51)
+- triangulation: ใช้ทุกคู่เป็น "เสียง" ให้หุ้นรายตัว แล้วเทรดหุ้นที่ได้เสียงมากพอและไปทางเดียวกัน (Depth, Consistency) แทนการเทรดสองขาของทุกคู่
+  ([[popquants-statistical-arbitrage-workshop-2026]] p. 33–35, 58–60)
+- ต้นทุนกิน Sharpe มาก: สไลด์ PopQuants รายงานตัวเลขจากบทความ Triangulated ที่ Sharpe ลดลงเมื่อสมมติต้นทุน 2 และ 5 bps
+  ([[popquants-statistical-arbitrage-workshop-2026]] p. 36, 39 ตัวเลขดู claim 6 ใน source note · เราอ้างผ่านสไลด์ ยังไม่ได้อ่านบทความ)
+- source แรกที่มีผล backtest คือ workshop ของ PopQuants แต่เป็นตัวเลขที่ผู้สอนรายงาน ช่วงเดียว ไม่มี out-of-sample จึงยังไม่ใช่หลักฐานว่ามี edge
+  ([[popquants-statistical-arbitrage-workshop-2026]] p. 53, 97 interpretation เรา)
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
 |---|---|---|---|
 | [[marupanthorn-statistical-arbitrage-2025]] | เพิ่ม | นิยาม สูตรทั่วไป taxonomy 5 มิติ และกรณีศึกษา 4 แบบ (ไม่มีผล backtest) | p. 10–12, 22–28, 44–71 |
+| [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | pairs → triangulated votes → เลือกคู่ด้วย 13F embeddings พร้อมผล backtest ที่ผู้สอนรายงาน | p. 47–98 |
+| [[popquants-statistical-arbitrage-workshop-2026]] | แย้ง (บางส่วน) | ใช้ spread 1:1 ไม่มี hedge ratio และไม่ทดสอบ cointegration ต่างจากแนวของ Marupanthorn | p. 50 |
 
 ## ข้อมูลที่ขัดกัน
+| เรื่อง | ฝั่งที่ 1 | ฝั่งที่ 2 |
+|---|---|---|
+| วิธีสร้างและตรวจ spread | Y − βX โดย β เป็น hedge ratio และตรวจ stationarity ด้วย ADF / Johansen ([[marupanthorn-statistical-arbitrage-2025]] p. 11, 16–18 ลงวันที่ 2025-10-04) | ln P_A − ln P_B แบบ 1:1 ไม่มี hedge ratio จาก regression ใช้ rolling z-score และเหตุผลทางเศรษฐกิจแทนการทดสอบ ([[popquants-statistical-arbitrage-workshop-2026]] p. 50–51 ไม่ระบุวันที่ ใช้ข้อมูลถึง 2026-11-19) |
+
+ยังไม่เลือกฝั่ง: ทั้งสองไม่ได้แสดงผลเทียบกันว่าวิธีไหนให้ spread ที่กลับสู่ค่าเฉลี่ยได้ดีกว่า และ PopQuants ระบุเองว่า 1:1 อาจ neutralize ความเสี่ยงได้ไม่ครบ
 - ภายในเอกสารเดียว: ทิศทางของ crack spread trade ใน p. 67 ขัดกับสูตรในหน้าเดียวกันและกับ p. 68 ([[marupanthorn-statistical-arbitrage-2025]] p. 67–68 interpretation เรา)
 
 ## คำถามที่ยังเปิด
@@ -47,5 +61,6 @@ created: 2026-11-30
 - latency arbitrage นิยามเป็นราคาเดียวกันต่างเวลา (p. 22) หรือหุ้นเดียวกันต่างตลาด (p. 46–47)
 
 ## เกี่ยวข้องกับ
-- [[cointegration]] · [[mean-reversion]]
+- [[cointegration]] · [[mean-reversion]] · [[asset-embeddings]] · [[look-ahead-bias]]
+- [[popquants-statistical-arbitrage-workshop-2026-explained]]
 - [[marupanthorn-statistical-arbitrage-2025-explained]]

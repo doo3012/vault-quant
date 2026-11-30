@@ -1,0 +1,45 @@
+---
+type: concept
+title: "Asset embeddings จากข้อมูลการถือหุ้น (13F + Word2Vec)"
+summary: "แทนหุ้นแต่ละตัวด้วยเวกเตอร์ที่เรียนจากการถือร่วมกันในพอร์ตสถาบัน (13F) แล้วใช้ cosine similarity เลือกคู่หุ้นสำหรับ StatArb · ใช้เลือกคู่ ไม่ได้พยากรณ์ราคา"
+aliases: ["Word2Vec", "13F", "Form 13F", "stock embeddings", "co-holdings", "cosine similarity", "mutual top-K"]
+model: "claude-opus-5-5"
+tags: [concept]
+created: 2026-11-30
+---
+
+# Asset embeddings จากข้อมูลการถือหุ้น (13F + Word2Vec)
+
+## นิยาม
+มองแต่ละพอร์ตสถาบันเป็นหนึ่ง "ประโยค" และหุ้นแต่ละตัวเป็นหนึ่ง "คำ" แล้วฝึก Word2Vec ให้หุ้นที่ปรากฏในบริบทเดียวกันบ่อยได้เวกเตอร์ที่ชี้ไปทางใกล้กัน
+([[popquants-statistical-arbitrage-workshop-2026]] p. 67, 70, 84)
+
+## ทำไมสำคัญ
+ปัญหาของ pairs trading ไม่ได้อยู่ที่สูตร z-score อย่างเดียว แต่อยู่ที่การเลือกคู่ วิธีนี้เลือกคู่จากพฤติกรรมของผู้ถือหุ้นแทนชื่ออุตสาหกรรม
+([[popquants-statistical-arbitrage-workshop-2026]] p. 64 interpretation ผู้เขียน)
+
+## สิ่งที่เรารู้ตอนนี้
+- Form 13F เป็นรายงานการถือครอง ณ สิ้นไตรมาสที่เผยแพร่ภายหลัง ไม่ใช่ข้อมูล real-time และไม่ใช่รายการซื้อขายทุกคำสั่ง
+  ([[popquants-statistical-arbitrage-workshop-2026]] p. 65)
+- โค้ดของ workshop ฝึก Word2Vec ใหม่จากศูนย์ทุกไตรมาสด้วย Gensim ขนาดเวกเตอร์ 48 และใช้ CUSIP เป็นคำ ไม่ใช้โมเดล pretrained
+  ([[popquants-statistical-arbitrage-workshop-2026]] p. 70, 72, 77)
+- เลือกคู่ด้วย cosine similarity ในเวกเตอร์ต้นฉบับ (ไม่ใช่ระยะในภาพ PCA) และเก็บเฉพาะคู่ที่ต่างอยู่ใน top-K ของกันและกัน (mutual top-K)
+  ([[popquants-statistical-arbitrage-workshop-2026]] p. 88–89)
+- ผู้สอนเตือนว่าพอร์ตไม่มีลำดับแบบประโยค ผลจึงขึ้นกับวิธีเรียงหุ้นและขนาด window ([[popquants-statistical-arbitrage-workshop-2026]] p. 78 interpretation ผู้เขียน)
+- ยังไม่มีหลักฐานใน vault ว่าการเลือกคู่ด้วยวิธีนี้ดีกว่า baseline เพราะผลที่มีเป็นช่วงเดียวไม่มี out-of-sample
+  ([[popquants-statistical-arbitrage-workshop-2026]] p. 82, 97 interpretation เรา)
+
+## หลักฐาน
+| source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
+|---|---|---|---|
+| [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | pipeline 13F → Word2Vec → cosine → mutual top-K พร้อมพารามิเตอร์ที่ใช้ และผล backtest ปี 2026 หนึ่งช่วง | p. 63–98 |
+
+## ข้อมูลที่ขัดกัน
+(ยังไม่มี)
+
+## คำถามที่ยังเปิด
+- ถ้าสลับลำดับหุ้นในพอร์ต หรือเปลี่ยน seed คู่ที่ได้เปลี่ยนไปแค่ไหน (ผู้สอนเสนอไว้ p. 78)
+- เทียบกับ baseline ที่ง่ายกว่า เช่น co-holdings matrix หรือ GICS ได้ผลต่างกันหรือไม่
+
+## เกี่ยวข้องกับ
+- [[statistical-arbitrage]] · [[look-ahead-bias]]

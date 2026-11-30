@@ -1,0 +1,40 @@
+---
+type: concept
+title: "Look-ahead bias ใน backtest"
+summary: "การใช้ข้อมูลที่ยังไม่มีให้ใช้ ณ เวลาตัดสินใจ ทำให้ backtest ดีเกินจริง · กันได้ด้วยการเลื่อน position หนึ่งงวดและใช้วันที่ข้อมูลเผยแพร่จริง (เช่น 13F ยื่นภายใน 45 วัน)"
+aliases: ["look-ahead", "lookahead bias", "point-in-time", "data leakage"]
+model: "claude-opus-5-5"
+tags: [concept]
+created: 2026-11-30
+---
+
+# Look-ahead bias ใน backtest
+
+## นิยาม
+backtest ใช้ข้อมูลที่ ณ เวลาตัดสินใจจริงยังไม่มีใครรู้ เช่น ใช้ราคาปิดวันนี้เทรดที่ราคาปิดวันนี้ หรือใช้รายงานก่อนวันที่มันเผยแพร่
+([[popquants-statistical-arbitrage-workshop-2026]] p. 39 (OCR), p. 61)
+
+## ทำไมสำคัญ
+ผลที่ได้จะดีเกินจริงและหายไปเมื่อเทรดจริง กติกาข้อ 5–6 ของ pack quant ใน vault นี้ตั้งขึ้นเพื่อกันเรื่องนี้
+
+## สิ่งที่เรารู้ตอนนี้
+- วิธีพื้นฐาน: ให้ position วันนี้เท่ากับ target ที่คำนวณเมื่อวาน หรือตัดสินใจจากราคาปิดวัน t แล้วรับผลตอบแทนวัน t+1
+  ([[popquants-statistical-arbitrage-workshop-2026]] p. 61, 95)
+- ข้อมูลที่เผยแพร่ล่าช้าต้องใช้ตามวันที่เผยแพร่: สไลด์ระบุว่า 13F ต้องยื่นภายใน 45 วันหลังสิ้นไตรมาส และโค้ดเริ่มใช้ที่ quarter-end + 46 วัน
+  ([[popquants-statistical-arbitrage-workshop-2026]] p. 27 (OCR), p. 79)
+- ความล่าช้าในการเทรดมีผลมาก: สไลด์รายงานว่าในบทความ Triangulated alpha ลดลงราวครึ่งหนึ่งเมื่อเลื่อนการเทรดไปหนึ่งวัน (เราอ้างผ่านสไลด์ ยังไม่ได้อ่านบทความ)
+  ([[popquants-statistical-arbitrage-workshop-2026]] p. 36 (OCR: claude-opus-5-5))
+
+## หลักฐาน
+| source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
+|---|---|---|---|
+| [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | lag หนึ่งวันระหว่างสัญญาณกับ position · ใช้ 13F หลัง quarter-end + 46 วัน · alpha ลดเมื่อเทรดช้าหนึ่งวัน | p. 27, 36, 61, 79, 95 |
+
+## ข้อมูลที่ขัดกัน
+(ยังไม่มี)
+
+## คำถามที่ยังเปิด
+- ข้อมูล 13F ที่แก้ไขย้อนหลัง (amendment) จัดการแบบ point-in-time อย่างไร ผู้สอนระบุว่ายังต้องตรวจ (p. 98)
+
+## เกี่ยวข้องกับ
+- [[asset-embeddings]] · [[statistical-arbitrage]]

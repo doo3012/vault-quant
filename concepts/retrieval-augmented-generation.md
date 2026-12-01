@@ -51,6 +51,9 @@ created: 2026-12-01
 - ตัววัด faithfulness และ hallucination แบบ LLM-as-a-judge (RAGAS, DeepEval) เทียบคำตอบกับ context ที่ระบบดึงมาเอง ระบบที่ดึง context ผิดแต่ตอบตามนั้นก็ได้คะแนนสูงได้ (interpretation เรา จาก [[barry-2025-graphrag-finance]] pdf p. 6 และ [[bastakoti-2026-graph-rag-sentiment]] p. 4)
 - **graph จากข้อมูลโครงสร้าง + LLM เขียน query:** graph หุ้นเกาหลี 2,879 บริษัทสร้างจาก API (ราคา, PER/PBR, งบ, sector) และรายชื่อคู่แข่งจากรายงานนักวิเคราะห์ ไม่ใช้ LLM สร้าง graph แต่ใช้ GPT-4.1 แปลงคำถามเป็น Cypher
   ([[lee-2026-stock-kg-reasoning]] pdf p. 2–3) · มีแค่ case study สองกรณี ไม่มีการวัดผล และ Cypher ที่แสดงไม่ตรงกับคำบรรยาย (pdf p. 3–6)
+- **graph RAG เป็นสัญญาณเทรด:** FinKario ให้ LLM สร้าง graph จากบทวิเคราะห์หุ้นจีน แล้วให้ LLM ทำนายขึ้น/ลงรายสัปดาห์ · backtest long-only ราว 6 เดือน (ส.ค. 2024 – มี.ค. 2025) ACC 0.581 เทียบ baseline ที่ดีที่สุด 0.575
+  ([[li-2025-finkario]] pdf p. 6–8 Table 2) · ไม่มีค่าธรรมเนียม ไม่มี significance test ผลกระจุกช่วง ก.พ. 2025 และ LLM ทำนายข้อมูลในอดีต (pdf p. 4, 6–9) จึงยังไม่ใช่หลักฐานว่าใช้เทรดได้ (interpretation เรา)
+  · ใน ablation ของ paper เดียวกัน การค้นแบบ LightRAG บน graph เดียวกันได้ผลต่ำกว่า FinKario-RAG แต่ดีกว่า RAG ธรรมดา (pdf p. 8 Table 4)
 - ถ้าใช้ LLM สร้าง graph เพื่อ backtest จะเสี่ยง look-ahead ตามกติกาข้อ 5 ของ pack quant ดู [[look-ahead-bias]]
 
 ## หลักฐาน
@@ -62,6 +65,7 @@ created: 2026-12-01
 | [[bastakoti-2026-graph-rag-sentiment]] | ยืนยัน | ข้อมูลข่าวหุ้น: graph ช่วยคำถามที่โยงหลายบริษัท แต่ไม่ช่วยหรือแย่ลงในคำถามหุ้นตัวเดียว (สอดคล้องกับ Han) · ตัวอย่างเล็กและคำตอบอ้างอิงจาก LLM | p. 4–5 |
 | [[barry-2025-graphrag-finance]] | เพิ่ม | graph/fact ช่วยความสอดคล้องกับ context และลด token บน filing แต่ไม่ได้วัดความถูกต้อง · ตัวเลขใน abstract ตรวจกับตารางไม่ได้ | pdf p. 5–8 |
 | [[lee-2026-stock-kg-reasoning]] | เพิ่ม | graph หุ้นจากข้อมูลโครงสร้าง (ไม่ใช้ LLM สร้าง) + text-to-Cypher · ไม่มีการประเมินเชิงปริมาณ | pdf p. 2–6 |
+| [[li-2025-finkario]] | เพิ่ม | event graph จากบทวิเคราะห์ + RAG สองขั้นเป็นสัญญาณเทรด · backtest สั้น ไม่หักค่าธรรมเนียม LLM อาจรู้อนาคต · ตัวเลขในเนื้อความกับตาราง ablation ไม่ตรงกัน | pdf p. 3–9 |
 | [[han-2026-rag-vs-graphrag]] | แย้ง (บางส่วน) | เมื่อคุมเงื่อนไขและวัดกับคำตอบอ้างอิง ไม่มีฝ่ายชนะตลอด · GraphRAG Global แพ้ RAG ในงานรายละเอียด · LLM-as-a-judge มี position bias | p. 4–7, 12 |
 
 ## ข้อมูลที่ขัดกัน
@@ -78,8 +82,8 @@ created: 2026-12-01
 - RAG กับ GraphRAG เทียบกันอย่างไรบนงานที่มีคำตอบอ้างอิงชัดเจน (ตอบแล้ว 2026-12-01 ดู [[han-2026-rag-vs-graphrag]])
 - วิธี graph ที่เบากว่า เช่น LightRAG (ingest แล้ว 2026-12-01 ดู [[guo-2025-lightrag]]) และ graph ที่มีมิติเวลาอย่าง Zep/Graphiti (ingest แล้ว 2026-12-01 ดู [[rasmussen-2025-zep-graphiti]])
 - LightRAG ยังไม่มีผลบนชุดข้อมูลที่มีคำตอบอ้างอิง ([[han-2026-rag-vs-graphrag]] ไม่ได้รวม LightRAG ในการเทียบ)
-- งานที่ใช้ graph RAG กับข้อมูลการเงินจัดการเรื่อง look-ahead และการแต่งความสัมพันธ์อย่างไร ([[bastakoti-2026-graph-rag-sentiment]] ไม่ได้จัดการ: ไม่ระบุช่วงข่าวและ graph ไม่ใช้วันเผยแพร่ · [[barry-2025-graphrag-finance]] ไม่ได้ทดสอบ แต่ผู้เขียนเชื่อว่า LLM จำ filing ไม่ได้ (pdf p. 6) · [[lee-2026-stock-kg-reasoning]] ไม่มีวันเผยแพร่ของงบและวันที่ของเส้นคู่แข่ง (pdf p. 3) · ยังเหลือ Li 2025, Kumar 2026)
+- งานที่ใช้ graph RAG กับข้อมูลการเงินจัดการเรื่อง look-ahead และการแต่งความสัมพันธ์อย่างไร ([[bastakoti-2026-graph-rag-sentiment]] ไม่ได้จัดการ: ไม่ระบุช่วงข่าวและ graph ไม่ใช้วันเผยแพร่ · [[barry-2025-graphrag-finance]] ไม่ได้ทดสอบ แต่ผู้เขียนเชื่อว่า LLM จำ filing ไม่ได้ (pdf p. 6) · [[lee-2026-stock-kg-reasoning]] ไม่มีวันเผยแพร่ของงบและวันที่ของเส้นคู่แข่ง (pdf p. 3) · [[li-2025-finkario]] ให้ LLM ทำนายข้อมูลในอดีตโดยบอกวันที่ใน prompt และไม่ระบุ knowledge cutoff (pdf p. 4, 6) · ยังเหลือ Kumar 2026)
 
 ## เกี่ยวข้องกับ
 - [[embeddings]] · [[asset-embeddings]] · [[look-ahead-bias]]
-- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]] · [[guo-2025-lightrag-explained]] · [[rasmussen-2025-zep-graphiti-explained]] · [[bastakoti-2026-graph-rag-sentiment-explained]] · [[barry-2025-graphrag-finance-explained]] · [[lee-2026-stock-kg-reasoning-explained]]
+- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]] · [[guo-2025-lightrag-explained]] · [[rasmussen-2025-zep-graphiti-explained]] · [[bastakoti-2026-graph-rag-sentiment-explained]] · [[barry-2025-graphrag-finance-explained]] · [[lee-2026-stock-kg-reasoning-explained]] · [[li-2025-finkario-explained]]

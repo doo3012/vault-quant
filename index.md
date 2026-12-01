@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 48 โน้ต
+vault: **vault-quant** · 50 โน้ต
 
 ## sources (4)
 
@@ -21,7 +21,7 @@ vault: **vault-quant** · 48 โน้ต
 - [[retrieval-augmented-generation]] — ให้ LLM ตอบคำถามจากเอกสารภายนอกโดยดึงข้อความที่เกี่ยวข้องมาใส่ context · vector RAG ดีกับคำถามขั้นเดียวเชิงรายละเอียด · GraphRAG ดีกับคำถามหลายขั้นหรือระดับทั้งคลังแต่แพงกว่า · ไม่มีฝ่ายชนะตลอด และการให้ LLM ตัดสินมี position bias
 - [[statistical-arbitrage]] — StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน
 
-## articles (16)
+## articles (17)
 
 - [[avellaneda-2010-statistical-arbitrage-explained]] — บทความอ่านเข้าใจ: แยกผลตอบแทนหุ้นเป็นส่วนของ factor (ETF หรือ PCA) กับ residual แล้วเทรด residual แบบ OU ด้วย s-score · ผลลดลงหลัง 2002 · ใช้เป็นแบบของ H-001 ได้ แต่ไม่ได้ตอบว่า β ดีกว่า 1:1 (status: draft)
 - [[barry-2025-graphrag-finance-explained]] — บทความอ่านเข้าใจ: ทีม BNP Paribas แปลง chunk ของ filing เป็น fact สั้นๆ ด้วย LLM แล้วพบว่า faithfulness สูงขึ้นและใช้ token น้อยลง · แต่ตัววัดดูแค่ความสอดคล้องกับ context ตัวเลขหลักใน abstract ตรวจกับตารางไม่ได้ และ schema ของ graph สร้างจากคำถามทดสอบ · บทเรียนสำหรับ H-004 คือเรื่องการออกแบบการทดลองมากกว่าวิธี (status: draft)
@@ -32,6 +32,7 @@ vault: **vault-quant** · 48 โน้ต
 - [[guo-2025-lightrag-explained]] — บทความอ่านเข้าใจ: LightRAG ตัดขั้น community ของ GraphRAG ออก ค้น entity และ relation ด้วย keyword สองระดับ ชนะ RAG แบบ chunk ชัดเจนแต่สูสีกับ GraphRAG ยกเว้นด้าน diversity ถูกกว่ามากตอนค้นและตอนเพิ่มข้อมูล และทำไมยังใช้เลือกคู่หุ้นตรงๆ ไม่ได้ (status: draft)
 - [[han-2026-rag-vs-graphrag-explained]] — บทความอ่านเข้าใจ: เทียบ RAG กับ GraphRAG สี่แบบภายใต้ setting เดียวกัน ผลที่แต่ละฝ่ายชนะคนละงาน ต้นทุนของ graph และ position bias ของ LLM-as-a-judge ที่ทำให้ต้องอ่านผลของ Edge et al. อย่างระวัง (status: draft)
 - [[lee-2026-stock-kg-reasoning-explained]] — บทความอ่านเข้าใจ: graph หุ้นเกาหลี 2,879 บริษัทสร้างจากข้อมูลโครงสร้างโดยไม่ใช้ LLM แล้วให้ GPT-4.1 แปลงคำถามเป็น Cypher · มีแค่ case study สองกรณีที่ query ไม่ตรงกับคำบรรยาย ไม่มีการวัดผล · สิ่งที่ใช้ได้กับงานเราคือแนวคิดใช้รายชื่อคู่แข่งจากรายงานนักวิเคราะห์เป็นแหล่งคู่หุ้น (status: draft)
+- [[li-2025-finkario-explained]] — บทความอ่านเข้าใจ: FinKario ให้ LLM สร้าง graph จากบทวิเคราะห์หุ้นจีนแล้วทำนายขึ้น/ลงรายสัปดาห์ backtest ราว 6 เดือนดูดีมาก แต่ไม่มีค่าธรรมเนียม ไม่มี significance test ผลกระจุกช่วง rally ก.พ. 2025 accuracy นำ baseline แค่ 0.006 และ LLM อาจรู้อนาคต · ใช้เป็นตัวอย่างว่าทำไมโปรโตคอล v1 ต้องเข้ม (status: draft)
 - [[luan-2021-sparse-dense-explained]] — บทความอ่านเข้าใจ: ทำไม dense encoder ขนาดคงที่จับการซ้อนของคำได้แย่ลงเมื่อเอกสารยาว ผลทดลองที่ BM25 ชนะ BERT และวิธี hybrid ที่รวมคะแนน sparse กับ dense ด้วยน้ำหนักเดียว (status: draft)
 - [[marupanthorn-statistical-arbitrage-2025-explained]] — บทความอ่านเข้าใจ: StatArb ตามสไลด์นี้คือการสร้าง spread ที่ stationary ตรวจด้วยสถิติ 5 ตัว แล้วใช้กับ 4 กรณีศึกษา พร้อมจุดที่สไลด์พิมพ์ผิดหรือขัดกันเอง (status: draft)
 - [[mikolov-2013-phrases-explained]] — บทความอ่านเข้าใจ: เทคนิคสามอย่างที่ทำให้ Word2Vec เร็วและแม่นขึ้น ผลเทียบ NEG กับ hierarchical softmax ที่กลับด้านระหว่างคำกับ phrase และความหมายต่อการใช้กับพอร์ต 13F (status: draft)
@@ -44,7 +45,7 @@ vault: **vault-quant** · 48 โน้ต
 
 - [[statarb-research]] — วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่สามวิธี (Word2Vec, hybrid dense+BM25, GraphRAG) บน 13F เทียบ baseline ภายใต้โปรโตคอลร่วม v1 (status: active)
 
-## papers (14)
+## papers (15)
 
 - [[avellaneda-2010-statistical-arbitrage]] — generalized pairs trading ในหุ้นสหรัฐ: hedge แต่ละหุ้นด้วย β จาก regression บน sector ETF หรือ PCA factors แล้วเทรด residual แบบ OU ด้วย s-score · หลังต้นทุน PCA Sharpe 1.44 (1997–2007) แต่เหลือ 0.9 ช่วง 2003–2007 · ไม่ได้เทียบ β hedge กับ spread 1:1 (status: ingested)
 - [[barry-2025-graphrag-finance]] — BNP Paribas, Lingua Custodia และ Neo4j ทดสอบ RAG แบบ graph บน FinanceBench (150 คำถาม): แปลง chunk เป็น fact ด้วย LLM ทำให้ faithfulness สูงขึ้น 0.016–0.093 และใช้ token น้อยลงมาก · แต่วัดแค่ความสอดคล้องกับ context ไม่ได้วัดความถูกต้องของคำตอบ · ตัวเลข '6%' และ '734 เท่า' ใน abstract ตรวจกับตารางไม่ได้ตรงๆ (status: ingested)
@@ -55,6 +56,7 @@ vault: **vault-quant** · 48 โน้ต
 - [[guo-2025-lightrag]] — LightRAG สร้าง knowledge graph ด้วย LLM แบบไม่มี community แล้วค้นด้วย keyword สองระดับผ่าน vector DB · ชนะ RAG แบบ chunk 54–88% แต่ชนะ GraphRAG แค่ราว 50–55% ยกเว้นด้าน diversity · ถูกกว่า GraphRAG มากตอนค้นและตอนเพิ่มข้อมูล · ประเมินด้วย LLM ตัดสินไม่มีคำตอบอ้างอิง (status: ingested)
 - [[han-2026-rag-vs-graphrag]] — เทียบ RAG กับ GraphRAG 4 แบบภายใต้ setting เดียวกัน · ไม่มีฝ่ายไหนชนะตลอด: RAG ดีกว่าในคำถามข้อเท็จจริงเชิงรายละเอียด GraphRAG ดีกว่าในคำถามหลายขั้น · LLM-as-a-judge มี position bias ที่ทำให้ผลกลับข้างได้ ซึ่งแย้งกับวิธีประเมินของ Edge et al. (status: ingested)
 - [[lee-2026-stock-kg-reasoning]] — graph หุ้นเกาหลี 2,879 บริษัท (2023–2025) ใน Neo4j สร้างจากข้อมูลโครงสร้าง (ราคา, PER/PBR, งบการเงิน, sector, คู่แข่ง) ไม่ใช้ LLM สร้าง graph · GPT-4.1 แปลงคำถามเป็น Cypher แล้วสรุปคำตอบ · มีแค่ case study สองกรณี ไม่มีการวัดผลเชิงปริมาณ และ query ตัวอย่างไม่ตรงกับที่เนื้อความบรรยาย (status: ingested)
+- [[li-2025-finkario]] — LLM สร้าง knowledge graph จากบทวิเคราะห์หุ้นจีน (East Money, ส.ค. 2024 – ก.พ. 2025) แล้วใช้ RAG สองขั้นให้ LLM ทำนายขึ้น/ลงรายสัปดาห์ · backtest long-only ราว 6 เดือนได้ ARR 2.633 Sharpe 4.926 accuracy 0.581 · ไม่มีค่าธรรมเนียม ไม่มี significance test ผลกระจุกช่วง ก.พ. 2025 และ baseline บางตัวเป็นโมเดลที่ออกหลังช่วงทดสอบ (look-ahead) (status: ingested)
 - [[luan-2021-sparse-dense]] — dense dual encoder (BERT) ขนาดคงที่จับการซ้อนของคำได้แย่ลงเมื่อเอกสารยาวขึ้น และบางงานแพ้ BM25 · เสนอ multi-vector encoder (ME-BERT) และ hybrid ที่รวมคะแนน sparse กับ dense ด้วยน้ำหนักเดียว ซึ่งดีที่สุดหรือเกือบดีที่สุดทุกงาน (status: ingested)
 - [[mikolov-2013-phrases]] — ต่อยอด Skip-gram ด้วย negative sampling, subsampling คำที่พบบ่อย และการเรียน phrase · NEG ชนะ hierarchical softmax ใน word analogy แต่ HS + subsampling ดีที่สุดใน phrase analogy · ผู้เขียนเตือนว่า hyperparameter ที่ดีที่สุดขึ้นกับงาน (status: ingested)
 - [[mikolov-2013-word2vec]] — paper ต้นทางของ Word2Vec: เสนอ CBOW และ Skip-gram ที่ตัด hidden layer ออกจึงฝึกบนข้อมูลหลายพันล้านคำได้ถูกกว่า NNLM · Skip-gram ดีที่สุดด้าน semantic · ฉบับนี้ใช้ hierarchical softmax ไม่มี negative sampling (status: ingested)

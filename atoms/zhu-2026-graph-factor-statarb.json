@@ -1,0 +1,109 @@
+{
+ "source": "zhu-2026-graph-factor-statarb",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {
+   "claim": 1,
+   "label": "loading ขึ้นกับ graph + characteristics",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 2,
+   "label": "FADE: correlation หลังตัด factor",
+   "concepts": [
+    "community-detection"
+   ]
+  },
+  {
+   "claim": 4,
+   "label": "CRSP point-in-time PERMNO",
+   "concepts": [
+    "look-ahead-bias"
+   ]
+  },
+  {
+   "claim": 6,
+   "label": "gross Sharpe 1.78 vs PCA 0.55",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 7,
+   "label": "graph +0.19 Sharpe มีนัยสำคัญ",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 9,
+   "label": "5 bps ทุกวิธีติดลบ",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 11,
+   "label": "SPONGE cluster-σ เพิ่ม Sharpe",
+   "concepts": [
+    "community-detection",
+    "mean-reversion"
+   ]
+  },
+  {
+   "claim": 13,
+   "label": "ใช้กับโปรโตคอล v1 ตรงๆ ไม่ได้",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "ข้อได้เปรียบจาก มี.ค. 2020",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 15,
+   "label": "macro รายเดือน ณ วันเดียวกัน?",
+   "concepts": [
+    "look-ahead-bias"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 6,
+   "to": "avellaneda-2010-statistical-arbitrage#1",
+   "rel": "differs",
+   "reason": "PCA แบบ Avellaneda–Lee ได้ gross Sharpe 0.550 ช่วง 2015–2024 ในงานนี้ เทียบกับ 1.44 หลังต้นทุนช่วง 1997–2007 ใน WP 2008 · คนละช่วงและ universe"
+  },
+  {
+   "from": 11,
+   "to": "jin-2023-correlation-clustering#4",
+   "rel": "supports",
+   "reason": "ทั้งสองใช้ SPONGE แบ่งกลุ่มหุ้นจาก graph ที่มีเครื่องหมาย · Jin เทรดในกลุ่ม Zhu ใช้กลุ่มคำนวณตัวหารของ s-score"
+  },
+  {
+   "from": 9,
+   "to": "korniejczuk-2024-graph-clustering#1",
+   "rel": "supports",
+   "reason": "ทั้งสองพบว่า stat arb รายวันที่ใช้ graph เสียผลมากเมื่อหักต้นทุน: Zhu ทุกวิธีติดลบที่ 5 bps · Korniejczuk ผลของ Jin เหลือ Sharpe 0.28 ที่ 0.05%"
+  },
+  {
+   "from": 4,
+   "to": "korniejczuk-2024-graph-clustering#15",
+   "rel": "explains",
+   "reason": "การผูกหุ้นด้วย PERMNO และรายชื่อจาก CRSP กันปัญหา ticker เปลี่ยนเจ้าของที่สงสัยในข้อมูล Yahoo ของ Korniejczuk"
+  },
+  {
+   "from": 5,
+   "to": "avellaneda-2010-statistical-arbitrage#7",
+   "rel": "supports",
+   "reason": "ใช้กฎ s-score ของ Avellaneda–Lee เดียวกันกับทุก factor model เพื่อเทียบคุณภาพ residual"
+  }
+ ]
+}

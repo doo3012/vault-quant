@@ -52,6 +52,9 @@ backtest ใช้ข้อมูลที่ ณ เวลาตัดสิน
   · แต่ช่วง out-of-sample ถูกใช้ซ้ำในทุก sensitivity analysis และการเลือกความถี่ rebalance ตัดสินหลังเห็นผลช่วงที่รวม out-of-sample (p. 7–8, 22, 30) ซึ่งเป็นการรั่วของข้อมูลชุดทดสอบเข้าการออกแบบแบบเดียวกับ schema ของ [[barry-2025-graphrag-finance]] (interpretation เรา)
   · และกำไรหลักมาจาก ticker ที่ผู้เขียนบรรยายว่า volume ต่ำ (p. 20) ซึ่งอาจเป็นราคาของบริษัทอื่นที่ใช้ ticker ซ้ำ รายชื่อ point-in-time จึงต้องผูกกับรหัสที่ไม่เปลี่ยน (เช่น CUSIP หรือ PERMNO) ไม่ใช่ ticker (interpretation เรา ยังไม่ได้ตรวจ)
 
+- universe point-in-time ที่ครบกว่า: [[zhu-2026-graph-factor-statarb]] ใช้ตาราง membership ของ S&P 500 ใน CRSP ผูกด้วย PERMNO และรวม delisting return ของวันสุดท้าย (WP p. 10) ซึ่งกันทั้ง survivorship และปัญหา ticker เปลี่ยนเจ้าของที่พบใน [[korniejczuk-2024-graph-clustering]]
+  · แต่ข้อมูล macro รายเดือนจาก FRED-MD ถูกใช้เป็นค่า "ณ วันเดียวกัน" โดย paper ไม่บอกว่าเลื่อนตามวันเผยแพร่หรือใช้ข้อมูลรุ่นไหน (WP p. 10–12) · ข้อมูลที่เผยแพร่เป็นงวดต้องใช้ตามวันเผยแพร่ เหมือนที่โปรโตคอล v1 ทำกับ 13F (interpretation เรา)
+
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
 |---|---|---|---|
@@ -70,6 +73,7 @@ backtest ใช้ข้อมูลที่ ณ เวลาตัดสิน
 | [[bastakoti-2026-graph-rag-sentiment]] | เพิ่ม | ตัวอย่าง graph หุ้นจากข่าวที่เก็บวันเผยแพร่แต่ไม่ใช้ในการสร้าง graph และไม่ระบุช่วงข่าว จึงสร้าง graph ณ วันในอดีตไม่ได้ | p. 2–3 |
 | [[rasmussen-2025-zep-graphiti]] | เพิ่ม | เวลาสองแกน (เป็นจริง vs รู้เมื่อไร) เป็นโครงสร้างที่ใช้ทำ point-in-time graph ได้ แต่การดึง fact และเวลาใช้ LLM | p. 2–3 |
 | [[guo-2025-lightrag]] | เพิ่ม | graph ที่อัปเดตด้วย union ไม่เก็บวันที่ ต้องเก็บ snapshot เองเพื่อให้เป็น point-in-time | p. 10748–10749, 10754 |
+| [[zhu-2026-graph-factor-statarb]] | เพิ่ม | ตัวอย่าง universe point-in-time ที่ดี (รายชื่อ S&P 500 ในอดีตจาก CRSP ผูก PERMNO รวม delisting return) แต่ใช้ macro รายเดือน "ณ วันเดียวกัน" โดยไม่บอกการจัดการวันเผยแพร่ และเปิดสถานะที่ราคาปิดเดียวกับสัญญาณ | WP p. 10–12, 18 |
 | [[korniejczuk-2024-graph-clustering]] | เพิ่ม | ใช้รายชื่อ S&P 500 ในอดีต (point-in-time universe) แต่ใช้ช่วง out-of-sample ซ้ำในการเลือกค่า และราคาจาก Yahoo ที่ ticker อาจเปลี่ยนเจ้าของ | p. 5, 7–8, 20–30 |
 
 ## ข้อมูลที่ขัดกัน

@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 80 โน้ต
+vault: **vault-quant** · 82 โน้ต
 
 ## sources (4)
 
@@ -23,7 +23,7 @@ vault: **vault-quant** · 80 โน้ต
 - [[retrieval-augmented-generation]] — ให้ LLM ตอบคำถามจากเอกสารภายนอกโดยดึงข้อความที่เกี่ยวข้องมาใส่ context · vector RAG ดีกับคำถามขั้นเดียวเชิงรายละเอียด · GraphRAG ดีกับคำถามหลายขั้นหรือระดับทั้งคลังแต่แพงกว่า · ไม่มีฝ่ายชนะตลอด และการให้ LLM ตัดสินมี position bias
 - [[statistical-arbitrage]] — StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน
 
-## articles (29)
+## articles (30)
 
 - [[araci-2019-finbert-explained]] — บทความอ่านเข้าใจ: วิทยานิพนธ์ปริญญาโทที่ฝึก BERT ต่อบนข่าว Reuters 2008–2010 แล้วจำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง ได้ accuracy 0.86 แต่ BERT ธรรมดาได้แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด ซึ่งดีต่อการกัน look-ahead · แต่วัดผลต่อบริษัทเดียวในประโยคเดียว ไม่ใช่ความสัมพันธ์ระหว่างหุ้น (status: draft)
 - [[avellaneda-2010-statistical-arbitrage-explained]] — บทความอ่านเข้าใจ: แยกผลตอบแทนหุ้นเป็นส่วนของ factor (ETF หรือ PCA) กับ residual แล้วเทรด residual แบบ OU ด้วย s-score · ผลลดลงหลัง 2002 · ใช้เป็นแบบของ H-001 ได้ แต่ไม่ได้ตอบว่า β ดีกว่า 1:1 (status: draft)
@@ -54,12 +54,13 @@ vault: **vault-quant** · 80 โน้ต
 - [[thakur-2021-beir-explained]] — บทความอ่านเข้าใจ: benchmark 18 ชุดข้อมูลที่วัดการค้นเอกสารนอกโดเมนที่ฝึก ผลที่ BM25 ชนะ dense หลายตัว เหตุที่ผลในโดเมนหลอกตา และ bias ของชุดประเมิน · บทเรียนสำหรับการออกแบบการทดสอบ H-002 (status: draft)
 - [[traag-2019-leiden-explained]] — บทความอ่านเข้าใจ: ทำไม Louvain อาจให้กลุ่มที่ขาดจากกัน Leiden แก้ด้วยขั้น refinement อย่างไร ผลบนเครือข่ายจริง และสิ่งที่ต้องกำหนดล่วงหน้าถ้าจะใช้ community เลือกคู่หุ้นใน H-005 (status: draft)
 - [[zaratiana-2024-gliner-explained]] — บทความอ่านเข้าใจ: GLiNER จับคู่ช่วงคำกับชื่อชนิด entity ใน encoder ตัวเดียว ได้ผล zero-shot ดีกว่า ChatGPT บน benchmark ทั่วไปด้วยโมเดลเล็กกว่ามาก แต่ F1 ยังราว 48–61 ไม่มีข้อมูลการเงิน และไม่เชื่อมชื่อกับ ticker · เป็นฐานของโมเดลที่ H-004 อาจใช้ (status: draft)
+- [[zhu-2026-graph-factor-statarb-explained]] — บทความอ่านเข้าใจ: GIDF เป็น factor model หนึ่งตัวที่ loading ของแต่ละหุ้นขึ้นกับ graph ความสัมพันธ์ของผลตอบแทนหลังตัด factor หลัก แล้วเทรด residual ด้วยกฎของ Avellaneda–Lee · S&P 500 point-in-time 2015–2024 ได้ gross Sharpe 1.78 เทียบ PCA 0.55 และ graph เพิ่ม Sharpe ราว 0.19 อย่างมีนัยสำคัญทางสถิติ · แต่ที่ต้นทุน 5 bps ทุกวิธีติดลบ และเทรดที่ราคาปิดเดียวกับสัญญาณ · การออกแบบการทดสอบ (point-in-time, ablation, ทดสอบผลต่าง Sharpe) เป็นแบบที่โปรโตคอล v1 ใช้ได้ (status: draft)
 
 ## projects (1)
 
 - [[statarb-research]] — วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่สามวิธี (Word2Vec, hybrid dense+BM25, GraphRAG) บน 13F เทียบ baseline ภายใต้โปรโตคอลร่วม v1 (status: active)
 
-## papers (26)
+## papers (27)
 
 - [[araci-2019-finbert]] — FinBERT = BERT-base ที่ฝึกต่อบนข่าว Reuters ช่วง 2008–2010 แล้ว fine-tune จำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง · Financial PhraseBank accuracy 0.86 F1 0.84 (0.97/0.95 บนประโยคที่ผู้ติดป้ายเห็นตรงกันหมด) · แต่ BERT ที่ไม่ฝึกต่อได้ 0.85/0.84 แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด · ไม่ได้ทดสอบกับราคา (status: ingested)
 - [[avellaneda-2010-statistical-arbitrage]] — generalized pairs trading ในหุ้นสหรัฐ: hedge แต่ละหุ้นด้วย β จาก regression บน sector ETF หรือ PCA factors แล้วเทรด residual แบบ OU ด้วย s-score · หลังต้นทุน PCA Sharpe 1.44 (1997–2007) แต่เหลือ 0.9 ช่วง 2003–2007 · ไม่ได้เทียบ β hedge กับ spread 1:1 (status: ingested)
@@ -87,6 +88,7 @@ vault: **vault-quant** · 80 โน้ต
 - [[thakur-2021-beir]] — benchmark 18 ชุดข้อมูลสำหรับวัดการค้นเอกสารนอกโดเมนที่ฝึก · BM25 เป็น baseline ที่แข็ง dense หลายตัวแพ้ BM25 เฉลี่ย · ผลในโดเมนที่ฝึกไม่ได้บอกผลนอกโดเมน · ชุดประเมินที่สร้างด้วยวิธี lexical ลำเอียงไปทาง lexical (status: ingested)
 - [[traag-2019-leiden]] — Louvain อาจให้ community ที่เชื่อมกันไม่ดีหรือขาดออกจากกัน (สูงสุด 25% และ 16% ในเครือข่ายจริง) · Leiden เพิ่มขั้น refinement รับประกันว่าทุก community เชื่อมกัน เร็วกว่าและได้ modularity สูงกว่า · ผลขึ้นกับ resolution γ และมีความสุ่ม (θ, ลำดับ node) ต้องรันหลายรอบ (status: ingested)
 - [[zaratiana-2024-gliner]] — NER แบบ zero-shot ด้วย encoder ขนาดเล็ก (50M–0.3B) จับคู่ span ในข้อความกับชื่อชนิด entity ที่ผู้ใช้กำหนด · GLiNER-L ได้ F1 เฉลี่ย 60.9 บน OOD benchmark เทียบ ChatGPT 47.5 และ 47.8 บน 20 ชุดเทียบ 36.5 · ฝึกด้วย Pile-NER ที่ ChatGPT ติดป้าย · ไม่มีชุดข้อมูลการเงินและไม่เชื่อม entity กับ ticker (status: ingested)
+- [[zhu-2026-graph-factor-statarb]] — factor model หนึ่งตัวที่ loading ของแต่ละหุ้นมาจาก graph attention บน graph ความสัมพันธ์ของ residual หลังตัด factor หลัก (FADE) + firm characteristics + macro · S&P 500 point-in-time จาก CRSP out-of-sample 2015–2024 ด้วยกฎ s-score ของ Avellaneda–Lee: gross Sharpe 1.78 เทียบ PCA 0.55 และ FF6 0.93 · graph เพิ่ม Sharpe 0.19 จากแบบไม่มี graph · แต่ที่ต้นทุน 5 bps ทุกวิธีติดลบรวม GIDF (−0.43) และเทรดที่ราคาปิดเดียวกับสัญญาณ (status: ingested)
 
 ## hypotheses (11)
 

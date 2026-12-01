@@ -53,7 +53,7 @@ paper แบ่ง pairs trading เป็น identification → selection ด�
 - mutual top-K ในโปรโตคอล v1 ([[statarb-research]] ข้อ 5) ปล่อยให้หุ้นอยู่หลายคู่ได้ ถ้ารันแล้วหุ้นกระจุกแบบที่ Qureshi & Zaman พบ ควรเพิ่มขั้น matching ก่อนหรือหลัง top-K (ต้องตัดสินก่อน pre-register ไม่ใช่หลังเห็นผล)
 - matching กับคะแนนคู่ที่ไม่ใช่ ADF (cosine ของ embedding, คะแนน graph) ยังลด covariance ได้เท่าเดิมหรือไม่ vault ยังไม่มีหลักฐาน
 - ผลของ matching มาจากการกระจายหุ้น หรือจากต้นทุนที่ต่ำกว่าเพราะ turnover ต่ำ แยกกันอย่างไร
-- งาน graph-based pair selection อีกหนึ่งชิ้นใน `reading-list.md` ( Zhu 2026) ยังไม่ได้ ingest
+- ingest หมวด Graph-Based Pair Selection ใน `reading-list.md` ครบแล้ว · [[zhu-2026-graph-factor-statarb]] ใช้ graph ในขั้นสร้าง residual ไม่ใช่การเลือกคู่ จึงบันทึกไว้ที่ [[statistical-arbitrage]] แทน
 
 ## เกี่ยวข้องกับ
 - [[statistical-arbitrage]] · [[cointegration]] · [[asset-embeddings]] · [[community-detection]]

@@ -1,8 +1,8 @@
 ---
 type: concept
 title: "การเลือกคู่ (pair selection) ใน pairs trading"
-summary: "ขั้นเลือกว่าจะเทรดคู่หุ้นคู่ไหนก่อนดูสัญญาณ · คะแนนคู่มาจาก cointegration, embedding หรือ graph · แล้วต้องตัดสินว่าหุ้นตัวเดียวอยู่หลายคู่ได้หรือไม่: top-K ปล่อยให้ซ้ำ maximum weight matching ห้ามซ้ำ ซึ่ง Qureshi & Zaman พบว่าลด covariance และ turnover"
-aliases: ["pair selection", "pairs selection", "การเลือกคู่", "การจับคู่หุ้น", "maximum weight matching", "graphical matching", "mutual top-K"]
+summary: "ขั้นเลือกว่าจะเทรดคู่หุ้นคู่ไหนก่อนดูสัญญาณ · คะแนนคู่มาจาก cointegration, embedding หรือ graph · แล้วต้องตัดสินว่าหุ้นตัวเดียวอยู่หลายคู่ได้หรือไม่: top-K ปล่อยให้ซ้ำ maximum weight matching ห้ามซ้ำ ซึ่ง Qureshi & Zaman พบว่าลด covariance และ turnover · อีกแนวคือเลือกเป็นกลุ่มด้วย clustering ซึ่ง Jin et al. พบว่าได้ผลใกล้กับกลุ่มตาม industry"
+aliases: ["pair selection", "pairs selection", "การเลือกคู่", "การจับคู่หุ้น", "maximum weight matching", "graphical matching", "mutual top-K", "group selection", "cluster-based statistical arbitrage"]
 model: "claude-opus-5-5"
 tags: [concept]
 created: 2026-12-01
@@ -28,12 +28,15 @@ paper แบ่ง pairs trading เป็น identification → selection ด�
 - **ผลต่อความเสี่ยง:** ในแบบจำลองของ Qureshi & Zaman สองคู่ cointegrated ที่ใช้หุ้นร่วมกันมี covariance เป็นบวก (Theorem 2) และในพอร์ต baseline ส่วนนี้คิดเป็น 50% ของ variance ([[qureshi-2024-graphical-matching]] p. 8, 12)
 - **maximum weight matching:** เลือกชุดคู่ที่ผลรวมคะแนนสูงสุดโดยหุ้นแต่ละตัวอยู่ได้คู่เดียว ได้ไม่เกิน n/2 คู่ และคู่ที่คะแนนสูงสุดอาจไม่ถูกเลือกถ้าหุ้นตัวนั้นไปจับคู่อื่นแล้วผลรวมสูงกว่า ([[qureshi-2024-graphical-matching]] p. 14)
   บน S&P 500 ม.ค. 2017–พ.ค. 2023 ได้ gross Sharpe 1.23 เทียบ 0.34–0.48 ของ top-250 p-value และ turnover เป็นหนึ่งในสาม ([[qureshi-2024-graphical-matching]] p. 20, 22 · ช่วงเดียว ไม่มี out-of-sample ดู claim 15 ของ source note)
+- **เลือกเป็นกลุ่มแทนคู่:** แบ่งหุ้นเป็นกลุ่มที่ไม่ทับกันด้วย clustering บน correlation แล้วเทรดหุ้นแต่ละตัวเทียบค่าเฉลี่ยกลุ่ม ([[jin-2023-correlation-clustering]] WP p. 8–9)
+  baseline ที่จัดกลุ่มตาม industry FF12 ได้ Sharpe 1.08 เทียบ 0.85–1.11 ของ clustering ห้าแบบ ([[jin-2023-correlation-clustering]] WP p. 13 Table 1 · ก่อนต้นทุน ไม่มี out-of-sample) แปลว่าวิธีเลือกกลุ่มหรือคู่แบบใหม่ต้องชนะ industry ได้ก่อน (interpretation เรา)
 - **อีกทางแก้หุ้นซ้ำ:** triangulation รวม vote ของทุกคู่ที่หุ้นอยู่เป็นคะแนนสุทธิต่อหุ้น แล้วเทรดเป็นรายหุ้น ([[popquants-statistical-arbitrage-workshop-2026]] p. 33–35) ต่างจาก matching ที่ห้ามซ้ำตั้งแต่เลือกคู่ (interpretation เรา)
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
 |---|---|---|---|
 | [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | เลือกคู่ด้วย cosine ของ Word2Vec จาก 13F + mutual top-K · triangulation รวม vote ต่อหุ้น | p. 33–35, 70–72, 89 |
+| [[jin-2023-correlation-clustering]] | เพิ่ม | เลือกเป็นกลุ่มด้วย signed clustering บน correlation · ได้ผลใกล้กับกลุ่มตาม industry FF12 · ไม่หักต้นทุน | WP p. 8–17 |
 | [[qureshi-2024-graphical-matching]] | เพิ่ม | top-K ตาม p-value ทำให้หุ้นกระจุก · maximum weight matching ห้ามหุ้นซ้ำ ลด covariance และ turnover · ผลช่วงเดียวไม่มี out-of-sample | p. 8–14, 18–24 |
 
 ## ข้อมูลที่ขัดกัน
@@ -43,8 +46,8 @@ paper แบ่ง pairs trading เป็น identification → selection ด�
 - mutual top-K ในโปรโตคอล v1 ([[statarb-research]] ข้อ 5) ปล่อยให้หุ้นอยู่หลายคู่ได้ ถ้ารันแล้วหุ้นกระจุกแบบที่ Qureshi & Zaman พบ ควรเพิ่มขั้น matching ก่อนหรือหลัง top-K (ต้องตัดสินก่อน pre-register ไม่ใช่หลังเห็นผล)
 - matching กับคะแนนคู่ที่ไม่ใช่ ADF (cosine ของ embedding, คะแนน graph) ยังลด covariance ได้เท่าเดิมหรือไม่ vault ยังไม่มีหลักฐาน
 - ผลของ matching มาจากการกระจายหุ้น หรือจากต้นทุนที่ต่ำกว่าเพราะ turnover ต่ำ แยกกันอย่างไร
-- งาน graph-based pair selection อีกห้าชิ้นใน `reading-list.md` (Jin 2023, Korniejczuk 2024, Šarić 2024, Tatsumura 2023, Zhu 2026) ยังไม่ได้ ingest
+- งาน graph-based pair selection อีกสี่ชิ้นใน `reading-list.md` (Korniejczuk 2024, Šarić 2024, Tatsumura 2023, Zhu 2026) ยังไม่ได้ ingest
 
 ## เกี่ยวข้องกับ
 - [[statistical-arbitrage]] · [[cointegration]] · [[asset-embeddings]] · [[community-detection]]
-- [[qureshi-2024-graphical-matching-explained]]
+- [[qureshi-2024-graphical-matching-explained]] · [[jin-2023-correlation-clustering-explained]]

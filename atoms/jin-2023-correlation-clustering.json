@@ -1,0 +1,117 @@
+{
+ "source": "jin-2023-correlation-clustering",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {
+   "claim": 1,
+   "label": "clustering Sharpe 0.85–1.11",
+   "concepts": [
+    "statistical-arbitrage",
+    "community-detection"
+   ]
+  },
+  {
+   "claim": 2,
+   "label": "FF12 Sharpe 1.08 · SPY 0.32",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 3,
+   "label": "residual return จาก β กับ SPY",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 4,
+   "label": "signed spectral clustering 5 แบบ",
+   "concepts": [
+    "community-detection"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "K จาก Marchenko–Pastur / 90%",
+   "concepts": [
+    "community-detection"
+   ]
+  },
+  {
+   "claim": 6,
+   "label": "long loser short winner ในกลุ่ม",
+   "concepts": [
+    "mean-reversion",
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "corr กับ FF12 0.72–0.75",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 11,
+   "label": "ARI กับ FF12 13–15%",
+   "concepts": [
+    "community-detection"
+   ]
+  },
+  {
+   "claim": 13,
+   "label": "ไม่หักต้นทุน ไม่มี OOS",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "FF12 ชนะเกือบทุกวิธี",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 15,
+   "label": "K ของ MP ถูกจำกัดด้วย window",
+   "concepts": [
+    "community-detection"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 3,
+   "to": "avellaneda-2010-statistical-arbitrage#3",
+   "rel": "differs",
+   "reason": "ทั้งสองหัก factor ด้วย β แล้วดู residual แต่ Jin ใช้ SPY ตัวเดียว ส่วน Avellaneda ใช้ sector ETF หรือ PCA 15 ตัว · ทั้งสองใช้ window 60 วัน"
+  },
+  {
+   "from": 6,
+   "to": "popquants-statistical-arbitrage-workshop-2026#4",
+   "rel": "differs",
+   "reason": "Jin เทียบหุ้นกับค่าเฉลี่ยกลุ่ม ส่วน triangulation รวม vote จากหลายคู่เป็นคะแนนรายหุ้น · ทั้งสองเทรดรายหุ้นไม่ใช่สองขาของคู่"
+  },
+  {
+   "from": 13,
+   "to": "qureshi-2024-graphical-matching#10",
+   "rel": "differs",
+   "reason": "Jin ไม่หักต้นทุนเลย ส่วน Qureshi หัก 1% ต่อปีต่อหุ้น · ทั้งสองไม่ได้คิดต้นทุนตาม bps × turnover"
+  },
+  {
+   "from": 5,
+   "to": "traag-2019-leiden#1",
+   "rel": "differs",
+   "reason": "spectral clustering ต้องกำหนด K (เลือกด้วย MP หรือ 90% variance) ส่วน Leiden หาจำนวนกลุ่มเองจาก quality function"
+  },
+  {
+   "from": 14,
+   "to": "H-005",
+   "rel": "questions",
+   "reason": "clustering จากราคาชนะกลุ่ม industry FF12 ได้น้อยมากก่อนต้นทุน H-005 ควรเทียบกับคู่ใน industry เดียวกันด้วย"
+  }
+ ]
+}

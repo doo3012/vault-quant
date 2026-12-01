@@ -35,6 +35,7 @@ GraphRAG ใช้ community เป็นหน่วยสรุปข้อม
 | [[edge-2024-graphrag]] | เพิ่ม | ใช้ Leiden แบบลำดับชั้นแบ่ง graph ที่ LLM สร้างเพื่อสรุปเป็นชั้น | p. 5–6 |
 | [[rasmussen-2025-zep-graphiti]] | เพิ่ม | ใช้ label propagation ที่ขยายทีละ node แทน Leiden แลกกับการเบี่ยงจากการรันใหม่ | p. 4 |
 | [[guo-2025-lightrag]] | เพิ่ม | ตัดขั้น community ออก ใช้เพื่อนบ้านหนึ่งขั้นแทน | p. 10748–10749 |
+| [[korniejczuk-2024-graph-clustering]] | เพิ่ม | ใช้ SPONGEsym บน correlation 30 วัน และใช้คุณสมบัติของกลุ่ม (degree ในกลุ่ม ความหนาแน่น ขนาดกลุ่ม) เป็น feature ของ classifier กรองสัญญาณ | p. 8–10 |
 | [[jin-2023-correlation-clustering]] | เพิ่ม | signed spectral clustering บน correlation ของ residual return แล้วเทรด mean reversion ในกลุ่ม · ได้ผลใกล้กับกลุ่มตาม industry FF12 | WP p. 3–17 |
 
 ## ข้อมูลที่ขัดกัน

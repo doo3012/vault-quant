@@ -1,0 +1,116 @@
+{
+ "source": "korniejczuk-2024-graph-clustering",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {
+   "claim": 1,
+   "label": "replicate Jin: ต้นทุน 0.05% → Sharpe 0.28",
+   "concepts": [
+    "statistical-arbitrage",
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 2,
+   "label": "ต้นทุนสะสม ~4 เท่าของกำไรสุทธิ",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 3,
+   "label": "rebalance 10 วัน · correlation 30 วัน",
+   "concepts": [
+    "community-detection"
+   ]
+  },
+  {
+   "claim": 4,
+   "label": "feature จาก graph + ป้ายกำไร 4%",
+   "concepts": [
+    "community-detection"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "ensemble 5 classifier · เกณฑ์ 0.6",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 7,
+   "label": "OOS ARC 49% IR* 1.30",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "ตัด EP+CPWR เหลือ 10.7% MDD 51%",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "3 วัน & 5 วัน → ล้มละลาย",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 13,
+   "label": "ใช้ out-of-sample ซ้ำ",
+   "concepts": [
+    "look-ahead-bias"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "t = 2118 ใช้ไม่ได้",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 15,
+   "label": "ticker อาจเปลี่ยนเจ้าของ",
+   "concepts": [
+    "look-ahead-bias"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 1,
+   "to": "jin-2023-correlation-clustering#13",
+   "rel": "supports",
+   "reason": "Jin ไม่หักต้นทุน (claim 13) · Korniejczuk replicate แล้วหัก 0.05% ต่อครั้ง ผลเหลือ 2.44% ต่อปี Sharpe 0.28 จาก 10.24% / 1.17"
+  },
+  {
+   "from": 1,
+   "to": "jin-2023-correlation-clustering#1",
+   "rel": "supports",
+   "reason": "replication ไม่มีต้นทุนได้ 10.24% Sharpe 1.17 ใกล้กับ SPONGEsym 90% Eigen ของต้นฉบับ 12.20% / 1.10"
+  },
+  {
+   "from": 3,
+   "to": "jin-2023-correlation-clustering#7",
+   "rel": "differs",
+   "reason": "Jin ใช้ correlation 5 วัน rebalance 3 วัน · Korniejczuk เปลี่ยนเป็น 30 วัน และ 10 วันเพื่อลดต้นทุน"
+  },
+  {
+   "from": 8,
+   "to": "qureshi-2024-graphical-matching#11",
+   "rel": "supports",
+   "reason": "ทั้งสองชี้ว่าความเสี่ยงของพอร์ตกระจุกในหุ้นไม่กี่ตัว: Qureshi ผ่าน concentration ของคู่ Korniejczuk ผ่านกำไรที่มาจากหุ้นสองตัว"
+  },
+  {
+   "from": 13,
+   "to": "barry-2025-graphrag-finance#4",
+   "rel": "supports",
+   "reason": "ทั้งสองเป็นตัวอย่างข้อมูลชุดทดสอบรั่วเข้าการออกแบบ: Korniejczuk เลือกค่าบน out-of-sample · Barry สร้าง schema จากคำถามทดสอบ"
+  }
+ ]
+}

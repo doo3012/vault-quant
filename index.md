@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 71 โน้ต
+vault: **vault-quant** · 73 โน้ต
 
 ## sources (4)
 
@@ -23,7 +23,7 @@ vault: **vault-quant** · 71 โน้ต
 - [[retrieval-augmented-generation]] — ให้ LLM ตอบคำถามจากเอกสารภายนอกโดยดึงข้อความที่เกี่ยวข้องมาใส่ context · vector RAG ดีกับคำถามขั้นเดียวเชิงรายละเอียด · GraphRAG ดีกับคำถามหลายขั้นหรือระดับทั้งคลังแต่แพงกว่า · ไม่มีฝ่ายชนะตลอด และการให้ LLM ตัดสินมี position bias
 - [[statistical-arbitrage]] — StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน
 
-## articles (26)
+## articles (27)
 
 - [[araci-2019-finbert-explained]] — บทความอ่านเข้าใจ: วิทยานิพนธ์ปริญญาโทที่ฝึก BERT ต่อบนข่าว Reuters 2008–2010 แล้วจำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง ได้ accuracy 0.86 แต่ BERT ธรรมดาได้แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด ซึ่งดีต่อการกัน look-ahead · แต่วัดผลต่อบริษัทเดียวในประโยคเดียว ไม่ใช่ความสัมพันธ์ระหว่างหุ้น (status: draft)
 - [[avellaneda-2010-statistical-arbitrage-explained]] — บทความอ่านเข้าใจ: แยกผลตอบแทนหุ้นเป็นส่วนของ factor (ETF หรือ PCA) กับ residual แล้วเทรด residual แบบ OU ด้วย s-score · ผลลดลงหลัง 2002 · ใช้เป็นแบบของ H-001 ได้ แต่ไม่ได้ตอบว่า β ดีกว่า 1:1 (status: draft)
@@ -36,6 +36,7 @@ vault: **vault-quant** · 71 โน้ต
 - [[guo-2025-lightrag-explained]] — บทความอ่านเข้าใจ: LightRAG ตัดขั้น community ของ GraphRAG ออก ค้น entity และ relation ด้วย keyword สองระดับ ชนะ RAG แบบ chunk ชัดเจนแต่สูสีกับ GraphRAG ยกเว้นด้าน diversity ถูกกว่ามากตอนค้นและตอนเพิ่มข้อมูล และทำไมยังใช้เลือกคู่หุ้นตรงๆ ไม่ได้ (status: draft)
 - [[han-2026-rag-vs-graphrag-explained]] — บทความอ่านเข้าใจ: เทียบ RAG กับ GraphRAG สี่แบบภายใต้ setting เดียวกัน ผลที่แต่ละฝ่ายชนะคนละงาน ต้นทุนของ graph และ position bias ของ LLM-as-a-judge ที่ทำให้ต้องอ่านผลของ Edge et al. อย่างระวัง (status: draft)
 - [[jin-2023-correlation-clustering-explained]] — บทความอ่านเข้าใจ: ใช้ signed spectral clustering แบ่งหุ้นราว 600 ตัวเป็นกลุ่มจาก correlation ของ residual return แล้ว long ตัวที่แย่กว่าค่าเฉลี่ยกลุ่ม short ตัวที่ดีกว่า · ได้ 10–12% ต่อปี Sharpe ราว 1 แต่การจัดกลุ่มตาม industry ได้ผลใกล้กัน ไม่มีการหักต้นทุนทั้งที่เทรดทุก 3 วัน และไม่มี out-of-sample · บทเรียนสำหรับ H-005 คือต้องชนะ baseline แบบ industry ก่อน (status: draft)
+- [[korniejczuk-2024-graph-clustering-explained]] — บทความอ่านเข้าใจ: การ replicate กลยุทธ์ clustering ของ Jin et al. พบว่าต้นทุน 0.05% ต่อครั้งทำให้ผลเหลือต่ำกว่า SPY · ผู้เขียนลดความถี่การเทรดและกรองสัญญาณด้วย ensemble classifier ได้ผลตอบแทนสูงมากช่วง 2006–2022 แต่กำไรส่วนใหญ่มาจากหุ้นสองตัวที่ข้อมูลน่าสงสัย และช่วง out-of-sample ถูกใช้ซ้ำในการเลือกค่า · ส่วนที่เชื่อได้มากที่สุดคือผล replication (status: draft)
 - [[kumar-2026-finreflectkg-explained]] — บทความอ่านเข้าใจ: benchmark 755 คำถามจาก 10-K ของ S&P 100 วัดว่าตัวตรวจ hallucination ทำงานอย่างไรเมื่อได้ triplet ที่ LLM ดึงมาโดยไม่ตรวจ · ตัวตรวจส่วนใหญ่แย่ลงมาก ยกเว้นแบบ embedding · ข้อผิดพลาดที่พบบ่อยที่สุดคือเวลาไม่ตรง · และ F1 ในตารางหลอกตาเพราะคลาสไม่สมดุล (status: draft)
 - [[lee-2026-stock-kg-reasoning-explained]] — บทความอ่านเข้าใจ: graph หุ้นเกาหลี 2,879 บริษัทสร้างจากข้อมูลโครงสร้างโดยไม่ใช้ LLM แล้วให้ GPT-4.1 แปลงคำถามเป็น Cypher · มีแค่ case study สองกรณีที่ query ไม่ตรงกับคำบรรยาย ไม่มีการวัดผล · สิ่งที่ใช้ได้กับงานเราคือแนวคิดใช้รายชื่อคู่แข่งจากรายงานนักวิเคราะห์เป็นแหล่งคู่หุ้น (status: draft)
 - [[li-2025-finkario-explained]] — บทความอ่านเข้าใจ: FinKario ให้ LLM สร้าง graph จากบทวิเคราะห์หุ้นจีนแล้วทำนายขึ้น/ลงรายสัปดาห์ backtest ราว 6 เดือนดูดีมาก แต่ไม่มีค่าธรรมเนียม ไม่มี significance test ผลกระจุกช่วง rally ก.พ. 2025 accuracy นำ baseline แค่ 0.006 และ LLM อาจรู้อนาคต · ใช้เป็นตัวอย่างว่าทำไมโปรโตคอล v1 ต้องเข้ม (status: draft)
@@ -56,7 +57,7 @@ vault: **vault-quant** · 71 โน้ต
 
 - [[statarb-research]] — วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่สามวิธี (Word2Vec, hybrid dense+BM25, GraphRAG) บน 13F เทียบ baseline ภายใต้โปรโตคอลร่วม v1 (status: active)
 
-## papers (23)
+## papers (24)
 
 - [[araci-2019-finbert]] — FinBERT = BERT-base ที่ฝึกต่อบนข่าว Reuters ช่วง 2008–2010 แล้ว fine-tune จำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง · Financial PhraseBank accuracy 0.86 F1 0.84 (0.97/0.95 บนประโยคที่ผู้ติดป้ายเห็นตรงกันหมด) · แต่ BERT ที่ไม่ฝึกต่อได้ 0.85/0.84 แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด · ไม่ได้ทดสอบกับราคา (status: ingested)
 - [[avellaneda-2010-statistical-arbitrage]] — generalized pairs trading ในหุ้นสหรัฐ: hedge แต่ละหุ้นด้วย β จาก regression บน sector ETF หรือ PCA factors แล้วเทรด residual แบบ OU ด้วย s-score · หลังต้นทุน PCA Sharpe 1.44 (1997–2007) แต่เหลือ 0.9 ช่วง 2003–2007 · ไม่ได้เทียบ β hedge กับ spread 1:1 (status: ingested)
@@ -68,6 +69,7 @@ vault: **vault-quant** · 71 โน้ต
 - [[guo-2025-lightrag]] — LightRAG สร้าง knowledge graph ด้วย LLM แบบไม่มี community แล้วค้นด้วย keyword สองระดับผ่าน vector DB · ชนะ RAG แบบ chunk 54–88% แต่ชนะ GraphRAG แค่ราว 50–55% ยกเว้นด้าน diversity · ถูกกว่า GraphRAG มากตอนค้นและตอนเพิ่มข้อมูล · ประเมินด้วย LLM ตัดสินไม่มีคำตอบอ้างอิง (status: ingested)
 - [[han-2026-rag-vs-graphrag]] — เทียบ RAG กับ GraphRAG 4 แบบภายใต้ setting เดียวกัน · ไม่มีฝ่ายไหนชนะตลอด: RAG ดีกว่าในคำถามข้อเท็จจริงเชิงรายละเอียด GraphRAG ดีกว่าในคำถามหลายขั้น · LLM-as-a-judge มี position bias ที่ทำให้ผลกลับข้างได้ ซึ่งแย้งกับวิธีประเมินของ Edge et al. (status: ingested)
 - [[jin-2023-correlation-clustering]] — แบ่งหุ้นเป็นกลุ่มด้วย signed spectral clustering (SPONGE, Laplacian) บน correlation ของ residual return แล้วเทรดสวนทางในแต่ละกลุ่ม (long ตัวที่แย่กว่าค่าเฉลี่ยกลุ่ม short ตัวที่ดีกว่า) · CRSP 2000–2022 ราว 600 หุ้น: ผลตอบแทนต่อปี 10–12% Sharpe 0.85–1.11 แต่กลุ่มตาม industry FF12 ได้ Sharpe 1.08 ใกล้กัน · ไม่หักต้นทุนเลยทั้งที่ rebalance ทุก 3 วัน ไม่มี out-of-sample (status: ingested)
+- [[korniejczuk-2024-graph-clustering]] — replicate กลยุทธ์ clustering ของ Jin et al. แล้วพบว่าต้นทุน 0.05% ทำให้ผลตอบแทนต่อปีเหลือ 2.44% Sharpe 0.28 · ปรับเป็น rebalance ทุก 10 วัน + กรองสัญญาณด้วย ensemble classifier + Kelly ได้ ARC 49% ช่วง out-of-sample 2006–2022 · แต่กำไรส่วนใหญ่มาจากหุ้นสองตัว (ตัดออกแล้วเหลือ 10.7% MDD 51%) และใช้ช่วง out-of-sample ซ้ำในทุก sensitivity analysis (status: ingested)
 - [[kumar-2026-finreflectkg]] — benchmark ตรวจ hallucination ใน QA ที่ใช้ triplet จาก LLM บน 10-K ของ S&P 100 (755 ตัวอย่าง) · เมื่อใส่ triplet ที่ไม่ได้ตรวจ ตัวตรวจส่วนใหญ่แย่ลง (MCC ลด 34–84%) ยกเว้นแบบ embedding (9–13%) · ข้อผิดพลาดของ triplet ที่พบบ่อยที่สุดคือเวลาไม่ตรง · LLM judge เชื่อ triplet มากกว่าข้อความ (status: ingested)
 - [[lee-2026-stock-kg-reasoning]] — graph หุ้นเกาหลี 2,879 บริษัท (2023–2025) ใน Neo4j สร้างจากข้อมูลโครงสร้าง (ราคา, PER/PBR, งบการเงิน, sector, คู่แข่ง) ไม่ใช้ LLM สร้าง graph · GPT-4.1 แปลงคำถามเป็น Cypher แล้วสรุปคำตอบ · มีแค่ case study สองกรณี ไม่มีการวัดผลเชิงปริมาณ และ query ตัวอย่างไม่ตรงกับที่เนื้อความบรรยาย (status: ingested)
 - [[li-2025-finkario]] — LLM สร้าง knowledge graph จากบทวิเคราะห์หุ้นจีน (East Money, ส.ค. 2024 – ก.พ. 2025) แล้วใช้ RAG สองขั้นให้ LLM ทำนายขึ้น/ลงรายสัปดาห์ · backtest long-only ราว 6 เดือนได้ ARR 2.633 Sharpe 4.926 accuracy 0.581 · ไม่มีค่าธรรมเนียม ไม่มี significance test ผลกระจุกช่วง ก.พ. 2025 และ baseline บางตัวเป็นโมเดลที่ออกหลังช่วงทดสอบ (look-ahead) (status: ingested)

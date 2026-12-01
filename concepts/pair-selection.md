@@ -2,7 +2,7 @@
 type: concept
 title: "การเลือกคู่ (pair selection) ใน pairs trading"
 summary: "ขั้นเลือกว่าจะเทรดคู่หุ้นคู่ไหนก่อนดูสัญญาณ · คะแนนคู่มาจาก cointegration, embedding หรือ graph · แล้วต้องตัดสินว่าหุ้นตัวเดียวอยู่หลายคู่ได้หรือไม่: top-K ปล่อยให้ซ้ำ maximum weight matching ห้ามซ้ำ ซึ่ง Qureshi & Zaman พบว่าลด covariance และ turnover · อีกแนวคือเลือกเป็นกลุ่มด้วย clustering ซึ่ง Jin et al. พบว่าได้ผลใกล้กับกลุ่มตาม industry"
-aliases: ["pair selection", "pairs selection", "การเลือกคู่", "การจับคู่หุ้น", "maximum weight matching", "graphical matching", "mutual top-K", "group selection", "cluster-based statistical arbitrage"]
+aliases: ["pair selection", "pairs selection", "การเลือกคู่", "การจับคู่หุ้น", "maximum weight matching", "graphical matching", "mutual top-K", "group selection", "cluster-based statistical arbitrage", "preference graph", "potential method"]
 model: "claude-opus-5-5"
 tags: [concept]
 created: 2026-12-01
@@ -31,12 +31,15 @@ paper แบ่ง pairs trading เป็น identification → selection ด�
 - **เลือกเป็นกลุ่มแทนคู่:** แบ่งหุ้นเป็นกลุ่มที่ไม่ทับกันด้วย clustering บน correlation แล้วเทรดหุ้นแต่ละตัวเทียบค่าเฉลี่ยกลุ่ม ([[jin-2023-correlation-clustering]] WP p. 8–9)
   baseline ที่จัดกลุ่มตาม industry FF12 ได้ Sharpe 1.08 เทียบ 0.85–1.11 ของ clustering ห้าแบบ ([[jin-2023-correlation-clustering]] WP p. 13 Table 1 · ก่อนต้นทุน ไม่มี out-of-sample) แปลว่าวิธีเลือกกลุ่มหรือคู่แบบใหม่ต้องชนะ industry ได้ก่อน (interpretation เรา)
 - **ต้นทุนของการเลือกกลุ่มบ่อย:** กลยุทธ์กลุ่มของ Jin et al. ที่จัดใหม่ทุก 3 วันเหลือ Sharpe 0.28 เมื่อหักต้นทุน 0.05% ต่อครั้ง และการลดเป็นทุก 10 วันพร้อม correlation 30 วันคือจุดเริ่มของกลยุทธ์ใหม่ ([[korniejczuk-2024-graph-clustering]] p. 7–8) · ผลของกลยุทธ์ใหม่ไวต่อความถี่นี้มาก ตั้งแต่ล้มละลาย (3 วัน) ถึง 49% ต่อปี (10 วัน) (p. 19, 29 · ใช้ out-of-sample ซ้ำ)
+- **รวมทุกคู่เป็นคะแนนรายหุ้น:** potential method บน preference graph หาคะแนนรายหุ้นที่อธิบายสัญญาณของทุกคู่ได้ดีที่สุด ซึ่งคือค่าเฉลี่ย z-score ของทุกคู่ที่หุ้นนั้นอยู่ แล้ว long/short 20 ตัวบนและล่าง ([[saric-2024-preference-graph]] WP p. 5–8)
+  หุ้นสหรัฐ 553 ตัว 1990–2019 หลังต้นทุน 0.1% ได้ excess return 14.03% ต่อปี t = 3.94 แต่ชุดสุ่ม 50 ตัวได้ −0.54% ([[saric-2024-preference-graph]] WP p. 10 Table 2 · ไม่มี out-of-sample) · แนวคิดนี้ไม่ต้องเลือกคู่เลย
 - **อีกทางแก้หุ้นซ้ำ:** triangulation รวม vote ของทุกคู่ที่หุ้นอยู่เป็นคะแนนสุทธิต่อหุ้น แล้วเทรดเป็นรายหุ้น ([[popquants-statistical-arbitrage-workshop-2026]] p. 33–35) ต่างจาก matching ที่ห้ามซ้ำตั้งแต่เลือกคู่ (interpretation เรา)
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
 |---|---|---|---|
 | [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | เลือกคู่ด้วย cosine ของ Word2Vec จาก 13F + mutual top-K · triangulation รวม vote ต่อหุ้น | p. 33–35, 70–72, 89 |
+| [[saric-2024-preference-graph]] | เพิ่ม | ไม่เลือกคู่ ใช้ทุกคู่แล้วรวมเป็นคะแนนรายหุ้นด้วย potential method · ผลดีขึ้นเมื่อ universe ใหญ่ขึ้น | WP p. 4–14 |
 | [[korniejczuk-2024-graph-clustering]] | แย้ง (บางส่วน) | replicate กลยุทธ์กลุ่มของ Jin et al. แล้วผลหายเมื่อหักต้นทุน · กำไรของกลยุทธ์ใหม่กระจุกในหุ้นสองตัว | p. 7–8, 20–29 |
 | [[jin-2023-correlation-clustering]] | เพิ่ม | เลือกเป็นกลุ่มด้วย signed clustering บน correlation · ได้ผลใกล้กับกลุ่มตาม industry FF12 · ไม่หักต้นทุน | WP p. 8–17 |
 | [[qureshi-2024-graphical-matching]] | เพิ่ม | top-K ตาม p-value ทำให้หุ้นกระจุก · maximum weight matching ห้ามหุ้นซ้ำ ลด covariance และ turnover · ผลช่วงเดียวไม่มี out-of-sample | p. 8–14, 18–24 |
@@ -48,7 +51,7 @@ paper แบ่ง pairs trading เป็น identification → selection ด�
 - mutual top-K ในโปรโตคอล v1 ([[statarb-research]] ข้อ 5) ปล่อยให้หุ้นอยู่หลายคู่ได้ ถ้ารันแล้วหุ้นกระจุกแบบที่ Qureshi & Zaman พบ ควรเพิ่มขั้น matching ก่อนหรือหลัง top-K (ต้องตัดสินก่อน pre-register ไม่ใช่หลังเห็นผล)
 - matching กับคะแนนคู่ที่ไม่ใช่ ADF (cosine ของ embedding, คะแนน graph) ยังลด covariance ได้เท่าเดิมหรือไม่ vault ยังไม่มีหลักฐาน
 - ผลของ matching มาจากการกระจายหุ้น หรือจากต้นทุนที่ต่ำกว่าเพราะ turnover ต่ำ แยกกันอย่างไร
-- งาน graph-based pair selection อีกสามชิ้นใน `reading-list.md` ( Šarić 2024, Tatsumura 2023, Zhu 2026) ยังไม่ได้ ingest
+- งาน graph-based pair selection อีกสองชิ้นใน `reading-list.md` ( Tatsumura 2023, Zhu 2026) ยังไม่ได้ ingest
 
 ## เกี่ยวข้องกับ
 - [[statistical-arbitrage]] · [[cointegration]] · [[asset-embeddings]] · [[community-detection]]

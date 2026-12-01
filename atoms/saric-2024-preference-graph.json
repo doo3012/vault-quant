@@ -1,0 +1,116 @@
+{
+ "source": "saric-2024-preference-graph",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {
+   "claim": 1,
+   "label": "สัญญาณหลายคู่ขัดกันเอง",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 2,
+   "label": "potential method → utility รายหุ้น",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 3,
+   "label": "consistent ถ้า noise ไม่ correlate",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 4,
+   "label": "z-score log ratio 1:1 ถึง t−1",
+   "concepts": [
+    "statistical-arbitrage",
+    "mean-reversion"
+   ]
+  },
+  {
+   "claim": 6,
+   "label": "momentum decorator ลด turnover",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "553 หุ้น 14% t 3.94 · 50 หุ้น −0.5%",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "β ตลาด ~0.25 R² < 0.1",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 12,
+   "label": "เท่ากับเฉลี่ย vote แบบ triangulation",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 13,
+   "label": "คู่ที่ใช้หุ้นร่วมมี noise ร่วม",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "ไม่มี OOS · ไม่บอกแหล่งข้อมูล",
+   "concepts": [
+    "look-ahead-bias"
+   ]
+  },
+  {
+   "claim": 15,
+   "label": "ทิศของสัญญาณไม่ชัด",
+   "concepts": [
+    "mean-reversion"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 12,
+   "to": "popquants-statistical-arbitrage-workshop-2026#4",
+   "rel": "supports",
+   "reason": "utility ของ potential method = ค่าเฉลี่ย z-score ของทุกคู่ที่หุ้นอยู่ ซึ่งเป็นแนวเดียวกับ Signal ของ triangulation ที่เฉลี่ย vote ต่อหุ้น"
+  },
+  {
+   "from": 13,
+   "to": "qureshi-2024-graphical-matching#3",
+   "rel": "supports",
+   "reason": "Qureshi พิสูจน์ว่าคู่ที่ใช้หุ้นร่วมมี covariance บวก ซึ่งทำให้สมมติฐาน noise ไม่ correlate ของ Theorem 1 ใน Šarić ไม่เป็นจริง"
+  },
+  {
+   "from": 4,
+   "to": "popquants-statistical-arbitrage-workshop-2026#3",
+   "rel": "supports",
+   "reason": "ทั้งสองใช้ log price spread 1:1 และ z-score เทียบค่าเฉลี่ยย้อนหลัง ไม่มี hedge ratio"
+  },
+  {
+   "from": 4,
+   "to": "avellaneda-2010-statistical-arbitrage#2",
+   "rel": "differs",
+   "reason": "Šarić ใช้ spread 1:1 ส่วน Avellaneda hedge ด้วย β จาก regression"
+  },
+  {
+   "from": 2,
+   "to": "qureshi-2024-graphical-matching#8",
+   "rel": "differs",
+   "reason": "Qureshi เลือกชุดคู่ที่ไม่ใช้หุ้นซ้ำ ส่วน Šarić ใช้ทุกคู่แล้วรวมเป็นคะแนนรายหุ้น"
+  }
+ ]
+}

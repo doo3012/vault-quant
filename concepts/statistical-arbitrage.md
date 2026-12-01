@@ -49,6 +49,7 @@ created: 2026-11-30
   หลังต้นทุน PCA Sharpe 1.44 ช่วง 1997–2007 แต่ 0.9 ช่วง 2003–2007 ([[avellaneda-2010-statistical-arbitrage]] p. 1 · WP 2008 ตัวเลขอาจต่างจากฉบับตีพิมพ์) · เป็น paper แรกใน vault ที่มีผล backtest ช่วงยาว
 - พอร์ต pairs หลายคู่มีความเสี่ยงซ่อนจากหุ้นที่อยู่หลายคู่: สองคู่ที่ใช้หุ้นร่วมกันมี covariance เป็นบวก ([[qureshi-2024-graphical-matching]] p. 8)
   การเลือกคู่ด้วย maximum weight matching (หุ้นละหนึ่งคู่) บน S&P 500 ม.ค. 2017–พ.ค. 2023 ได้ net Sharpe 1.12 เทียบ −0.49 / −0.13 ของ top-250 p-value ([[qureshi-2024-graphical-matching]] p. 21 Table 3 · ช่วงเดียว ไม่มี out-of-sample ต้นทุน 1% ต่อปี) รายละเอียดใน [[pair-selection]]
+- การรวมสัญญาณของหลายคู่เป็นคะแนนรายหุ้นมีอีกรูปแบบคือ potential method บน preference graph ซึ่งให้คะแนนรายหุ้นเท่ากับค่าเฉลี่ย z-score ของทุกคู่ ([[saric-2024-preference-graph]] WP p. 5) แนวเดียวกับ triangulation ข้างบน (interpretation เรา) · หลังต้นทุน 0.1% และเทรดที่ราคาเปิดวันถัดไป ได้ excess return 14.03% ต่อปีบน 553 หุ้น 1990–2019 ([[saric-2024-preference-graph]] WP p. 8, 10 · ไม่มี out-of-sample และไม่บอกแหล่งข้อมูล)
 - StatArb แบบกลุ่ม: แบ่งหุ้นด้วย clustering บน correlation ของ residual return แล้ว long ตัวที่แย่กว่าค่าเฉลี่ยกลุ่ม short ตัวที่ดีกว่า ถือ 3 วัน ได้ 10–12% ต่อปี Sharpe 0.85–1.11 ช่วง 2000–2022 ([[jin-2023-correlation-clustering]] WP p. 9, 13 · ไม่หักต้นทุน ไม่มี out-of-sample) · industry FF12 ได้ Sharpe 1.08 ใกล้กัน
   · เมื่อ replicate แล้วหักต้นทุน 0.05% ต่อครั้ง ผลตอบแทนต่อปีเหลือ 2.44% Sharpe 0.28 ต่ำกว่า SPY และต้นทุนสะสมสูงกว่ากำไรสุทธิราวสี่เท่า ([[korniejczuk-2024-graph-clustering]] p. 7–8 Table 1) · ดูข้อมูลที่ขัดกัน
 
@@ -61,6 +62,7 @@ created: 2026-11-30
 | [[popquants-statistical-arbitrage-workshop-2026]] | แย้ง (บางส่วน) | ใช้ spread 1:1 ไม่มี hedge ratio และไม่ทดสอบ cointegration ต่างจากแนวของ Marupanthorn | p. 50 |
 | [[avellaneda-2010-statistical-arbitrage]] | เพิ่ม | generalized pairs trading ด้วย β บน ETF / PCA factors + OU s-score · ผลอ่อนลงหลัง 2002 · ไม่ได้เทียบกับ spread 1:1 | p. 1–43 |
 | [[jin-2023-correlation-clustering]] | เพิ่ม | StatArb แบบกลุ่มจาก signed clustering · market neutral (correlation กับ SPY ราว 0) · ผลใกล้กับกลุ่ม industry · ไม่หักต้นทุน | WP p. 9–17 |
+| [[saric-2024-preference-graph]] | เพิ่ม | รวมสัญญาณขัดกันของทุกคู่เป็นคะแนนรายหุ้นด้วย potential method · spread 1:1 สถิติถึง t−1 · ต้นทุน 0.1% ราคาเปิดวันถัดไป | WP p. 4–14 |
 | [[korniejczuk-2024-graph-clustering]] | แย้ง (บางส่วน) | replicate กลยุทธ์ของ Jin et al. แล้วผลหายเมื่อหักต้นทุน 0.05% · กลยุทธ์ใหม่ที่กรองด้วย ML ได้กำไรส่วนใหญ่จากหุ้นสองตัว และใช้ out-of-sample ซ้ำ | p. 7–8, 19–29 |
 | [[qureshi-2024-graphical-matching]] | เพิ่ม | ความเสี่ยงจากหุ้นซ้ำหลายคู่ในพอร์ต pairs · maximum weight matching ลด covariance และ turnover · ใช้ β hedge จาก regression ทุกกรณี | p. 8, 16, 19–24 |
 
@@ -70,6 +72,8 @@ created: 2026-11-30
 | วิธีสร้างและตรวจ spread | Y − βX โดย β เป็น hedge ratio และตรวจ stationarity ด้วย ADF / Johansen ([[marupanthorn-statistical-arbitrage-2025]] p. 11, 16–18 ลงวันที่ 2025-10-04) | ln P_A − ln P_B แบบ 1:1 ไม่มี hedge ratio จาก regression ใช้ rolling z-score และเหตุผลทางเศรษฐกิจแทนการทดสอบ ([[popquants-statistical-arbitrage-workshop-2026]] p. 50–51 ไม่ระบุวันที่ ใช้ข้อมูลถึง 2026-11-19) |
 
 ยังไม่เลือกฝั่ง: ทั้งสองไม่ได้แสดงผลเทียบกันว่าวิธีไหนให้ spread ที่กลับสู่ค่าเฉลี่ยได้ดีกว่า และ PopQuants ระบุเองว่า 1:1 อาจ neutralize ความเสี่ยงได้ไม่ครบ
+
+เพิ่ม 2026-12-01: [[saric-2024-preference-graph]] อยู่ข้าง spread 1:1 (z-score ของ log price ratio p. 9) แต่ไม่ได้เทียบกับ β hedge เช่นกัน
 
 เพิ่ม 2026-12-01: [[qureshi-2024-graphical-matching]] ก็ใช้ β จาก regression และ ADF (p. 13, 16) แต่ไม่ได้เทียบกับ 1:1 เช่นกัน
 

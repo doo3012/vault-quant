@@ -35,6 +35,10 @@ created: 2026-12-01
   แต่ในชุดการเงิน FiQA-2018 dense ที่ฝึกดี (TAS-B 0.300) ชนะ BM25 (0.236) ([[thakur-2021-beir]] p. 7) · ผลขึ้นกับงานและโดเมน
 - การเลือก cosine หรือ dot product เปลี่ยนผลได้มาก และ cosine ชอบดึงเอกสารที่สั้นกว่า ([[thakur-2021-beir]] p. 21 Appendix H)
 - ชุดประเมินที่สร้างด้วยระบบ lexical ลำเอียงไปทาง lexical: dense ได้คะแนนเพิ่มเมื่อตรวจผลที่ไม่เคยถูกตัดสิน ([[thakur-2021-beir]] p. 8–9 Table 4)
+- โมเดลเดียวให้ได้ทั้ง dense, sparse และ multi-vector แล้วรวมคะแนนด้วยน้ำหนัก ([[chen-2024-m3-embedding]] p. 2321) · บนเอกสารยาว sparse ชนะ dense ราว 10 คะแนน (62.2 vs 52.5) และ hybrid ดีที่สุด (65.0) ([[chen-2024-m3-embedding]] p. 2325 Table 3)
+  ยืนยันทิศทางเดียวกับ [[luan-2021-sparse-dense]] ว่าเอกสารยาวเอื้อ sparse
+- น้ำหนัก hybrid ที่ดีต่างกันมากตามงาน (เน้น dense 1 : 0.3 บนการค้นภาษาเดียว · เน้น sparse 0.2 : 0.8 บนเอกสารยาว) และ paper ไม่ได้บอกวิธีเลือก ([[chen-2024-m3-embedding]] p. 2323–2325)
+  ถ้าใช้ hybrid ต้องกำหนดวิธีเลือกน้ำหนักล่วงหน้า (interpretation เรา)
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
@@ -44,6 +48,7 @@ created: 2026-12-01
 | [[gabaix-2025-asset-embeddings]] | แย้ง (บางส่วน) | dense มิติต่ำไม่ได้ชนะทุกงาน และ asset embeddings ใช้มิติต่ำกว่าช่วงที่บทความภาพรวมบอก | WP p. 23, 30–31 |
 | [[luan-2021-sparse-dense]] | แย้ง | หลักฐานเชิงทดลองว่า dense ขนาดคงที่แพ้ BM25 ได้เมื่อเอกสารยาวและงานต้องการการซ้อนของคำ · hybrid ดีที่สุด | p. 1–2, 8–10, 16 Table 3 |
 | [[thakur-2021-beir]] | ยืนยัน | dense ไม่ได้ดีกว่าทุกงาน: บน 18 ชุดข้อมูลนอกโดเมน dense ทุกตัวแพ้ BM25 โดยเฉลี่ย แต่ชนะในชุดการเงิน FiQA | p. 6–7 Table 2, p. 21 |
+| [[chen-2024-m3-embedding]] | ยืนยัน | sparse ได้เปรียบบนเอกสารยาว · hybrid ชนะแบบเดี่ยว · น้ำหนัก hybrid ขึ้นกับงาน | p. 2321, 2323–2325 |
 
 ## ข้อมูลที่ขัดกัน
 | เรื่อง | ฝั่งที่ 1 | ฝั่งที่ 2 |
@@ -61,4 +66,4 @@ created: 2026-12-01
 - ควร ingest ต้นฉบับของ GloVe และ BERT หรือไม่ ถ้าจะใช้เป็นวิธีเทียบใน [[H-002]]
 
 ## เกี่ยวข้องกับ
-- [[asset-embeddings]] · [[luan-2021-sparse-dense-explained]] · [[thakur-2021-beir-explained]]
+- [[asset-embeddings]] · [[luan-2021-sparse-dense-explained]] · [[thakur-2021-beir-explained]] · [[chen-2024-m3-embedding-explained]]

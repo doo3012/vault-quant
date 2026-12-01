@@ -1,0 +1,81 @@
+{
+ "source": "chen-2024-m3-embedding",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {
+   "claim": 2,
+   "label": "dense / sparse / multi-vec จากโมเดลเดียว",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 3,
+   "label": "hybrid: w₁·dense + w₂·sparse + w₃·mv",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 6,
+   "label": "MIRACL: All 71.5 · Dense 69.2",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 7,
+   "label": "ข้ามภาษา: sparse แย่",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "เอกสารยาว: Sparse 62.2 > Dense 52.5",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 9,
+   "label": "น้ำหนัก hybrid เปลี่ยนตามงาน",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "น้ำหนัก hybrid ต้องกำหนดล่วงหน้า",
+   "concepts": [
+    "embeddings"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 8,
+   "to": "luan-2021-sparse-dense#6",
+   "rel": "supports",
+   "reason": "Luan: มิติที่ต้องใช้เพิ่มตามความยาวเอกสาร · M3: บนเอกสารยาว sparse 62.2 ชนะ dense 52.5"
+  },
+  {
+   "from": 3,
+   "to": "luan-2021-sparse-dense#9",
+   "rel": "supports",
+   "reason": "ทั้งสองรวมคะแนน sparse กับ dense แบบถ่วงน้ำหนักเชิงเส้น"
+  },
+  {
+   "from": 13,
+   "to": "thakur-2021-beir#4",
+   "rel": "supports",
+   "reason": "BM25 ชนะ dense อีกครั้ง: MLDR BM25 53.6 vs M3 Dense 52.5 · BEIR dense แพ้ BM25 โดยเฉลี่ย"
+  },
+  {
+   "from": 14,
+   "to": "H-002",
+   "rel": "questions",
+   "reason": "ถ้าเพิ่ม hybrid ใน H-002 น้ำหนักต้องเลือกบน in-sample และนับเป็น trial"
+  }
+ ]
+}

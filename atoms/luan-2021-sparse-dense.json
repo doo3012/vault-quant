@@ -1,0 +1,89 @@
+{
+ "source": "luan-2021-sparse-dense",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {
+   "claim": 2,
+   "label": "sparse: คำตรงตัว · dense: ความหมาย",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 3,
+   "label": "BM25 ชนะ BERT dual encoder ได้",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 6,
+   "label": "มิติที่ต้องใช้เพิ่มตามความยาวเอกสาร",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "ME-BERT: หลายเวกเตอร์ต่อเอกสาร",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 9,
+   "label": "hybrid: รวมคะแนนด้วย λ เดียว",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "ICT: DE-BERT 63.0 vs BM25-bi 94.5",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 11,
+   "label": "NQ: hybrid นำทุกความยาว",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 15,
+   "label": "hybrid กับคู่หุ้น?",
+   "concepts": [
+    "embeddings",
+    "asset-embeddings"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 3,
+   "to": "acumen-dense-sparse-embeddings-2024#7",
+   "rel": "contradicts",
+   "reason": "บทความภาพรวมบอกว่า dense generalize ดีกว่า แต่ paper แสดงว่า BM25 ชนะ dense ขนาดคงที่ได้ เช่น ICT ความยาว 400: BM25-bi 94.5 vs DE-BERT-768 63.0"
+  },
+  {
+   "from": 9,
+   "to": "acumen-dense-sparse-embeddings-2024#11",
+   "rel": "explains",
+   "reason": "บทความภาพรวมพูดถึง hybrid โดยไม่อธิบายวิธี paper ให้วิธีรวมคะแนนเชิงเส้นด้วย λ"
+  },
+  {
+   "from": 6,
+   "to": "gabaix-2025-asset-embeddings#8",
+   "rel": "supports",
+   "reason": "ทั้งสองพบว่า dense มิติต่ำไม่พอในบางงาน ต้องเพิ่มมิติจึงชนะ"
+  },
+  {
+   "from": 15,
+   "to": "H-002",
+   "rel": "questions",
+   "reason": "อาจเพิ่ม hybrid (co-holdings + embedding cosine) เป็นวิธีเลือกคู่ แต่ยังไม่มีหลักฐานกับข้อมูลการเงิน"
+  }
+ ]
+}

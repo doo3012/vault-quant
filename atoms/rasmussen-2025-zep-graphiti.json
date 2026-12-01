@@ -1,0 +1,22 @@
+{
+ "source": "rasmussen-2025-zep-graphiti",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {"claim": 2, "label": "graph สามชั้น episode→fact→community", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 3, "label": "เวลาสองแกน (bi-temporal)", "concepts": ["retrieval-augmented-generation", "look-ahead-bias"]},
+  {"claim": 5, "label": "LLM ยกเลิก fact เก่า ใหม่ชนะ", "concepts": ["retrieval-augmented-generation", "look-ahead-bias"]},
+  {"claim": 7, "label": "label propagation แทน Leiden", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 8, "label": "ค้น cosine + BM25 + BFS", "concepts": ["retrieval-augmented-generation", "embeddings"]},
+  {"claim": 11, "label": "LongMemEval +8.4–11.0 จุด", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 12, "label": "18.5% เป็นค่าสัมพัทธ์", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 13, "label": "บางชนิดคำถามแย่ลง", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 15, "label": "point-in-time ต้องกรองเวลาที่รู้", "concepts": ["look-ahead-bias"]}
+ ],
+ "edges": [
+  {"from": 3, "to": "guo-2025-lightrag#15", "rel": "differs", "reason": "LightRAG รวม graph ด้วย union ไม่เก็บวันที่ · Graphiti เก็บ 4 เวลาบนทุกเส้นและปิดช่วงเวลาของ fact เก่าแทนการลบ"},
+  {"from": 7, "to": "edge-2024-graphrag#2", "rel": "differs", "reason": "ทำ community ตามแนว GraphRAG แต่ใช้ label propagation ที่ขยายทีละ node แทน Leiden"},
+  {"from": 8, "to": "guo-2025-lightrag#4", "rel": "supports", "reason": "ผู้เขียน Zep ระบุเองว่าการค้นชื่อ community คล้ายการค้น key ระดับบนของ LightRAG (p. 5)"},
+  {"from": 15, "to": "H-005", "rel": "leads-to", "reason": "เก็บเส้นผู้ยื่น–หุ้นพร้อมวันสิ้นงวดและวันยื่น แล้วกรองด้วยวันยื่นเพื่อสร้าง graph ณ วันตัดสินใจ"},
+  {"from": 5, "to": "H-004", "rel": "questions", "reason": "การดึงเวลาและยกเลิก fact ใช้ LLM ทั้งหมด จึงยังมี look-ahead จากความรู้ของ LLM แม้ graph จะมีเวลา"}
+ ]
+}

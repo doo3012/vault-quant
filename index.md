@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 39 โน้ต
+vault: **vault-quant** · 41 โน้ต
 
 ## sources (4)
 
@@ -21,7 +21,7 @@ vault: **vault-quant** · 39 โน้ต
 - [[retrieval-augmented-generation]] — ให้ LLM ตอบคำถามจากเอกสารภายนอกโดยดึงข้อความที่เกี่ยวข้องมาใส่ context · vector RAG ดีกับคำถามขั้นเดียวเชิงรายละเอียด · GraphRAG ดีกับคำถามหลายขั้นหรือระดับทั้งคลังแต่แพงกว่า · ไม่มีฝ่ายชนะตลอด และการให้ LLM ตัดสินมี position bias
 - [[statistical-arbitrage]] — StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน
 
-## articles (12)
+## articles (13)
 
 - [[avellaneda-2010-statistical-arbitrage-explained]] — บทความอ่านเข้าใจ: แยกผลตอบแทนหุ้นเป็นส่วนของ factor (ETF หรือ PCA) กับ residual แล้วเทรด residual แบบ OU ด้วย s-score · ผลลดลงหลัง 2002 · ใช้เป็นแบบของ H-001 ได้ แต่ไม่ได้ตอบว่า β ดีกว่า 1:1 (status: draft)
 - [[chen-2024-m3-embedding-explained]] — บทความอ่านเข้าใจ: โมเดลที่ให้คะแนนการค้นสามแบบจากการ encode ครั้งเดียว ผลที่ sparse ชนะ dense บนเอกสารยาว hybrid ที่ดีที่สุด และเหตุที่น้ำหนัก hybrid ต้องกำหนดล่วงหน้าถ้าจะใช้กับการเลือกคู่หุ้น (status: draft)
@@ -34,13 +34,14 @@ vault: **vault-quant** · 39 โน้ต
 - [[mikolov-2013-phrases-explained]] — บทความอ่านเข้าใจ: เทคนิคสามอย่างที่ทำให้ Word2Vec เร็วและแม่นขึ้น ผลเทียบ NEG กับ hierarchical softmax ที่กลับด้านระหว่างคำกับ phrase และความหมายต่อการใช้กับพอร์ต 13F (status: draft)
 - [[mikolov-2013-word2vec-explained]] — บทความอ่านเข้าใจ: CBOW กับ Skip-gram คืออะไร ทำไมเร็วกว่าโมเดลก่อนหน้า วัดผลอย่างไร และต่างจากการนำไปใช้กับพอร์ต 13F ของ PopQuants ตรงไหน (status: draft)
 - [[popquants-statistical-arbitrage-workshop-2026-explained]] — บทความอ่านเข้าใจ: workshop สร้าง StatArb สามขั้น (pairs → triangulated votes → 13F Word2Vec) เน้นเหตุผลทางเศรษฐกิจก่อนสถิติ แต่ผลที่แสดงยังไม่มี out-of-sample (status: draft)
+- [[rasmussen-2025-zep-graphiti-explained]] — บทความอ่านเข้าใจ: Graphiti เก็บเวลาสองแกน (เวลาที่ fact เป็นจริง กับเวลาที่ระบบรับรู้) และใช้ LLM ปิดช่วงเวลาของ fact เก่าแทนการลบ · ผลบน LongMemEval ดีกว่าการใส่บทสนทนาเต็มด้วย context น้อยกว่ามาก · ตัวเลขเปอร์เซ็นต์ใน paper เป็นแบบสัมพัทธ์ · แนวคิดสองแกนเวลาใช้กับ point-in-time backtest ได้ แต่ตัวระบบใช้ LLM จึงมี look-ahead (status: draft)
 - [[thakur-2021-beir-explained]] — บทความอ่านเข้าใจ: benchmark 18 ชุดข้อมูลที่วัดการค้นเอกสารนอกโดเมนที่ฝึก ผลที่ BM25 ชนะ dense หลายตัว เหตุที่ผลในโดเมนหลอกตา และ bias ของชุดประเมิน · บทเรียนสำหรับการออกแบบการทดสอบ H-002 (status: draft)
 
 ## projects (1)
 
 - [[statarb-research]] — วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่สามวิธี (Word2Vec, hybrid dense+BM25, GraphRAG) บน 13F เทียบ baseline ภายใต้โปรโตคอลร่วม v1 (status: active)
 
-## papers (10)
+## papers (11)
 
 - [[avellaneda-2010-statistical-arbitrage]] — generalized pairs trading ในหุ้นสหรัฐ: hedge แต่ละหุ้นด้วย β จาก regression บน sector ETF หรือ PCA factors แล้วเทรด residual แบบ OU ด้วย s-score · หลังต้นทุน PCA Sharpe 1.44 (1997–2007) แต่เหลือ 0.9 ช่วง 2003–2007 · ไม่ได้เทียบ β hedge กับ spread 1:1 (status: ingested)
 - [[chen-2024-m3-embedding]] — โมเดลเดียวที่ให้ทั้ง dense, sparse และ multi-vector retrieval แล้วรวมคะแนนแบบถ่วงน้ำหนัก · บนเอกสารยาว sparse ชนะ dense ราว 10 คะแนน และ hybrid ดีที่สุด · น้ำหนัก hybrid เปลี่ยนตามงานโดยไม่บอกวิธีเลือก (status: ingested)
@@ -51,6 +52,7 @@ vault: **vault-quant** · 39 โน้ต
 - [[luan-2021-sparse-dense]] — dense dual encoder (BERT) ขนาดคงที่จับการซ้อนของคำได้แย่ลงเมื่อเอกสารยาวขึ้น และบางงานแพ้ BM25 · เสนอ multi-vector encoder (ME-BERT) และ hybrid ที่รวมคะแนน sparse กับ dense ด้วยน้ำหนักเดียว ซึ่งดีที่สุดหรือเกือบดีที่สุดทุกงาน (status: ingested)
 - [[mikolov-2013-phrases]] — ต่อยอด Skip-gram ด้วย negative sampling, subsampling คำที่พบบ่อย และการเรียน phrase · NEG ชนะ hierarchical softmax ใน word analogy แต่ HS + subsampling ดีที่สุดใน phrase analogy · ผู้เขียนเตือนว่า hyperparameter ที่ดีที่สุดขึ้นกับงาน (status: ingested)
 - [[mikolov-2013-word2vec]] — paper ต้นทางของ Word2Vec: เสนอ CBOW และ Skip-gram ที่ตัด hidden layer ออกจึงฝึกบนข้อมูลหลายพันล้านคำได้ถูกกว่า NNLM · Skip-gram ดีที่สุดด้าน semantic · ฉบับนี้ใช้ hierarchical softmax ไม่มี negative sampling (status: ingested)
+- [[rasmussen-2025-zep-graphiti]] — Zep/Graphiti เป็น knowledge graph แบบ bi-temporal สำหรับหน่วยความจำของ agent: ทุก fact มีเวลาที่เป็นจริง (valid/invalid) และเวลาที่ระบบรับรู้ (created/expired) และใช้ LLM ยกเลิก fact เก่าที่ขัดกับของใหม่ · LongMemEval ดีกว่าการใส่บทสนทนาเต็ม 8.4–11.0 จุด ใช้ context ราว 1.6k แทน 115k token · ผู้เขียนเป็นบริษัทเจ้าของผลิตภัณฑ์ (status: ingested)
 - [[thakur-2021-beir]] — benchmark 18 ชุดข้อมูลสำหรับวัดการค้นเอกสารนอกโดเมนที่ฝึก · BM25 เป็น baseline ที่แข็ง dense หลายตัวแพ้ BM25 เฉลี่ย · ผลในโดเมนที่ฝึกไม่ได้บอกผลนอกโดเมน · ชุดประเมินที่สร้างด้วยวิธี lexical ลำเอียงไปทาง lexical (status: ingested)
 
 ## hypotheses (5)

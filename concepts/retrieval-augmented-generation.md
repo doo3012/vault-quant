@@ -40,6 +40,10 @@ created: 2026-12-01
 - ต้นทุนตอนค้นและตอนเพิ่มข้อมูลของ LightRAG ต่ำกว่า GraphRAG มาก (Legal: ไม่ถึง 100 token และ 1 call สำหรับสร้าง keyword เทียบกับราว 610,000 token ของรายงาน community · เวลาตอบเฉลี่ย 11.2 vs 23.6 วินาที)
   ([[guo-2025-lightrag]] p. 10752 Table 3, p. 10756 Table 6) ตัวเลข token ของ LightRAG ไม่รวม context ตอนตอบ (interpretation เรา)
 - graph แบบ LightRAG ยังไม่มีมิติเวลา ผู้เขียนระบุว่าเป็นงานในอนาคต ([[guo-2025-lightrag]] p. 10754)
+- **Zep/Graphiti** เพิ่มมิติเวลาให้ graph: เก็บ episode ดิบ, entity/fact และ community เป็นสามชั้น ทุก fact มีเวลาสองแกน (ช่วงที่เป็นจริง และเวลาที่ระบบบันทึก/ยกเลิก)
+  และใช้ LLM ปิดช่วงเวลาของ fact เดิมที่ขัดกับของใหม่แทนการลบ ([[rasmussen-2025-zep-graphiti]] p. 2–3) · community ใช้ label propagation ที่ขยายทีละ node แทน Leiden (p. 4)
+- บนหน่วยความจำบทสนทนายาว (LongMemEval ~115k token มีคำตอบอ้างอิง) Zep ดีกว่าการใส่บทสนทนาเต็ม 8.4–11.0 จุด ด้วย context เฉลี่ย 1.6k token แต่แย่ลงในคำถามบางชนิด
+  ([[rasmussen-2025-zep-graphiti]] p. 7 Table 2–3) · ตัวเลขมาจากบริษัทเจ้าของผลิตภัณฑ์ และ "ดีขึ้น 18.5%" ใน abstract เป็นค่าสัมพัทธ์ (interpretation เรา)
 - ถ้าใช้ LLM สร้าง graph เพื่อ backtest จะเสี่ยง look-ahead ตามกติกาข้อ 5 ของ pack quant ดู [[look-ahead-bias]]
 
 ## หลักฐาน
@@ -47,6 +51,7 @@ created: 2026-12-01
 |---|---|---|---|
 | [[edge-2024-graphrag]] | เพิ่ม | นิยาม vector RAG กับ GraphRAG · pipeline สร้าง graph ด้วย LLM + Leiden · ชนะ vector RAG บนคำถามระดับทั้งคลังตามการตัดสินของ LLM | p. 1–11 |
 | [[guo-2025-lightrag]] | เพิ่ม / ยืนยัน | วิธี graph แบบไม่มี community ค้นด้วย keyword สองระดับ · ยืนยันว่า graph ชนะ RAG แบบ chunk บนคำถามระดับทั้งคลัง (LLM ตัดสิน) · สูสีกับ GraphRAG ยกเว้น diversity · ถูกกว่าและอัปเดตได้ | p. 10748–10756 |
+| [[rasmussen-2025-zep-graphiti]] | เพิ่ม | graph แบบ bi-temporal ที่ยกเลิก fact เก่าด้วย LLM · ประเมินบนหน่วยความจำบทสนทนาที่มีคำตอบอ้างอิง ไม่ใช่คลังเอกสาร | p. 2–8 |
 | [[han-2026-rag-vs-graphrag]] | แย้ง (บางส่วน) | เมื่อคุมเงื่อนไขและวัดกับคำตอบอ้างอิง ไม่มีฝ่ายชนะตลอด · GraphRAG Global แพ้ RAG ในงานรายละเอียด · LLM-as-a-judge มี position bias | p. 4–7, 12 |
 
 ## ข้อมูลที่ขัดกัน
@@ -58,10 +63,10 @@ created: 2026-12-01
 
 ## คำถามที่ยังเปิด
 - RAG กับ GraphRAG เทียบกันอย่างไรบนงานที่มีคำตอบอ้างอิงชัดเจน (ตอบแล้ว 2026-12-01 ดู [[han-2026-rag-vs-graphrag]])
-- วิธี graph ที่เบากว่า เช่น LightRAG (ingest แล้ว 2026-12-01 ดู [[guo-2025-lightrag]]) และ graph ที่มีมิติเวลาอย่าง Zep/Graphiti (อยู่ใน `reading-list.md` ยังไม่ได้ ingest)
+- วิธี graph ที่เบากว่า เช่น LightRAG (ingest แล้ว 2026-12-01 ดู [[guo-2025-lightrag]]) และ graph ที่มีมิติเวลาอย่าง Zep/Graphiti (ingest แล้ว 2026-12-01 ดู [[rasmussen-2025-zep-graphiti]])
 - LightRAG ยังไม่มีผลบนชุดข้อมูลที่มีคำตอบอ้างอิง ([[han-2026-rag-vs-graphrag]] ไม่ได้รวม LightRAG ในการเทียบ)
 - งานที่ใช้ graph RAG กับข้อมูลการเงินจัดการเรื่อง look-ahead และการแต่งความสัมพันธ์อย่างไร
 
 ## เกี่ยวข้องกับ
 - [[embeddings]] · [[asset-embeddings]] · [[look-ahead-bias]]
-- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]] · [[guo-2025-lightrag-explained]]
+- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]] · [[guo-2025-lightrag-explained]] · [[rasmussen-2025-zep-graphiti-explained]]

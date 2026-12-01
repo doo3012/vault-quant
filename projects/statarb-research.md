@@ -122,7 +122,7 @@ created: 2026-11-30
 ## ความรู้ที่ใช้
 - concept: [[statistical-arbitrage]] · [[cointegration]] · [[mean-reversion]] · [[asset-embeddings]] · [[embeddings]] · [[retrieval-augmented-generation]] · [[look-ahead-bias]]
 - source: [[marupanthorn-statistical-arbitrage-2025]] · [[popquants-statistical-arbitrage-workshop-2026]] · [[popquants-13f-word2vec-strategy3-2026]]
-- paper (สำหรับ [[H-004]]): [[edge-2024-graphrag]] · [[han-2026-rag-vs-graphrag]] · [[guo-2025-lightrag]] (graph แบบไม่มี community อัปเดตทีละงวดได้ แต่ไม่มีมิติเวลา)
+- paper (สำหรับ [[H-004]]): [[edge-2024-graphrag]] · [[han-2026-rag-vs-graphrag]] · [[guo-2025-lightrag]] (graph แบบไม่มี community อัปเดตทีละงวดได้ แต่ไม่มีมิติเวลา) · [[rasmussen-2025-zep-graphiti]] (graph เวลาสองแกน ใช้ออกแบบ point-in-time สำหรับ [[H-005]])
 - paper (สำหรับ [[H-003]]): [[luan-2021-sparse-dense]] · [[thakur-2021-beir]] · [[chen-2024-m3-embedding]]
 - paper: [[avellaneda-2010-statistical-arbitrage]] (generalized pairs trading ด้วย β สำหรับ [[H-001]]) · [[mikolov-2013-word2vec]] · [[mikolov-2013-phrases]] (ที่มาของ Word2Vec และ negative sampling สำหรับ [[H-002]]) · [[gabaix-2025-asset-embeddings]] (asset embeddings จาก holdings สำหรับ [[H-002]])
 - บทความ: [[avellaneda-2010-statistical-arbitrage-explained]] · [[mikolov-2013-word2vec-explained]] · [[mikolov-2013-phrases-explained]] · [[gabaix-2025-asset-embeddings-explained]] · [[marupanthorn-statistical-arbitrage-2025-explained]] · [[popquants-statistical-arbitrage-workshop-2026-explained]]

@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 73 โน้ต
+vault: **vault-quant** · 74 โน้ต
 
 ## sources (4)
 
@@ -84,7 +84,7 @@ vault: **vault-quant** · 73 โน้ต
 - [[traag-2019-leiden]] — Louvain อาจให้ community ที่เชื่อมกันไม่ดีหรือขาดออกจากกัน (สูงสุด 25% และ 16% ในเครือข่ายจริง) · Leiden เพิ่มขั้น refinement รับประกันว่าทุก community เชื่อมกัน เร็วกว่าและได้ modularity สูงกว่า · ผลขึ้นกับ resolution γ และมีความสุ่ม (θ, ลำดับ node) ต้องรันหลายรอบ (status: ingested)
 - [[zaratiana-2024-gliner]] — NER แบบ zero-shot ด้วย encoder ขนาดเล็ก (50M–0.3B) จับคู่ span ในข้อความกับชื่อชนิด entity ที่ผู้ใช้กำหนด · GLiNER-L ได้ F1 เฉลี่ย 60.9 บน OOD benchmark เทียบ ChatGPT 47.5 และ 47.8 บน 20 ชุดเทียบ 36.5 · ฝึกด้วย Pile-NER ที่ ChatGPT ติดป้าย · ไม่มีชุดข้อมูลการเงินและไม่เชื่อม entity กับ ticker (status: ingested)
 
-## hypotheses (8)
+## hypotheses (9)
 
 - [[H-001]] — pairs trading ที่สร้าง spread ด้วย hedge ratio ที่ประมาณจากข้อมูล (Y − βX) ให้ผลสุทธิ out-of-sample ดีกว่า spread 1:1 หรือไม่ (status: idea · project: statarb-research)
 - [[H-002]] — เลือกคู่หุ้นด้วย embedding จากการถือหุ้นร่วมใน 13F (Word2Vec หรือวิธีคล้ายกัน) ให้ pairs ที่ผลสุทธิ out-of-sample ดีกว่าคู่จาก baseline (รวม PCA แบบ RS-L-Min) หรือไม่ (status: idea · project: statarb-research)
@@ -94,3 +94,4 @@ vault: **vault-quant** · 73 โน้ต
 - [[H-006]] — ถ้าจำนวนผู้ถือร่วมของคู่ที่เปิดสถานะอยู่ลดลงระหว่างสอง snapshot ของ 13F (ตามวันยื่น) การปิดสถานะเร็วขึ้นช่วยลด drawdown โดยไม่ลดผลตอบแทนสุทธิ out-of-sample มากเกินไปหรือไม่ · เป็นกฎปิดสถานะ ไม่ใช่วิธีเลือกคู่ (status: idea · project: statarb-research)
 - [[H-007]] — ใช้คะแนนคู่ชุดเดิม แต่เปลี่ยนขั้นจับคู่จาก mutual top-K เป็น maximum weight matching (หุ้นแต่ละตัวอยู่ได้คู่เดียว) ให้ผลสุทธิ out-of-sample ดีกว่าหรือไม่ · ทดสอบขั้นจับคู่ของโปรโตคอล v1 ข้อ 5 ไม่ใช่วิธีให้คะแนนคู่ (status: idea · project: statarb-research)
 - [[H-008]] — แบ่งหุ้นเป็นกลุ่มจาก graph 13F (community) แล้วเทรดหุ้นแต่ละตัวเทียบค่าเฉลี่ยกลุ่มแบบ Jin et al. แทนการเทรดเป็นคู่ ให้ผลสุทธิ out-of-sample ดีกว่ากลุ่มตาม industry ที่เทรดแบบเดียวกันหรือไม่ · เปลี่ยนหน่วยการเทรดจากคู่เป็นกลุ่ม จึงแยกจาก H-005 (status: idea · project: statarb-research)
+- [[H-009]] — เปิดสถานะเฉพาะสัญญาณของคู่ที่ classifier (ฝึกบน in-sample เท่านั้น) ให้ความน่าจะเป็นกำไรสูง ช่วยลด turnover และเพิ่มผลสุทธิ out-of-sample เทียบกับเปิดทุกสัญญาณภายใต้โปรโตคอล v1 หรือไม่ · หลักฐานต้นทางอ่อนเพราะใช้ out-of-sample ซ้ำ (status: idea · project: statarb-research)

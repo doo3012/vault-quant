@@ -1,0 +1,20 @@
+{
+ "source": "traag-2019-leiden",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {"claim": 1, "label": "modularity, CPM, resolution γ", "concepts": ["community-detection"]},
+  {"claim": 3, "label": "Louvain ให้กลุ่มขาดจากกันได้", "concepts": ["community-detection"]},
+  {"claim": 4, "label": "label propagation ก็ขาดได้", "concepts": ["community-detection"]},
+  {"claim": 5, "label": "Leiden: move → refine → aggregate", "concepts": ["community-detection"]},
+  {"claim": 6, "label": "ความสุ่ม θ และลำดับ node", "concepts": ["community-detection"]},
+  {"claim": 7, "label": "รับประกันทุกกลุ่มเชื่อมกัน", "concepts": ["community-detection"]},
+  {"claim": 8, "label": "Louvain เชื่อมไม่ดีถึง 25%", "concepts": ["community-detection"]},
+  {"claim": 10, "label": "Leiden เร็วกว่า 2–20 เท่า", "concepts": ["community-detection"]},
+  {"claim": 14, "label": "ค่าที่ต้อง pre-register ใน H-005", "concepts": ["community-detection"]}
+ ],
+ "edges": [
+  {"from": 5, "to": "edge-2024-graphrag#2", "rel": "explains", "reason": "Edge แบ่ง community ด้วย Leiden · Traag เป็นต้นฉบับที่อธิบายว่า Leiden ทำงานอย่างไรและรับประกันอะไร"},
+  {"from": 4, "to": "rasmussen-2025-zep-graphiti#7", "rel": "questions", "reason": "Zep เลือก label propagation แทน Leiden เพื่อขยายทีละ node · Traag ระบุว่า label propagation ก็ให้ community ที่ขาดจากกันได้"},
+  {"from": 14, "to": "H-005", "rel": "leads-to", "reason": "ตัวเลือก community ร่วมของ H-005 ต้องกำหนด quality function, γ, θ, seed และจำนวนรอบล่วงหน้า"}
+ ]
+}

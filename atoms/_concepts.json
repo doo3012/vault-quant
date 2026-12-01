@@ -5,5 +5,6 @@
   "asset-embeddings": "Asset embeddings จาก 13F (Word2Vec)",
   "look-ahead-bias": "Look-ahead bias ใน backtest",
   "embeddings": "Embeddings (dense และ sparse)",
-  "retrieval-augmented-generation": "RAG และ GraphRAG"
+  "retrieval-augmented-generation": "RAG และ GraphRAG",
+  "community-detection": "Community detection (Leiden, Louvain)"
 }

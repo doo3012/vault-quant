@@ -47,3 +47,4 @@
 - 2026-12-01 · ask · [[graph-rag-for-h-004]] · model: claude-opus-5-5
 - 2026-12-01 · find-paper · [[reading-list]] · ตรวจ metadata GLiNER (NAACL 2024), GLiNER bi-encoder, GLiNER-Relex, FinBERT (Araci 2019), Leiden (Traag 2019) ด้วย Crossref + OpenAlex + DataCite + arXiv · เพิ่มหมวด Graph Construction Tools · แก้รายชื่อผู้เขียน Barry 2025 ให้ครบ 8 คน · ยังไม่ดาวน์โหลด · model: claude-opus-5-5
 - 2026-12-01 · find-paper · [[reading-list]] · ดาวน์โหลดและตรวจต้นฉบับ GLiNER (Zaratiana 2024), Leiden (Traag 2019), FinBERT (Araci 2019, วิทยานิพนธ์ป.โท), GLiNER bi-encoder และ GLiNER-Relex (Stepanov 2026) ลง raw/pdf/ ผ่านการตรวจทั้ง 5 ไฟล์ (ยังไม่ ingest) · model: claude-opus-5-5
+- 2026-12-01 · ingest-paper · [[traag-2019-leiden]] · basis: fulltext (Scientific Reports 9:5233) · article: [[traag-2019-leiden-explained]] · concepts: [[community-detection]] (ใหม่), [[retrieval-augmented-generation]] · หมายเหตุใน [[H-005]] · reading-list ✅ 📄 📖 · model: claude-opus-5-5

@@ -88,5 +88,5 @@ created: 2026-12-01
 - งานที่ใช้ graph RAG กับข้อมูลการเงินจัดการเรื่อง look-ahead และการแต่งความสัมพันธ์อย่างไร ([[bastakoti-2026-graph-rag-sentiment]] ไม่ได้จัดการ: ไม่ระบุช่วงข่าวและ graph ไม่ใช้วันเผยแพร่ · [[barry-2025-graphrag-finance]] ไม่ได้ทดสอบ แต่ผู้เขียนเชื่อว่า LLM จำ filing ไม่ได้ (pdf p. 6) · [[lee-2026-stock-kg-reasoning]] ไม่มีวันเผยแพร่ของงบและวันที่ของเส้นคู่แข่ง (pdf p. 3) · [[li-2025-finkario]] ให้ LLM ทำนายข้อมูลในอดีตโดยบอกวันที่ใน prompt และไม่ระบุ knowledge cutoff (pdf p. 4, 6) · [[kumar-2026-finreflectkg]] พบว่าข้อผิดพลาดที่พบบ่อยที่สุดของ triplet จาก 10-K คือเวลาไม่ตรง (p. 10) · ingest งาน graph RAG การเงินครบ 6 ชิ้นใน `reading-list.md` แล้ว 2026-12-01)
 
 ## เกี่ยวข้องกับ
-- [[embeddings]] · [[asset-embeddings]] · [[look-ahead-bias]]
+- [[embeddings]] · [[asset-embeddings]] · [[look-ahead-bias]] · [[community-detection]] (Leiden ที่ GraphRAG ใช้ ดู [[traag-2019-leiden]])
 - [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]] · [[guo-2025-lightrag-explained]] · [[rasmussen-2025-zep-graphiti-explained]] · [[bastakoti-2026-graph-rag-sentiment-explained]] · [[barry-2025-graphrag-finance-explained]] · [[lee-2026-stock-kg-reasoning-explained]] · [[li-2025-finkario-explained]] · [[kumar-2026-finreflectkg-explained]]

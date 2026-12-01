@@ -1,0 +1,101 @@
+{
+ "source": "han-2026-rag-vs-graphrag",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {
+   "claim": 2,
+   "label": "NQ: RAG ดีสุด (ขั้นเดียว)",
+   "concepts": [
+    "retrieval-augmented-generation"
+   ]
+  },
+  {
+   "claim": 4,
+   "label": "หลายขั้น: HippoRAG2 ดีสุด",
+   "concepts": [
+    "retrieval-augmented-generation"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "graph ไม่ครบ ~65%",
+   "concepts": [
+    "retrieval-augmented-generation"
+   ]
+  },
+  {
+   "claim": 7,
+   "label": "Selection / Integration",
+   "concepts": [
+    "retrieval-augmented-generation"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "GraphRAG สร้างช้ากว่ามาก",
+   "concepts": [
+    "retrieval-augmented-generation"
+   ]
+  },
+  {
+   "claim": 9,
+   "label": "LLM สร้าง graph มีผล",
+   "concepts": [
+    "retrieval-augmented-generation"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "Global แพ้เมื่อมีคำตอบอ้างอิง",
+   "concepts": [
+    "retrieval-augmented-generation"
+   ]
+  },
+  {
+   "claim": 11,
+   "label": "LLM judge มี position bias",
+   "concepts": [
+    "retrieval-augmented-generation"
+   ]
+  },
+  {
+   "claim": 15,
+   "label": "บทเรียนต่อ H-004",
+   "concepts": [
+    "retrieval-augmented-generation"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 10,
+   "to": "edge-2024-graphrag#8",
+   "rel": "contradicts",
+   "reason": "Edge: global ชนะ vector RAG 72–83% (LLM ตัดสิน, คำถามระดับทั้งคลัง) · Han: global แพ้ RAG เมื่อวัดกับคำตอบอ้างอิงของคน"
+  },
+  {
+   "from": 11,
+   "to": "edge-2024-graphrag#7",
+   "rel": "questions",
+   "reason": "Edge ใช้ LLM-as-a-judge โดยไม่ระบุการสลับลำดับ ส่วน Han พบว่าลำดับเปลี่ยนผลได้"
+  },
+  {
+   "from": 7,
+   "to": "luan-2021-sparse-dense#9",
+   "rel": "supports",
+   "reason": "ทั้งสองพบว่ารวมหลักฐานจากสองวิธีช่วยได้ในงานค้น (QA / retrieval)"
+  },
+  {
+   "from": 9,
+   "to": "H-004",
+   "rel": "questions",
+   "reason": "ถ้าใช้ LLM สร้าง graph รุ่น LLM เปลี่ยนผล (71.17 → 75.08) ต้องกำหนดล่วงหน้า"
+  },
+  {
+   "from": 5,
+   "to": "edge-2024-graphrag#3",
+   "rel": "supports",
+   "reason": "Edge ยอมรับว่า LLM สร้างความสัมพันธ์แบบ abstractive · Han พบว่า graph ยังขาด entity ที่เป็นคำตอบราวหนึ่งในสาม"
+  }
+ ]
+}

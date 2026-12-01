@@ -1,7 +1,7 @@
 ---
 type: concept
 title: "Retrieval-Augmented Generation (RAG และ GraphRAG)"
-summary: "ให้ LLM ตอบคำถามจากเอกสารภายนอกโดยดึงข้อความที่เกี่ยวข้องมาใส่ context · vector RAG ดึงด้วย embedding ตอบคำถามเฉพาะจุดได้ดี · GraphRAG สร้าง knowledge graph ด้วย LLM แล้วสรุปเป็น community เพื่อตอบคำถามระดับทั้งคลัง"
+summary: "ให้ LLM ตอบคำถามจากเอกสารภายนอกโดยดึงข้อความที่เกี่ยวข้องมาใส่ context · vector RAG ดีกับคำถามขั้นเดียวเชิงรายละเอียด · GraphRAG ดีกับคำถามหลายขั้นหรือระดับทั้งคลังแต่แพงกว่า · ไม่มีฝ่ายชนะตลอด และการให้ LLM ตัดสินมี position bias"
 aliases: ["RAG", "vector RAG", "GraphRAG", "Graph RAG", "knowledge graph", "query-focused summarization"]
 model: "claude-opus-5-5"
 tags: [concept]
@@ -27,21 +27,32 @@ created: 2026-12-01
 - ข้อจำกัด: graph มาจากการสรุปของ LLM ซึ่งอาจเติมความสัมพันธ์ที่ไม่ได้เขียนไว้ (p. 5) · การประเมินไม่มีคำตอบอ้างอิง ใช้ LLM ตัดสิน และยังไม่ได้วัดอัตราการแต่งข้อมูล
   ([[edge-2024-graphrag]] p. 5, 6–8, 11)
 - ขั้นการค้นใน vector RAG คือปัญหาเดียวกับที่ [[luan-2021-sparse-dense]], [[thakur-2021-beir]] และ [[chen-2024-m3-embedding]] ศึกษา ซึ่งพบว่า sparse, dense และ hybrid เหมาะกับงานต่างกัน (interpretation เรา)
+- เมื่อคุมเงื่อนไขให้เท่ากัน RAG กับ GraphRAG เสริมกัน ไม่มีฝ่ายชนะตลอด: RAG ดีกว่าในคำถามขั้นเดียวที่ต้องการรายละเอียด (NQ F1 64.78 สูงสุด)
+  GraphRAG แบบ HippoRAG2 และ community Local ดีกว่าในคำถามหลายขั้น ([[han-2026-rag-vs-graphrag]] p. 4 Table 1–2)
+- graph ที่ LLM สร้างไม่ครบ (ราว 65% ของ entity ที่เป็นคำตอบอยู่ใน graph) และคุณภาพขึ้นกับรุ่นของ LLM ที่ใช้สร้าง ([[han-2026-rag-vs-graphrag]] p. 4, 6, 11)
+- GraphRAG มีต้นทุนสูงกว่าตอนสร้าง index มาก (MultiHop-RAG: 5,560–7,702 วินาที เทียบกับ 135 ของ RAG) ([[han-2026-rag-vs-graphrag]] p. 6 Table 4)
+- การผสมสองวิธี (เลือกตามชนิดคำถาม หรือรวม context) ช่วยในงาน QA แต่ไม่ช่วยใน summarization ([[han-2026-rag-vs-graphrag]] p. 5–7)
+- การให้ LLM ตัดสินผลมี position bias: สลับลำดับคำตอบแล้วผลเปลี่ยนหรือกลับข้าง ควรประเมินทั้งสองลำดับและเฉลี่ย ([[han-2026-rag-vs-graphrag]] p. 7, 12)
 - ถ้าใช้ LLM สร้าง graph เพื่อ backtest จะเสี่ยง look-ahead ตามกติกาข้อ 5 ของ pack quant ดู [[look-ahead-bias]]
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
 |---|---|---|---|
 | [[edge-2024-graphrag]] | เพิ่ม | นิยาม vector RAG กับ GraphRAG · pipeline สร้าง graph ด้วย LLM + Leiden · ชนะ vector RAG บนคำถามระดับทั้งคลังตามการตัดสินของ LLM | p. 1–11 |
+| [[han-2026-rag-vs-graphrag]] | แย้ง (บางส่วน) | เมื่อคุมเงื่อนไขและวัดกับคำตอบอ้างอิง ไม่มีฝ่ายชนะตลอด · GraphRAG Global แพ้ RAG ในงานรายละเอียด · LLM-as-a-judge มี position bias | p. 4–7, 12 |
 
 ## ข้อมูลที่ขัดกัน
-(ยังไม่มี)
+| เรื่อง | ฝั่งที่ 1 | ฝั่งที่ 2 |
+|---|---|---|
+| GraphRAG (community, global) ดีกว่า vector RAG หรือไม่ | ดีกว่าด้าน comprehensiveness 72–83% และ diversity 62–82% บนคำถามระดับทั้งคลังที่ LLM สร้าง ตัดสินด้วย LLM ([[edge-2024-graphrag]] p. 9 · arXiv v2 2025-02-19) | บนชุดข้อมูลที่มีคำตอบอ้างอิงของคน Global แพ้ RAG และการตัดสินด้วย LLM เปลี่ยนตามลำดับที่แสดง เมื่อเฉลี่ยสองลำดับ Global ชนะเฉพาะ diversity ส่วน RAG ชนะ comprehensiveness ([[han-2026-rag-vs-graphrag]] p. 7, 12 · KDD 2026) |
+
+ยังไม่เลือกฝั่งทั้งหมด: สองงานใช้คำถามต่างชนิดกัน (ระดับทั้งคลัง vs เฉพาะเรื่อง) แต่ position bias ที่ [[han-2026-rag-vs-graphrag]] พบทำให้ผลด้าน comprehensiveness ของ [[edge-2024-graphrag]] ต้องอ่านอย่างระวัง เพราะ [[edge-2024-graphrag]] ไม่ได้ระบุว่าสลับลำดับคำตอบ (p. 8) (interpretation เรา)
 
 ## คำถามที่ยังเปิด
-- RAG กับ GraphRAG เทียบกันอย่างไรบนงานที่มีคำตอบอ้างอิงชัดเจน (มี paper ของ Han et al. 2026 ใน `reading-list.md` ที่ยังไม่ได้ ingest)
+- RAG กับ GraphRAG เทียบกันอย่างไรบนงานที่มีคำตอบอ้างอิงชัดเจน (ตอบแล้ว 2026-12-01 ดู [[han-2026-rag-vs-graphrag]])
 - วิธี graph ที่เบากว่า เช่น LightRAG และ graph ที่มีมิติเวลาอย่าง Zep/Graphiti (อยู่ใน `reading-list.md` ยังไม่ได้ ingest)
 - งานที่ใช้ graph RAG กับข้อมูลการเงินจัดการเรื่อง look-ahead และการแต่งความสัมพันธ์อย่างไร
 
 ## เกี่ยวข้องกับ
 - [[embeddings]] · [[asset-embeddings]] · [[look-ahead-bias]]
-- [[edge-2024-graphrag-explained]]
+- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]]

@@ -1,0 +1,18 @@
+{
+ "source": "stepanov-2026-gliner-biencoder",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {"claim": 1, "label": "แยก encoder ชนิดกับข้อความ", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 3, "label": "ฝึกด้วยเว็บที่ GPT-4o ติดป้าย", "concepts": ["look-ahead-bias"]},
+  {"claim": 6, "label": "F1 เฉลี่ย 49.7% บน 19 ชุด", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 8, "label": "ข้อความขัดกับตารางสองจุด", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 9, "label": "เร็วกว่า 130 เท่าที่ 1024 ชนิด", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 11, "label": "GLiNKER entity linking ไม่มีผล", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 13, "label": "รุ่นที่ Bastakoti ใช้", "concepts": ["retrieval-augmented-generation"]}
+ ],
+ "edges": [
+  {"from": 1, "to": "zaratiana-2024-gliner#1", "rel": "updates", "reason": "GLiNER ต้นฉบับใส่ชนิดกับข้อความใน encoder เดียว · bi-encoder แยกสองฝั่งเพื่อลดต้นทุนเมื่อชนิดมาก ความแม่นยำใกล้เดิม"},
+  {"from": 13, "to": "bastakoti-2026-graph-rag-sentiment#3", "rel": "explains", "reason": "Bastakoti ใช้ gliner-bi-large-v2.0 ซึ่ง paper นี้รายงาน F1 เฉลี่ย 49.7% บน 19 ชุดทั่วไป ไม่มีข้อความการเงิน"},
+  {"from": 11, "to": "H-004", "rel": "leads-to", "reason": "แนว GLiNKER ตรงกับขั้นเชื่อมชื่อบริษัทกับ ticker ที่ H-004 ต้องมี แต่ต้องวัดความแม่นยำเอง"}
+ ]
+}

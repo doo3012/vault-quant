@@ -54,6 +54,8 @@ created: 2026-12-01
 - **graph RAG เป็นสัญญาณเทรด:** FinKario ให้ LLM สร้าง graph จากบทวิเคราะห์หุ้นจีน แล้วให้ LLM ทำนายขึ้น/ลงรายสัปดาห์ · backtest long-only ราว 6 เดือน (ส.ค. 2024 – มี.ค. 2025) ACC 0.581 เทียบ baseline ที่ดีที่สุด 0.575
   ([[li-2025-finkario]] pdf p. 6–8 Table 2) · ไม่มีค่าธรรมเนียม ไม่มี significance test ผลกระจุกช่วง ก.พ. 2025 และ LLM ทำนายข้อมูลในอดีต (pdf p. 4, 6–9) จึงยังไม่ใช่หลักฐานว่าใช้เทรดได้ (interpretation เรา)
   · ใน ablation ของ paper เดียวกัน การค้นแบบ LightRAG บน graph เดียวกันได้ผลต่ำกว่า FinKario-RAG แต่ดีกว่า RAG ธรรมดา (pdf p. 8 Table 4)
+- **triplet ที่ผิดทำให้ตัวตรวจพลาด:** บน 10-K ของ S&P 100 (755 ตัวอย่าง) เมื่อใส่ triplet ที่ LLM ดึงโดยไม่ตรวจ MCC ของตัวตรวจ hallucination แบบ LLM ลด 50–68% ส่วนแบบ embedding ลด 9–13%
+  ([[kumar-2026-finreflectkg]] p. 8 Table 3, p. 10) · ข้อผิดพลาดของ triplet ที่พบบ่อยที่สุดคือเวลาไม่ตรง และ LLM judge เชื่อ triplet มากกว่าข้อความ (p. 10)
 - ถ้าใช้ LLM สร้าง graph เพื่อ backtest จะเสี่ยง look-ahead ตามกติกาข้อ 5 ของ pack quant ดู [[look-ahead-bias]]
 
 ## หลักฐาน
@@ -66,6 +68,7 @@ created: 2026-12-01
 | [[barry-2025-graphrag-finance]] | เพิ่ม | graph/fact ช่วยความสอดคล้องกับ context และลด token บน filing แต่ไม่ได้วัดความถูกต้อง · ตัวเลขใน abstract ตรวจกับตารางไม่ได้ | pdf p. 5–8 |
 | [[lee-2026-stock-kg-reasoning]] | เพิ่ม | graph หุ้นจากข้อมูลโครงสร้าง (ไม่ใช้ LLM สร้าง) + text-to-Cypher · ไม่มีการประเมินเชิงปริมาณ | pdf p. 2–6 |
 | [[li-2025-finkario]] | เพิ่ม | event graph จากบทวิเคราะห์ + RAG สองขั้นเป็นสัญญาณเทรด · backtest สั้น ไม่หักค่าธรรมเนียม LLM อาจรู้อนาคต · ตัวเลขในเนื้อความกับตาราง ablation ไม่ตรงกัน | pdf p. 3–9 |
+| [[kumar-2026-finreflectkg]] | เพิ่ม / ยืนยัน | triplet จาก LLM บน 10-K มีข้อผิดพลาด (เวลา, entity แต่ง, ตัวเลข) และทำให้ตัวตรวจ hallucination แย่ลง · ยืนยันว่า graph จาก LLM ไม่ครบและผิดได้ (สอดคล้องกับ Han, Edge) | p. 4–10 |
 | [[han-2026-rag-vs-graphrag]] | แย้ง (บางส่วน) | เมื่อคุมเงื่อนไขและวัดกับคำตอบอ้างอิง ไม่มีฝ่ายชนะตลอด · GraphRAG Global แพ้ RAG ในงานรายละเอียด · LLM-as-a-judge มี position bias | p. 4–7, 12 |
 
 ## ข้อมูลที่ขัดกัน
@@ -82,8 +85,8 @@ created: 2026-12-01
 - RAG กับ GraphRAG เทียบกันอย่างไรบนงานที่มีคำตอบอ้างอิงชัดเจน (ตอบแล้ว 2026-12-01 ดู [[han-2026-rag-vs-graphrag]])
 - วิธี graph ที่เบากว่า เช่น LightRAG (ingest แล้ว 2026-12-01 ดู [[guo-2025-lightrag]]) และ graph ที่มีมิติเวลาอย่าง Zep/Graphiti (ingest แล้ว 2026-12-01 ดู [[rasmussen-2025-zep-graphiti]])
 - LightRAG ยังไม่มีผลบนชุดข้อมูลที่มีคำตอบอ้างอิง ([[han-2026-rag-vs-graphrag]] ไม่ได้รวม LightRAG ในการเทียบ)
-- งานที่ใช้ graph RAG กับข้อมูลการเงินจัดการเรื่อง look-ahead และการแต่งความสัมพันธ์อย่างไร ([[bastakoti-2026-graph-rag-sentiment]] ไม่ได้จัดการ: ไม่ระบุช่วงข่าวและ graph ไม่ใช้วันเผยแพร่ · [[barry-2025-graphrag-finance]] ไม่ได้ทดสอบ แต่ผู้เขียนเชื่อว่า LLM จำ filing ไม่ได้ (pdf p. 6) · [[lee-2026-stock-kg-reasoning]] ไม่มีวันเผยแพร่ของงบและวันที่ของเส้นคู่แข่ง (pdf p. 3) · [[li-2025-finkario]] ให้ LLM ทำนายข้อมูลในอดีตโดยบอกวันที่ใน prompt และไม่ระบุ knowledge cutoff (pdf p. 4, 6) · ยังเหลือ Kumar 2026)
+- งานที่ใช้ graph RAG กับข้อมูลการเงินจัดการเรื่อง look-ahead และการแต่งความสัมพันธ์อย่างไร ([[bastakoti-2026-graph-rag-sentiment]] ไม่ได้จัดการ: ไม่ระบุช่วงข่าวและ graph ไม่ใช้วันเผยแพร่ · [[barry-2025-graphrag-finance]] ไม่ได้ทดสอบ แต่ผู้เขียนเชื่อว่า LLM จำ filing ไม่ได้ (pdf p. 6) · [[lee-2026-stock-kg-reasoning]] ไม่มีวันเผยแพร่ของงบและวันที่ของเส้นคู่แข่ง (pdf p. 3) · [[li-2025-finkario]] ให้ LLM ทำนายข้อมูลในอดีตโดยบอกวันที่ใน prompt และไม่ระบุ knowledge cutoff (pdf p. 4, 6) · [[kumar-2026-finreflectkg]] พบว่าข้อผิดพลาดที่พบบ่อยที่สุดของ triplet จาก 10-K คือเวลาไม่ตรง (p. 10) · ingest งาน graph RAG การเงินครบ 6 ชิ้นใน `reading-list.md` แล้ว 2026-12-01)
 
 ## เกี่ยวข้องกับ
 - [[embeddings]] · [[asset-embeddings]] · [[look-ahead-bias]]
-- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]] · [[guo-2025-lightrag-explained]] · [[rasmussen-2025-zep-graphiti-explained]] · [[bastakoti-2026-graph-rag-sentiment-explained]] · [[barry-2025-graphrag-finance-explained]] · [[lee-2026-stock-kg-reasoning-explained]] · [[li-2025-finkario-explained]]
+- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]] · [[guo-2025-lightrag-explained]] · [[rasmussen-2025-zep-graphiti-explained]] · [[bastakoti-2026-graph-rag-sentiment-explained]] · [[barry-2025-graphrag-finance-explained]] · [[lee-2026-stock-kg-reasoning-explained]] · [[li-2025-finkario-explained]] · [[kumar-2026-finreflectkg-explained]]

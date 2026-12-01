@@ -1,0 +1,19 @@
+{
+ "source": "kumar-2026-finreflectkg",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {"claim": 1, "label": "triplet จาก 10-K ด้วย Qwen-235B", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 6, "label": "เลือกเกณฑ์บนชุดที่รายงานผล", "concepts": ["look-ahead-bias"]},
+  {"claim": 7, "label": "ใส่ triplet แล้ว MCC ลดมาก", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 8, "label": "F1 ใกล้ค่าทายคลาสเดียว", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 10, "label": "triplet ทำให้ผิดมากกว่าช่วย", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 11, "label": "ข้อผิดพลาดหลัก: เวลาไม่ตรง", "concepts": ["look-ahead-bias", "retrieval-augmented-generation"]},
+  {"claim": 12, "label": "LLM judge เชื่อ triplet เกินข้อความ", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 15, "label": "ความเสี่ยงเรื่องเวลาสำหรับ H-004", "concepts": ["look-ahead-bias"]}
+ ],
+ "edges": [
+  {"from": 11, "to": "han-2026-rag-vs-graphrag#5", "rel": "supports", "reason": "ทั้งสองพบว่า graph ที่ LLM สร้างไม่สมบูรณ์ (Han: ขาด entity ราวหนึ่งในสาม · Kumar: triplet ผิดเรื่องเวลา entity และตัวเลข)"},
+  {"from": 12, "to": "barry-2025-graphrag-finance#11", "rel": "questions", "reason": "Barry พบว่าใช้ triple อย่างเดียวได้ faithfulness สูงสุด · Kumar พบว่า LLM เชื่อ triplet แม้ triplet ผิด faithfulness ต่อ triple จึงไม่ได้แปลว่าถูก"},
+  {"from": 15, "to": "H-004", "rel": "questions", "reason": "ถ้าดึงความสัมพันธ์จาก filing ข้อผิดพลาดเรื่องเวลาเป็นความเสี่ยงหลักของ graph point-in-time"}
+ ]
+}

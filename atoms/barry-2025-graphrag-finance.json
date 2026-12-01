@@ -1,0 +1,19 @@
+{
+ "source": "barry-2025-graphrag-finance",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {"claim": 3, "label": "Facts RAG: chunk → fact ด้วย LLM", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 4, "label": "schema สร้างจากคำถามทดสอบ", "concepts": ["retrieval-augmented-generation", "look-ahead-bias"]},
+  {"claim": 6, "label": "วัดความสอดคล้อง ไม่วัดความถูก", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 8, "label": "faithfulness Facts > Text ทุกโมเดล", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 10, "label": "'ลด 6%' ตรวจกับตารางไม่ได้", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 12, "label": "token ตอนตอบลดมาก", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 13, "label": "734 เท่าคือ API call", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 16, "label": "ไม่มีตัวเลข 9–43 เท่า", "concepts": ["retrieval-augmented-generation"]}
+ ],
+ "edges": [
+  {"from": 16, "to": "edge-2024-graphrag#9", "rel": "explains", "reason": "Bastakoti อ้างว่า 9–43 เท่ามาจาก Barry แต่ Barry ไม่มีตัวเลขนี้ ตัวเลขอยู่ใน Edge (C0 ใช้ token น้อยกว่า 9–43 เท่า p. 10)"},
+  {"from": 6, "to": "bastakoti-2026-graph-rag-sentiment#7", "rel": "supports", "reason": "ทั้งสองประเมินด้วย LLM โดยไม่มีการวัดความถูกต้องที่อิสระ (Barry: faithfulness ต่อ context · Bastakoti: คำตอบอ้างอิงจาก LLM ตัวเดียวกัน)"},
+  {"from": 4, "to": "H-004", "rel": "questions", "reason": "schema ของ graph ออกแบบจากคำถามทดสอบ H-004 ต้องนิยามเส้นหุ้น–หุ้นจาก in-sample เท่านั้น"}
+ ]
+}

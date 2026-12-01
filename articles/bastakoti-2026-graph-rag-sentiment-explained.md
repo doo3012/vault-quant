@@ -22,9 +22,9 @@ paper นี้เป็นชิ้นแรกใน vault ที่เอา 
 
 ## โจทย์มาจากไหน
 ราจัน บัสตาโกติ (Rajan Bastakoti) และคณะจาก DePaul University และ Youngstown State University มองว่า RAG แบบเวกเตอร์มองข่าวเป็นท่อนแยกกัน จึงตอบคำถามที่ต้องโยงหลายบริษัท เช่น ห่วงโซ่อุปทานหรือการลามของ sentiment จากบริษัทหนึ่งไปอีกบริษัทได้ไม่ดี (p. 1)
-ผู้เขียนอ้าง [[edge-2024-graphrag]] และงานของแบร์รีและคณะ (Barry et al.) เป็นที่มาของแนวคิด (p. 1–2) งานของ Barry อยู่ใน `reading-list.md` แต่เรายังไม่ได้อ่าน จึงอ้างผ่าน paper นี้
+ผู้เขียนอ้าง [[edge-2024-graphrag]] และงานของแบร์รีและคณะ (Barry et al.) เป็นที่มาของแนวคิด (p. 1–2) (อัปเดต 2026-12-01: ingest งานของ Barry แล้วที่ [[barry-2025-graphrag-finance]])
 
-มีจุดเล็กที่น่าสังเกต ผู้เขียนบอกว่า graph RAG ลด token ได้ 9 ถึง 43 เท่าเทียบกับวิธี map-reduce และอ้างงานของ Barry (p. 1) ตัวเลขช่วงเดียวกันนี้ปรากฏใน [[edge-2024-graphrag]] (p. 10) เราจึงยังไม่แน่ใจว่าตัวเลขมาจากงานไหน
+มีจุดเล็กที่น่าสังเกต ผู้เขียนบอกว่า graph RAG ลด token ได้ 9 ถึง 43 เท่าเทียบกับวิธี map-reduce และอ้างงานของ Barry (p. 1) ตัวเลขช่วงเดียวกันนี้ปรากฏใน [[edge-2024-graphrag]] (p. 10) · อัปเดต 2026-12-01: ค้นทั้ง [[barry-2025-graphrag-finance]] แล้วไม่พบตัวเลขนี้ จึงน่าจะอ้างผิดงาน และที่มาคือ Edge
 
 ## ระบบทำงานอย่างไร
 ข้อมูลคือข่าวของหุ้น 10 ตัว ได้แก่ AAPL, GOOGL, MSFT, AMZN, TSLA, NVDA, META, NFLX, PLTR และ DIS ซึ่ง Figure 1 ระบุว่าดึงมาจาก Yahoo Finance ตัดเป็น 1,477 ท่อน แล้วแปลงเป็นเวกเตอร์ 1,024 มิติด้วย bge-large-en-v1.5 (p. 2–3)
@@ -89,5 +89,5 @@ Table I (p. 4) อ่านเทียบกับเนื้อความ �
 ## เครดิตและแหล่งที่มา
 Bastakoti, R., Bhetwal, S., Acharya, N., & Gupta, G. K. (2026). *Graph-Augmented Retrieval for Cross-Entity Financial Sentiment Analysis: A Comparative Study*. arXiv:2606.00062.
 DOI: [10.48550/arXiv.2606.00062](https://doi.org/10.48550/arXiv.2606.00062) · basis: working paper (arXiv v1, 19 May 2026) · metadata ตรวจโดย `find-paper` และอ่านต้นฉบับเมื่อ 2026-12-01
-· งานอื่นที่กล่าวถึง (Barry et al. 2025, RAGAS ของ Es et al., GLiNER, FinBERT) เราอ้างผ่าน paper นี้ ส่วน GraphRAG อ่านต้นฉบับแล้วที่ [[edge-2024-graphrag]]
+· งานอื่นที่กล่าวถึง (RAGAS ของ Es et al., GLiNER, FinBERT) เราอ้างผ่าน paper นี้ ส่วน Barry et al. 2025 อ่านต้นฉบับแล้วที่ [[barry-2025-graphrag-finance]] ส่วน GraphRAG อ่านต้นฉบับแล้วที่ [[edge-2024-graphrag]]
 · บทความนี้เขียนด้วยคำของเรา · claim ละเอียดอยู่ที่ [[bastakoti-2026-graph-rag-sentiment]]

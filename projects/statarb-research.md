@@ -2,7 +2,7 @@
 type: project
 title: "Statistical Arbitrage"
 status: active
-summary: "วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่ (embedding จากการถือหุ้นร่วม vs baseline) โดยวัดผลสุทธิหลังต้นทุนแบบ out-of-sample"
+summary: "วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่สามวิธี (Word2Vec, hybrid dense+BM25, GraphRAG) บน 13F เทียบ baseline ภายใต้โปรโตคอลร่วม v1"
 code_repo: "https://github.com/doo3012/statistical-arbitrage"
 started: 2026-11-30
 model: "claude-opus-5-5"
@@ -21,18 +21,102 @@ created: 2026-11-30
 
 ## สถานะตอนนี้
 - 2026-11-30: ingest เอกสารพื้นฐานแล้ว 3 ชิ้น · ตั้ง hypothesis สองข้อในสถานะ `idea` · ยังไม่มี experiment · repo โค้ด: doo3012/statistical-arbitrage
+- 2026-12-01: เพิ่ม [[H-003]] และ [[H-004]] (idea) · ร่าง "โปรโตคอลเลือกคู่ v1" ให้ H-002, H-003, H-004 ใช้ร่วมกัน · ยังไม่มี experiment
 
 ## งานของโปรเจกต์นี้
 **idea**
 - [[H-001]] spread ที่ใช้ hedge ratio ดีกว่า spread 1:1 หรือไม่
 - [[H-002]] เลือกคู่ด้วย embedding ของการถือหุ้นร่วม (Word2Vec หรือวิธีคล้ายกัน) ดีกว่า baseline หรือไม่
+- [[H-003]] เลือกคู่ด้วย hybrid dense + sparse (BM25) บน 13F ดีกว่า baseline หรือไม่
+- [[H-004]] เลือกคู่ด้วยวิธีแบบ GraphRAG ดีกว่า baseline หรือไม่ (ต้องนิยามและกัน look-ahead จาก LLM ก่อน)
 
 **preregistered / testing / promoted / rejected**
 - (ยังไม่มี)
 
+## โปรโตคอลเลือกคู่ v1 (ร่าง ยังไม่ใช่ pre-registration)
+ร่าง 2026-12-01 · ใช้ร่วมกันโดย [[H-002]] (Word2Vec) · [[H-003]] (hybrid dense + BM25) · [[H-004]] (GraphRAG)
+
+**วิธีใช้:** เมื่อ hypothesis ใด pre-register ให้คัดค่าที่ใช้จริงจากโปรโตคอลนี้ลงส่วน Pre-registration ของ hypothesis นั้น พร้อมระบุ "โปรโตคอล v1" และ commit hash ของสคริปต์ทดสอบ
+หลังมี experiment แรกภายใต้ v1 แล้ว ห้ามแก้ v1 ถ้าต้องเปลี่ยนกติกาให้ออกเป็น v2 และนับ trial ต่อไป
+
+### 1. คำถามร่วม
+เมื่อทุกขั้นอื่นเหมือนกันหมด วิธีเลือกคู่แต่ละวิธีให้คู่ที่ทำผลตอบแทนสุทธิ out-of-sample ได้ดีกว่า baseline หรือไม่
+ทุก hypothesis เทียบกับ baseline ชุดเดียวกัน ไม่เทียบกันเอง เพื่อไม่ให้ข้อสรุปขึ้นกับลำดับที่รัน
+
+### 2. ข้อมูล
+| รายการ | สถานะ | ค่า / ตัวเลือก |
+|---|---|---|
+| holdings | ตัดสินแล้ว 2026-12-01 | SEC Form 13F ระดับผู้ยื่น · field: CIK, CUSIP, VALUE ([[popquants-statistical-arbitrage-workshop-2026]] p. 70–71) |
+| วันเริ่มใช้ข้อมูลแต่ละงวด | ยังเปิด | quarter-end + 46 วันตาม workshop ([[popquants-statistical-arbitrage-workshop-2026]] p. 79) หรือวันที่ยื่นจริงของแต่ละผู้ยื่น |
+| 13F ที่ยื่นแก้ไขย้อนหลัง (amendment) | ยังเปิด | ต้องใช้เฉพาะฉบับที่มีอยู่ ณ วันตัดสินใจ (ดู [[look-ahead-bias]]) |
+| ราคาปรับ corporate actions | ยังเปิด | แหล่งข้อมูลยังไม่ได้เลือก |
+
+### 3. Universe
+ยังเปิด · ต้องกำหนดก่อนเห็นผลและใช้ชุดเดียวทุกวิธี
+- ตัวเลือก: หุ้นที่มีผู้ถืออย่างน้อย 20 ราย และผู้ยื่นที่ถืออย่างน้อย 20 หุ้น ตัด micro / nano cap ([[gabaix-2025-asset-embeddings]] WP p. 22) · หรือ market cap > 1 พันล้าน USD ณ วันเทรด ([[avellaneda-2010-statistical-arbitrage]] p. 4)
+- ต้องกว้างกว่า universe 4 หุ้นของโค้ดสอน ([[popquants-13f-word2vec-strategy3-2026]] p. 18)
+
+### 4. ช่วงเวลา
+ยังเปิด · กติกาที่ตัดสินแล้ว:
+- ใช้ in-sample เท่านั้นในการเลือก hyperparameter, λ ของ hybrid และค่าเกณฑ์ของสัญญาณ ช่วง out-of-sample ห้ามแตะจนกว่าจะรันครั้งสุดท้าย
+- ฝึก embedding ใหม่ทุกงวด 13F ตามข้อมูลที่เผยแพร่แล้ว ([[popquants-statistical-arbitrage-workshop-2026]] p. 79)
+- เหตุผล: ผลในข้อมูลที่ใช้ฝึกไม่ได้บอกผลนอกตัวอย่าง ([[thakur-2021-beir]] p. 6) และ backtest ที่เลือก cutoff ในช่วงทดสอบให้ผลดีเกินจริง ([[avellaneda-2010-statistical-arbitrage]] p. 20)
+
+### 5. ขั้นเลือกคู่ (ต่างกันเฉพาะส่วนนี้)
+| รายการ | สถานะ | ค่า |
+|---|---|---|
+| ขนาด embedding | ยังเปิด | ทุกวิธีที่เป็นเวกเตอร์ใช้ขนาดเท่ากัน |
+| similarity function | ร่าง | cosine ตาม workshop ([[popquants-statistical-arbitrage-workshop-2026]] p. 86) และ [[gabaix-2025-asset-embeddings]] (WP p. 36) · เปลี่ยนเป็น dot product ได้แต่ต้องใช้ตัวเดียวกันทุกวิธี เพราะเปลี่ยนผลได้มาก ([[thakur-2021-beir]] p. 21) |
+| การจับคู่ | ร่าง | mutual top-K ([[popquants-statistical-arbitrage-workshop-2026]] p. 89) โดยใช้ K เดียวกันทุกวิธี · ค่า K ยังเปิด |
+| hyperparameter ของแต่ละวิธี | ยังเปิด | ระบุชุดค่าใน pre-registration ของแต่ละ hypothesis · ทุกชุดที่ลองนับเป็น trial ([[mikolov-2013-phrases]] p. 8) |
+| น้ำหนัก hybrid (H-003) | ยังเปิด | เลือกบน in-sample หรือกำหนดคงที่ล่วงหน้า ([[chen-2024-m3-embedding]] p. 2323–2325) |
+
+### 6. ขั้นสัญญาณและพอร์ต (เหมือนกันทุกวิธี)
+| รายการ | สถานะ | ค่า |
+|---|---|---|
+| spread | ร่าง | log price spread 1:1 ([[popquants-statistical-arbitrage-workshop-2026]] p. 50) · ถ้า [[H-001]] พบว่า β ดีกว่า ให้ออก v2 ไม่แก้ v1 |
+| z-score | ร่าง | rolling 60 วัน เลื่อนสถิติด้วย shift(1) ([[popquants-13f-word2vec-strategy3-2026]] p. 9, 17) · window 60 วันเท่ากับ [[avellaneda-2010-statistical-arbitrage]] (p. 4) |
+| เกณฑ์เปิด / ปิด | ยังเปิด | ตัวเลือก: เปิดที่ s-score ±1.25 ปิดที่ 0.75 / −0.50 ([[avellaneda-2010-statistical-arbitrage]] p. 20) · หรือค่าตัวอย่าง ±2 ใน workshop ซึ่งผู้สอนบอกเองว่าเป็นค่าสอน ([[popquants-statistical-arbitrage-workshop-2026]] p. 52) |
+| เวลาเทรด | ตัดสินแล้ว | ตัดสินใจที่ราคาปิดวัน t ถือสถานะรับผลตอบแทนวัน t+1 ([[popquants-13f-word2vec-strategy3-2026]] p. 17) · ไม่เทรดที่ราคาปิดวันเดียวกับสัญญาณแบบ [[avellaneda-2010-statistical-arbitrage]] (p. 22) |
+| น้ำหนักพอร์ต | ร่าง | dollar-neutral น้ำหนักเท่ากันทุกคู่ที่เปิดอยู่ · ไม่ใช้กฎ long 1 short 1 ของโค้ดสอนเพราะกระจุกเกินไป ([[popquants-13f-word2vec-strategy3-2026]] p. 5, 13) |
+
+### 7. ต้นทุน
+- ร่าง: 5 bps × turnover ([[popquants-statistical-arbitrage-workshop-2026]] p. 61 · [[avellaneda-2010-statistical-arbitrage]] p. 22 ใช้ 5 bps ต่อการเทรด)
+- ยังเปิด: สมมติฐานค่ายืมหุ้นสำหรับขา short ซึ่งทั้ง workshop และ [[avellaneda-2010-statistical-arbitrage]] ยังไม่ได้รวม ([[popquants-statistical-arbitrage-workshop-2026]] p. 61 · [[popquants-13f-word2vec-strategy3-2026]] p. 17)
+
+### 8. Baseline (รันครั้งเดียวต่อ version ของโปรโตคอล)
+- **RS-L-Min** (PCA บน log dollar holdings แทนตำแหน่งที่ไม่ได้ถือด้วยค่าที่เล็กที่สุดของผู้ยื่น) เป็น baseline หลัก ([[gabaix-2025-asset-embeddings]] WP p. 11–12)
+- **placebo** เวกเตอร์สุ่มขนาดเดียวกัน ([[gabaix-2025-asset-embeddings]] WP p. 24) ใช้ตรวจว่ากลไกทั้งระบบไม่ได้ทำกำไรจากการจับคู่แบบสุ่ม
+- ตัวเลือกเพิ่ม (ยังไม่ตัดสิน): คู่ใน industry เดียวกัน · co-holdings โดยตรง
+- experiment ของ baseline ลิงก์กับ hypothesis แรกที่ pre-register และ hypothesis อื่นอ้าง id ของ experiment นั้น
+
+### 9. ตัววัดผล
+- ร่าง: ตัววัดหลักคือ Sharpe สุทธิ out-of-sample ของวิธีลบด้วยของ baseline · ตัววัดรอง: ผลตอบแทนสุทธิ, max drawdown, สัดส่วนคู่ที่ spread กลับสู่ค่าเฉลี่ยในช่วง out-of-sample
+- ไม่ใช้การเทียบกับ "คู่ที่ถูก" ที่นิยามด้วย industry หรือ co-holdings เป็นตัววัดหลัก เพราะชุดประเมินที่สร้างด้วยวิธีหนึ่งจะลำเอียงไปทางวิธีนั้น ([[thakur-2021-beir]] p. 8–9)
+- kill criteria กำหนดใน pre-registration ของแต่ละ hypothesis
+
+### 10. งบ trial
+- ยังเปิด: จำนวน trial สูงสุดต่อ hypothesis
+- ตัดสินแล้ว: ทุกการรันนับเป็น trial รวมทั้ง vault (กติกา pack quant ข้อ 3) รวมถึงการเปลี่ยน hyperparameter, seed, λ และค่าเกณฑ์
+
+### 11. สคริปต์
+- `scripts/test_pair_selection.py --method {word2vec | rsl_min | hybrid | graph | placebo}` ในวอลต์ (ยังไม่ได้เขียน) ใช้กฎขั้น 5–9 ร่วมกันทุกวิธี
+- ตัวดึงและเตรียมข้อมูล 13F กับราคาอยู่ใน repo โค้ด (`code_repo`)
+
+### 12. ต้องตัดสินก่อนใช้ v1 ได้
+- [ ] วันเริ่มใช้ข้อมูล 13F และวิธีจัดการ amendment
+- [ ] แหล่งราคาปรับ corporate actions
+- [ ] universe
+- [ ] ช่วง in-sample / out-of-sample
+- [ ] ขนาด embedding และ K
+- [ ] เกณฑ์เปิด / ปิดสถานะ
+- [ ] สมมติฐานค่ายืมหุ้น
+- [ ] งบ trial ต่อ hypothesis
+
 ## ความรู้ที่ใช้
-- concept: [[statistical-arbitrage]] · [[cointegration]] · [[mean-reversion]] · [[asset-embeddings]] · [[look-ahead-bias]]
+- concept: [[statistical-arbitrage]] · [[cointegration]] · [[mean-reversion]] · [[asset-embeddings]] · [[embeddings]] · [[look-ahead-bias]]
 - source: [[marupanthorn-statistical-arbitrage-2025]] · [[popquants-statistical-arbitrage-workshop-2026]] · [[popquants-13f-word2vec-strategy3-2026]]
+- paper (สำหรับ [[H-003]]): [[luan-2021-sparse-dense]] · [[thakur-2021-beir]] · [[chen-2024-m3-embedding]]
 - paper: [[avellaneda-2010-statistical-arbitrage]] (generalized pairs trading ด้วย β สำหรับ [[H-001]]) · [[mikolov-2013-word2vec]] · [[mikolov-2013-phrases]] (ที่มาของ Word2Vec และ negative sampling สำหรับ [[H-002]]) · [[gabaix-2025-asset-embeddings]] (asset embeddings จาก holdings สำหรับ [[H-002]])
 - บทความ: [[avellaneda-2010-statistical-arbitrage-explained]] · [[mikolov-2013-word2vec-explained]] · [[mikolov-2013-phrases-explained]] · [[gabaix-2025-asset-embeddings-explained]] · [[marupanthorn-statistical-arbitrage-2025-explained]] · [[popquants-statistical-arbitrage-workshop-2026-explained]]
 
@@ -43,6 +127,7 @@ created: 2026-11-30
 | 2026-11-30 | ตั้งชื่อโปรเจกต์ `statarb-research` และเชื่อม repo โค้ดผ่าน `code_repo` | ชื่อ `statistical-arbitrage` ชนกับหน้า concept [[statistical-arbitrage]] ส่วนชื่อ repo ไม่จำเป็นต้องตรงกับชื่อไฟล์โปรเจกต์ | บทสนทนากับผู้ใช้ |
 | 2026-12-01 | ใช้ PCA แบบ RS-L-Min เป็น baseline หลักของ Word2Vec ใน [[H-002]] แทนการสร้าง hypothesis ใหม่ | RS-L-Min ดีที่สุดบน comovement ใน [[gabaix-2025-asset-embeddings]] (WP p. 30–31) และเป็นการเทียบวิธีเลือกคู่ในคำถามเดียวกัน | บทสนทนากับผู้ใช้ |
 | 2026-12-01 | [[H-002]] ใช้ SEC Form 13F ระดับผู้ยื่นเป็นแหล่ง holdings แทนข้อมูลระดับกองทุน (FactSet) | 13F เปิดให้ใช้ฟรี ยอมรับข้อจำกัดว่า [[gabaix-2025-asset-embeddings]] พบว่า 13F ระดับสถาบันแย่กว่าระดับกองทุน (WP p. 22) | บทสนทนากับผู้ใช้ |
+| 2026-12-01 | แยกวิธีเลือกคู่เป็น hypothesis ละหนึ่งวิธี ([[H-002]] Word2Vec, [[H-003]] hybrid, [[H-004]] GraphRAG) ภายใต้โปรโตคอลร่วม v1 | hypothesis หนึ่งข้อมีสถานะและ kill criteria เดียว จึงต้องแยกเพื่อให้ตัดสินแต่ละวิธีได้อิสระ · โปรโตคอลร่วมทำให้ผลเทียบกันได้และกัน pre-registration ของแต่ละข้อแตกต่างกันเอง | บทสนทนากับผู้ใช้ |
 
 ## คำถามที่ยังเปิด
 - สคริปต์ทดสอบของ hypothesis ต้องอยู่ใน `scripts/test_*.py` ของ vault

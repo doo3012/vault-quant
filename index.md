@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 29 โน้ต
+vault: **vault-quant** · 31 โน้ต
 
 ## sources (4)
 
@@ -34,7 +34,7 @@ vault: **vault-quant** · 29 โน้ต
 
 ## projects (1)
 
-- [[statarb-research]] — วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่ (embedding จากการถือหุ้นร่วม vs baseline) โดยวัดผลสุทธิหลังต้นทุนแบบ out-of-sample (status: active)
+- [[statarb-research]] — วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่สามวิธี (Word2Vec, hybrid dense+BM25, GraphRAG) บน 13F เทียบ baseline ภายใต้โปรโตคอลร่วม v1 (status: active)
 
 ## papers (7)
 
@@ -46,7 +46,9 @@ vault: **vault-quant** · 29 โน้ต
 - [[mikolov-2013-word2vec]] — paper ต้นทางของ Word2Vec: เสนอ CBOW และ Skip-gram ที่ตัด hidden layer ออกจึงฝึกบนข้อมูลหลายพันล้านคำได้ถูกกว่า NNLM · Skip-gram ดีที่สุดด้าน semantic · ฉบับนี้ใช้ hierarchical softmax ไม่มี negative sampling (status: ingested)
 - [[thakur-2021-beir]] — benchmark 18 ชุดข้อมูลสำหรับวัดการค้นเอกสารนอกโดเมนที่ฝึก · BM25 เป็น baseline ที่แข็ง dense หลายตัวแพ้ BM25 เฉลี่ย · ผลในโดเมนที่ฝึกไม่ได้บอกผลนอกโดเมน · ชุดประเมินที่สร้างด้วยวิธี lexical ลำเอียงไปทาง lexical (status: ingested)
 
-## hypotheses (2)
+## hypotheses (4)
 
 - [[H-001]] — pairs trading ที่สร้าง spread ด้วย hedge ratio ที่ประมาณจากข้อมูล (Y − βX) ให้ผลสุทธิ out-of-sample ดีกว่า spread 1:1 หรือไม่ (status: idea · project: statarb-research)
 - [[H-002]] — เลือกคู่หุ้นด้วย embedding จากการถือหุ้นร่วมใน 13F (Word2Vec หรือวิธีคล้ายกัน) ให้ pairs ที่ผลสุทธิ out-of-sample ดีกว่าคู่จาก baseline (รวม PCA แบบ RS-L-Min) หรือไม่ (status: idea · project: statarb-research)
+- [[H-003]] — เลือกคู่หุ้นด้วยคะแนน hybrid ที่รวม dense embedding กับคะแนน sparse แบบ BM25 บนข้อมูลการถือหุ้น 13F ให้ผลสุทธิ out-of-sample ดีกว่า baseline ของโปรโตคอล v1 หรือไม่ (status: idea · project: statarb-research)
+- [[H-004]] — เลือกคู่หุ้นด้วยวิธีแบบ GraphRAG (ความสัมพันธ์จาก graph ของข้อมูลการถือหุ้นหรือเอกสารบริษัท) ให้ผลสุทธิ out-of-sample ดีกว่า baseline ของโปรโตคอล v1 หรือไม่ · ยังต้องนิยามวิธีและกัน look-ahead จาก LLM ก่อน (status: idea · project: statarb-research)

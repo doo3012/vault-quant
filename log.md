@@ -17,3 +17,4 @@
 - 2026-11-30 · ingest-paper · [[gabaix-2025-asset-embeddings]] · basis: working_paper (NBER w33651) · article: [[gabaix-2025-asset-embeddings-explained]] · concepts: [[asset-embeddings]], [[look-ahead-bias]] · หมายเหตุใน [[H-002]] · reading-list ✅ 📄 📖 · model: claude-opus-5-5
 - 2026-12-01 · hypothesis · [[H-002]] · เพิ่มแผนการเทียบ (ร่าง): RS-L-Min (PCA บน holdings จาก [[gabaix-2025-asset-embeddings]]) เป็น baseline หลักของ Word2Vec · บันทึกการตัดสินใจใน [[statarb-research]] · ยังเป็น status: idea · model: claude-opus-5-5
 - 2026-12-01 · hypothesis · [[H-002]] · ตัดสินใจใช้ SEC Form 13F ระดับผู้ยื่นเป็นข้อมูล holdings ของทุกวิธี · บันทึกข้อจำกัดจาก [[gabaix-2025-asset-embeddings]] และการตัดสินใจใน [[statarb-research]] · ยังเป็น status: idea · model: claude-opus-5-5
+- 2026-12-01 · ingest · [[acumen-dense-sparse-embeddings-2024]] · concepts: [[embeddings]] (ใหม่), [[asset-embeddings]] · ตารางเปรียบเทียบอ่านจากภาพ · ไม่เขียนบทความแยก · model: claude-opus-5-5

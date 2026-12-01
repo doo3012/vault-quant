@@ -32,6 +32,9 @@ created: 2026-11-30
 - ยังไม่มีหลักฐานใน vault ว่าการเลือกคู่ด้วยวิธีนี้ดีกว่า baseline เพราะผลที่มีเป็นช่วงเดียวไม่มี out-of-sample
   ([[popquants-statistical-arbitrage-workshop-2026]] p. 82, 97 interpretation เรา)
 
+- ในภาษาของ [[embeddings]]: ตาราง holdings (ผู้ยื่น × หุ้น) เป็นข้อมูลแบบ sparse ส่วน Word2Vec และ PCA (RS-L-Min) สร้าง dense embedding จากข้อมูลนั้น
+  · baseline แบบ co-holdings วัดความคล้ายบนฝั่ง sparse โดยตรง ([[acumen-dense-sparse-embeddings-2024]] Key Differences (ภาพ) · interpretation เรา)
+
 ### หลักฐานเชิงวิชาการจากข้อมูล holdings
 - งานวิชาการที่ใช้ embedding จาก holdings โดยตรง: [[gabaix-2025-asset-embeddings]] ใช้ holdings ระดับกองทุน 2005.Q1–2022.Q4 เทียบ recommender system (PCA), Word2Vec และ BERT (WP p. 9–17, 22)
 - embeddings อธิบาย relative valuation ได้ดีกว่า firm characteristics มาก (4 มิติเกิน 50% เทียบ 15%) แต่บน return comovement ต้องใช้มิติสูงจึงแซง Fama-French 5 + momentum (7.2% เทียบ 5.3%) ([[gabaix-2025-asset-embeddings]] WP p. 4, 26, 30–31)
@@ -60,6 +63,7 @@ created: 2026-11-30
 | [[mikolov-2013-word2vec]] | เพิ่ม | วิธีต้นทาง: CBOW / Skip-gram, hierarchical softmax, วัดด้วยคำถามเปรียบเทียบคำ · Skip-gram ดีที่สุดด้าน semantic | p. 3–7 |
 | [[popquants-13f-word2vec-strategy3-2026]] | ยืนยัน | Word2Vec เลือกคู่เท่านั้น การตัดสิน long/short มาจาก z-score + vote · universe สอน 4 หุ้น | p. 8, 13, 18 |
 | [[gabaix-2025-asset-embeddings]] | เพิ่ม | งานวิชาการแรกที่ใช้ holdings สร้าง embedding และเทียบกับ characteristics บน benchmark 3 ตัว · ไม่มีการทดสอบกลยุทธ์เทรด | WP p. 2–33 |
+| [[acumen-dense-sparse-embeddings-2024]] | เพิ่ม | กรอบ sparse vs dense: ข้อมูล holdings เป็น sparse, embedding ที่เรียนได้เป็น dense (บทความภาพรวม ไม่มีหลักฐานเชิงทดลอง) | Key Differences (ภาพ) |
 | [[mikolov-2013-phrases]] | เพิ่ม | negative sampling, subsampling, phrase · วิธีที่ดีที่สุดขึ้นกับงาน · ข้อมูลมากขึ้นผลดีขึ้น | p. 3–8 |
 
 ## ข้อมูลที่ขัดกัน
@@ -74,4 +78,4 @@ created: 2026-11-30
 - เทียบกับ baseline ที่ง่ายกว่า เช่น co-holdings matrix หรือ GICS ได้ผลต่างกันหรือไม่
 
 ## เกี่ยวข้องกับ
-- [[statistical-arbitrage]] · [[look-ahead-bias]]
+- [[statistical-arbitrage]] · [[look-ahead-bias]] · [[embeddings]]

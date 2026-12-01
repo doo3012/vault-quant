@@ -1,0 +1,90 @@
+{
+ "source": "acumen-dense-sparse-embeddings-2024",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {
+   "claim": 2,
+   "label": "sparse: one-hot, BoW, TF-IDF",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 4,
+   "label": "sparse ไม่จับความหมาย",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "dense: 50–1,000 มิติ กระจายข้อมูล",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 6,
+   "label": "word2vec / GloVe / BERT",
+   "concepts": [
+    "embeddings",
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 7,
+   "label": "ตารางเทียบ sparse vs dense",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "ตีความได้ vs จับความหมาย",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 12,
+   "label": "ข้อความเรื่อง storage ขัดกัน",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "13F = sparse, W2V/PCA = dense",
+   "concepts": [
+    "asset-embeddings",
+    "embeddings"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 6,
+   "to": "mikolov-2013-word2vec#3",
+   "rel": "supports",
+   "reason": "คำอธิบาย CBOW ตรงกับ paper ต้นทาง"
+  },
+  {
+   "from": 6,
+   "to": "mikolov-2013-word2vec#4",
+   "rel": "supports",
+   "reason": "คำอธิบาย Skip-gram ตรงกับ paper ต้นทาง"
+  },
+  {
+   "from": 7,
+   "to": "gabaix-2025-asset-embeddings#8",
+   "rel": "differs",
+   "reason": "บทความบอกว่า dense generalize ดีกว่า แต่ paper พบว่า embedding 10 มิติแพ้ characteristics บน comovement (ต้องเพิ่มมิติจึงได้ 7.2% vs 5.3%)"
+  },
+  {
+   "from": 14,
+   "to": "H-002",
+   "rel": "questions",
+   "reason": "baseline ฝั่ง sparse (co-holdings) กับ dense (Word2Vec, RS-L-Min) ยังไม่มีหลักฐานว่าแบบไหนเลือกคู่ได้ดีกว่า"
+  }
+ ]
+}

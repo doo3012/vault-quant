@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 78 โน้ต
+vault: **vault-quant** · 80 โน้ต
 
 ## sources (4)
 
@@ -23,7 +23,7 @@ vault: **vault-quant** · 78 โน้ต
 - [[retrieval-augmented-generation]] — ให้ LLM ตอบคำถามจากเอกสารภายนอกโดยดึงข้อความที่เกี่ยวข้องมาใส่ context · vector RAG ดีกับคำถามขั้นเดียวเชิงรายละเอียด · GraphRAG ดีกับคำถามหลายขั้นหรือระดับทั้งคลังแต่แพงกว่า · ไม่มีฝ่ายชนะตลอด และการให้ LLM ตัดสินมี position bias
 - [[statistical-arbitrage]] — StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน
 
-## articles (28)
+## articles (29)
 
 - [[araci-2019-finbert-explained]] — บทความอ่านเข้าใจ: วิทยานิพนธ์ปริญญาโทที่ฝึก BERT ต่อบนข่าว Reuters 2008–2010 แล้วจำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง ได้ accuracy 0.86 แต่ BERT ธรรมดาได้แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด ซึ่งดีต่อการกัน look-ahead · แต่วัดผลต่อบริษัทเดียวในประโยคเดียว ไม่ใช่ความสัมพันธ์ระหว่างหุ้น (status: draft)
 - [[avellaneda-2010-statistical-arbitrage-explained]] — บทความอ่านเข้าใจ: แยกผลตอบแทนหุ้นเป็นส่วนของ factor (ETF หรือ PCA) กับ residual แล้วเทรด residual แบบ OU ด้วย s-score · ผลลดลงหลัง 2002 · ใช้เป็นแบบของ H-001 ได้ แต่ไม่ได้ตอบว่า β ดีกว่า 1:1 (status: draft)
@@ -50,6 +50,7 @@ vault: **vault-quant** · 78 โน้ต
 - [[saric-2024-preference-graph-explained]] — บทความอ่านเข้าใจ: เมื่อเทรดหลายคู่ สัญญาณขัดกันเอง paper ใช้ potential method บน preference graph แปลงสัญญาณทุกคู่เป็นคะแนนรายหุ้น แล้ว long/short 20 ตัวบนและล่าง · หุ้นสหรัฐ 553 ตัว 1990–2019 หลังต้นทุน 0.1% ได้ excess return 14% ต่อปี แต่ 50 หุ้นไม่ได้ผล · ในทางคณิตศาสตร์คะแนนรายหุ้นคือค่าเฉลี่ย z-score ของทุกคู่ แนวเดียวกับ triangulation · ไม่มี out-of-sample และทิศของสัญญาณยังไม่ชัด (status: draft)
 - [[stepanov-2026-gliner-biencoder-explained]] — บทความอ่านเข้าใจ: GLiNER รุ่น bi-encoder (รุ่นที่ Bastakoti ใช้) แม่นยำใกล้รุ่นเดิมแต่เร็วกว่ามากเมื่อมีชนิด entity จำนวนมาก และเปิดทางไปสู่ entity linking ซึ่ง H-004 ต้องใช้แปลงชื่อบริษัทเป็น ticker · แต่ยังไม่มีตัวเลขของ entity linking ไม่มีข้อมูลการเงิน และมีข้อความที่ขัดกับตารางของตัวเอง (status: draft)
 - [[stepanov-2026-gliner-relex-explained]] — บทความอ่านเข้าใจ: โมเดล encoder ตัวเดียวที่ดึงทั้ง entity และความสัมพันธ์ตาม label ที่กำหนดเอง ได้ F1 เฉลี่ยสูงกว่า GPT-5-mini เล็กน้อยและเร็วกว่ามาก แต่ยังผิดมาก ไม่ได้ทดสอบกับข้อความการเงิน และตัวเลขคู่เทียบไม่ตรงกันในตัว paper · เป็นตัวเลือกดึงเส้นหุ้น–หุ้นใน H-004 ที่ต้องวัดเองก่อนใช้ (status: draft)
+- [[tatsumura-2023-market-graph-explained]] — บทความอ่านเข้าใจ: Toshiba สร้างระบบ pairs trading ที่ประเมินทุกคู่ของหุ้น 15 ตัวพร้อมเส้นทางอ้อมผ่านหุ้นตัวที่สาม บน FPGA ด้วย Ising machine ตอบสนองใน 33 µs และเทรดจริงที่ตลาดโตเกียว 125 วัน · paper พิสูจน์ว่าระบบทำงานได้ทันเวลา แต่ไม่ได้พิสูจน์ว่าทำกำไร: กำไรใน simulation เกิดเกือบทั้งหมดก่อนปี 2020 · สำหรับงานเรามีประโยชน์ในแง่แนวคิด ไม่ใช่วิธีที่นำไปใช้ตรงๆ (status: draft)
 - [[thakur-2021-beir-explained]] — บทความอ่านเข้าใจ: benchmark 18 ชุดข้อมูลที่วัดการค้นเอกสารนอกโดเมนที่ฝึก ผลที่ BM25 ชนะ dense หลายตัว เหตุที่ผลในโดเมนหลอกตา และ bias ของชุดประเมิน · บทเรียนสำหรับการออกแบบการทดสอบ H-002 (status: draft)
 - [[traag-2019-leiden-explained]] — บทความอ่านเข้าใจ: ทำไม Louvain อาจให้กลุ่มที่ขาดจากกัน Leiden แก้ด้วยขั้น refinement อย่างไร ผลบนเครือข่ายจริง และสิ่งที่ต้องกำหนดล่วงหน้าถ้าจะใช้ community เลือกคู่หุ้นใน H-005 (status: draft)
 - [[zaratiana-2024-gliner-explained]] — บทความอ่านเข้าใจ: GLiNER จับคู่ช่วงคำกับชื่อชนิด entity ใน encoder ตัวเดียว ได้ผล zero-shot ดีกว่า ChatGPT บน benchmark ทั่วไปด้วยโมเดลเล็กกว่ามาก แต่ F1 ยังราว 48–61 ไม่มีข้อมูลการเงิน และไม่เชื่อมชื่อกับ ticker · เป็นฐานของโมเดลที่ H-004 อาจใช้ (status: draft)
@@ -58,7 +59,7 @@ vault: **vault-quant** · 78 โน้ต
 
 - [[statarb-research]] — วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่สามวิธี (Word2Vec, hybrid dense+BM25, GraphRAG) บน 13F เทียบ baseline ภายใต้โปรโตคอลร่วม v1 (status: active)
 
-## papers (25)
+## papers (26)
 
 - [[araci-2019-finbert]] — FinBERT = BERT-base ที่ฝึกต่อบนข่าว Reuters ช่วง 2008–2010 แล้ว fine-tune จำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง · Financial PhraseBank accuracy 0.86 F1 0.84 (0.97/0.95 บนประโยคที่ผู้ติดป้ายเห็นตรงกันหมด) · แต่ BERT ที่ไม่ฝึกต่อได้ 0.85/0.84 แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด · ไม่ได้ทดสอบกับราคา (status: ingested)
 - [[avellaneda-2010-statistical-arbitrage]] — generalized pairs trading ในหุ้นสหรัฐ: hedge แต่ละหุ้นด้วย β จาก regression บน sector ETF หรือ PCA factors แล้วเทรด residual แบบ OU ด้วย s-score · หลังต้นทุน PCA Sharpe 1.44 (1997–2007) แต่เหลือ 0.9 ช่วง 2003–2007 · ไม่ได้เทียบ β hedge กับ spread 1:1 (status: ingested)
@@ -82,6 +83,7 @@ vault: **vault-quant** · 78 โน้ต
 - [[saric-2024-preference-graph]] — รวมสัญญาณ pairs trading ที่ขัดกันจากทุกคู่เป็นคะแนนรายหุ้นด้วย potential method (คะแนน = ค่าเฉลี่ย z-score ของคู่ที่หุ้นนั้นอยู่) บน preference graph แล้ว long/short หุ้น 20 ตัวบนและล่าง · หุ้นสหรัฐ 553 ตัว 1990–2019 ต้นทุน 0.1% เทรดราคาเปิดวันถัดไป: excess return 14.03% ต่อปี t = 3.94 · 50 หุ้นไม่ได้ผล · ไม่มี out-of-sample ไม่บอกแหล่งข้อมูล และทฤษฎีสมมติให้ noise ของคู่ไม่ correlate กัน (status: ingested)
 - [[stepanov-2026-gliner-biencoder]] — GLiNER แบบ bi-encoder แยก encoder ของข้อความกับของชื่อชนิด entity ทำให้คำนวณ embedding ของชนิดไว้ล่วงหน้าได้ · gliner-bi-large-v2.0 (รุ่นที่ Bastakoti ใช้) ได้ F1 เฉลี่ย 61.5% บน CrossNER/MIT และ 49.7% บน 19 ชุด · เร็วกว่า uni-encoder 130 เท่าที่ 1024 ชนิด · เสนอ GLiNKER สำหรับ entity linking แต่ไม่มีผลประเมิน · ไม่มีข้อมูลการเงิน (status: ingested)
 - [[stepanov-2026-gliner-relex]] — โมเดล encoder ขนาดเล็ก (DeBERTa-v3-large) ดึง entity และความสัมพันธ์พร้อมกันแบบ zero-shot ตาม label ที่ผู้ใช้กำหนด · Micro-F1 เฉลี่ย 25.6% บน 4 benchmark สูงกว่า GPT-5-mini (22.1%) และเร็วกว่าราว 70 เท่า · ยังผิดมาก ไม่ได้ทดสอบกับข้อความการเงิน ข้อมูลฝึกติดป้ายด้วย LLM และตัวเลขของคู่เทียบในเนื้อความไม่ตรงกับตาราง (status: ingested)
+- [[tatsumura-2023-market-graph]] — ระบบ pairs trading ระดับ microsecond ของ Toshiba: market graph ของหุ้น 15 ตัว น้ำหนักเส้น = ความคล้าย (DTW 5 วัน) × ส่วนต่าง ask/bid · หาเส้นทางน้ำหนักต่ำสุดรวมเส้นทางอ้อมผ่านหุ้นตัวที่สามด้วย Ising machine บน FPGA latency 33 µs · เทรดจริงที่ TSE 125 วัน · simulation 2017–2022 ได้ 7.5% ต่อปี Sharpe 0.79 แต่กำไรเกือบทั้งหมดเกิดก่อนปี 2020 และการเทียบกับการเทรดจริงวัดแค่ยอดซื้อขาย ไม่ใช่กำไร (status: ingested)
 - [[thakur-2021-beir]] — benchmark 18 ชุดข้อมูลสำหรับวัดการค้นเอกสารนอกโดเมนที่ฝึก · BM25 เป็น baseline ที่แข็ง dense หลายตัวแพ้ BM25 เฉลี่ย · ผลในโดเมนที่ฝึกไม่ได้บอกผลนอกโดเมน · ชุดประเมินที่สร้างด้วยวิธี lexical ลำเอียงไปทาง lexical (status: ingested)
 - [[traag-2019-leiden]] — Louvain อาจให้ community ที่เชื่อมกันไม่ดีหรือขาดออกจากกัน (สูงสุด 25% และ 16% ในเครือข่ายจริง) · Leiden เพิ่มขั้น refinement รับประกันว่าทุก community เชื่อมกัน เร็วกว่าและได้ modularity สูงกว่า · ผลขึ้นกับ resolution γ และมีความสุ่ม (θ, ลำดับ node) ต้องรันหลายรอบ (status: ingested)
 - [[zaratiana-2024-gliner]] — NER แบบ zero-shot ด้วย encoder ขนาดเล็ก (50M–0.3B) จับคู่ span ในข้อความกับชื่อชนิด entity ที่ผู้ใช้กำหนด · GLiNER-L ได้ F1 เฉลี่ย 60.9 บน OOD benchmark เทียบ ChatGPT 47.5 และ 47.8 บน 20 ชุดเทียบ 36.5 · ฝึกด้วย Pile-NER ที่ ChatGPT ติดป้าย · ไม่มีชุดข้อมูลการเงินและไม่เชื่อม entity กับ ticker (status: ingested)

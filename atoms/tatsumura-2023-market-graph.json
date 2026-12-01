@@ -1,0 +1,82 @@
+{
+ "source": "tatsumura-2023-market-graph",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {
+   "claim": 1,
+   "label": "น้ำหนัก = DTW × (ask − bid)",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 2,
+   "label": "เส้นทางอ้อมผ่านหุ้นตัวที่สาม",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "latency 33 µs บน FPGA",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 7,
+   "label": "sim 7.5%/ปี Sharpe 0.79",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "เทรดจริง fill 93.4% ยอด +2.6%",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 12,
+   "label": "ทำงานได้ ≠ ทำกำไร",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 13,
+   "label": "กำไรหยุดหลังปี 2020",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "15 หุ้น ไม่บอกเกณฑ์ ไม่มี OOS",
+   "concepts": [
+    "look-ahead-bias"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 2,
+   "to": "saric-2024-preference-graph#1",
+   "rel": "supports",
+   "reason": "ทั้งสองใช้ความสัมพันธ์ผ่านหุ้นตัวที่สาม: Tatsumura ประเมินคู่ผ่านเส้นทางอ้อม Šarić บังคับให้สัญญาณถ่ายทอดได้"
+  },
+  {
+   "from": 1,
+   "to": "qureshi-2024-graphical-matching#8",
+   "rel": "differs",
+   "reason": "Tatsumura ให้คะแนนคู่ด้วย DTW × ส่วนต่าง ask/bid ณ ขณะนั้น ส่วน Qureshi ใช้ ADF t-stat จากข้อมูล 2 ปี"
+  },
+  {
+   "from": 12,
+   "to": "korniejczuk-2024-graph-clustering#13",
+   "rel": "supports",
+   "reason": "ทั้งสองแสดงช่องว่างระหว่างหลักฐานที่ให้กับข้อสรุป: Tatsumura สรุปเรื่องทำงานได้จากยอดซื้อขาย Korniejczuk ใช้ out-of-sample ซ้ำ"
+  }
+ ]
+}

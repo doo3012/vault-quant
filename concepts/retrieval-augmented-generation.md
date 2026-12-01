@@ -33,12 +33,20 @@ created: 2026-12-01
 - GraphRAG มีต้นทุนสูงกว่าตอนสร้าง index มาก (MultiHop-RAG: 5,560–7,702 วินาที เทียบกับ 135 ของ RAG) ([[han-2026-rag-vs-graphrag]] p. 6 Table 4)
 - การผสมสองวิธี (เลือกตามชนิดคำถาม หรือรวม context) ช่วยในงาน QA แต่ไม่ช่วยใน summarization ([[han-2026-rag-vs-graphrag]] p. 5–7)
 - การให้ LLM ตัดสินผลมี position bias: สลับลำดับคำตอบแล้วผลเปลี่ยนหรือกลับข้าง ควรประเมินทั้งสองลำดับและเฉลี่ย ([[han-2026-rag-vs-graphrag]] p. 7, 12)
+- **LightRAG** สร้าง graph ด้วย LLM เหมือน GraphRAG แต่ไม่แบ่ง community · ตอนถามให้ LLM แยก keyword ระดับรายละเอียดกับระดับธีม แล้วค้น entity และ relation ผ่าน vector database พร้อมเพื่อนบ้านหนึ่งขั้น
+  และเพิ่มเอกสารใหม่ด้วยการ union graph ไม่ต้องสร้างใหม่ ([[guo-2025-lightrag]] p. 10748–10749)
+- บน 4 ชุดข้อมูลจากหนังสือเรียน LightRAG ชนะ RAG แบบ chunk 54.0–88.4% แต่เทียบกับ GraphRAG ได้ overall 49.6–54.8% และชนะชัดเฉพาะ diversity 59.2–77.2% ตามการตัดสินของ GPT-4o-mini ที่สลับลำดับคำตอบ
+  ([[guo-2025-lightrag]] p. 10751 Table 1, p. 10756) ผู้เขียนสรุปว่าเหนือกว่า GraphRAG อย่างสม่ำเสมอ แต่ไม่มี significance test และส่วนต่างอยู่ใกล้ 50% (interpretation เรา)
+- ต้นทุนตอนค้นและตอนเพิ่มข้อมูลของ LightRAG ต่ำกว่า GraphRAG มาก (Legal: ไม่ถึง 100 token และ 1 call สำหรับสร้าง keyword เทียบกับราว 610,000 token ของรายงาน community · เวลาตอบเฉลี่ย 11.2 vs 23.6 วินาที)
+  ([[guo-2025-lightrag]] p. 10752 Table 3, p. 10756 Table 6) ตัวเลข token ของ LightRAG ไม่รวม context ตอนตอบ (interpretation เรา)
+- graph แบบ LightRAG ยังไม่มีมิติเวลา ผู้เขียนระบุว่าเป็นงานในอนาคต ([[guo-2025-lightrag]] p. 10754)
 - ถ้าใช้ LLM สร้าง graph เพื่อ backtest จะเสี่ยง look-ahead ตามกติกาข้อ 5 ของ pack quant ดู [[look-ahead-bias]]
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
 |---|---|---|---|
 | [[edge-2024-graphrag]] | เพิ่ม | นิยาม vector RAG กับ GraphRAG · pipeline สร้าง graph ด้วย LLM + Leiden · ชนะ vector RAG บนคำถามระดับทั้งคลังตามการตัดสินของ LLM | p. 1–11 |
+| [[guo-2025-lightrag]] | เพิ่ม / ยืนยัน | วิธี graph แบบไม่มี community ค้นด้วย keyword สองระดับ · ยืนยันว่า graph ชนะ RAG แบบ chunk บนคำถามระดับทั้งคลัง (LLM ตัดสิน) · สูสีกับ GraphRAG ยกเว้น diversity · ถูกกว่าและอัปเดตได้ | p. 10748–10756 |
 | [[han-2026-rag-vs-graphrag]] | แย้ง (บางส่วน) | เมื่อคุมเงื่อนไขและวัดกับคำตอบอ้างอิง ไม่มีฝ่ายชนะตลอด · GraphRAG Global แพ้ RAG ในงานรายละเอียด · LLM-as-a-judge มี position bias | p. 4–7, 12 |
 
 ## ข้อมูลที่ขัดกัน
@@ -50,9 +58,10 @@ created: 2026-12-01
 
 ## คำถามที่ยังเปิด
 - RAG กับ GraphRAG เทียบกันอย่างไรบนงานที่มีคำตอบอ้างอิงชัดเจน (ตอบแล้ว 2026-12-01 ดู [[han-2026-rag-vs-graphrag]])
-- วิธี graph ที่เบากว่า เช่น LightRAG และ graph ที่มีมิติเวลาอย่าง Zep/Graphiti (อยู่ใน `reading-list.md` ยังไม่ได้ ingest)
+- วิธี graph ที่เบากว่า เช่น LightRAG (ingest แล้ว 2026-12-01 ดู [[guo-2025-lightrag]]) และ graph ที่มีมิติเวลาอย่าง Zep/Graphiti (อยู่ใน `reading-list.md` ยังไม่ได้ ingest)
+- LightRAG ยังไม่มีผลบนชุดข้อมูลที่มีคำตอบอ้างอิง ([[han-2026-rag-vs-graphrag]] ไม่ได้รวม LightRAG ในการเทียบ)
 - งานที่ใช้ graph RAG กับข้อมูลการเงินจัดการเรื่อง look-ahead และการแต่งความสัมพันธ์อย่างไร
 
 ## เกี่ยวข้องกับ
 - [[embeddings]] · [[asset-embeddings]] · [[look-ahead-bias]]
-- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]]
+- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]] · [[guo-2025-lightrag-explained]]

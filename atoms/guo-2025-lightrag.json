@@ -1,0 +1,23 @@
+{
+ "source": "guo-2025-lightrag",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {"claim": 2, "label": "LLM → graph ไม่มี community", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 3, "label": "เพิ่มข้อมูลด้วย union graph", "concepts": ["retrieval-augmented-generation", "look-ahead-bias"]},
+  {"claim": 4, "label": "ค้นด้วย keyword สองระดับ", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 7, "label": "GPT-4o-mini ตัดสิน สลับลำดับ", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 8, "label": "ชนะ RAG แบบ chunk 54–88%", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 9, "label": "สูสี GraphRAG ยกเว้น diversity", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 10, "label": "ไม่มี significance test", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 12, "label": "ค้นถูกกว่า GraphRAG มาก", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 15, "label": "graph ไม่มีมิติเวลา", "concepts": ["look-ahead-bias", "retrieval-augmented-generation"]}
+ ],
+ "edges": [
+  {"from": 2, "to": "edge-2024-graphrag#2", "rel": "differs", "reason": "ทั้งคู่ให้ LLM ดึง entity และ relationship เป็น graph แต่ LightRAG ไม่มีขั้น Leiden และรายงาน community"},
+  {"from": 8, "to": "edge-2024-graphrag#8", "rel": "supports", "reason": "ทั้งสองพบว่าวิธี graph ชนะ RAG แบบ chunk บนคำถามระดับทั้งคลังตามการตัดสินของ LLM (Edge 72–83% comprehensiveness · Guo 54.0–88.4% ทุกมิติ)"},
+  {"from": 7, "to": "edge-2024-graphrag#7", "rel": "differs", "reason": "ใช้วิธีสร้างคำถามและ LLM judge แบบเดียวกัน แต่ Guo สลับตำแหน่งคำตอบ (p. 10756) ซึ่ง Edge ไม่ได้ระบุ"},
+  {"from": 7, "to": "han-2026-rag-vs-graphrag#11", "rel": "explains", "reason": "Han พบว่าลำดับคำตอบเปลี่ยนผลของ LLM judge · Guo สลับลำดับซึ่งเป็นการแก้ตามที่ Han แนะนำ (แต่ทำก่อน Han เผยแพร่)"},
+  {"from": 12, "to": "edge-2024-graphrag#9", "rel": "differs", "reason": "Edge: community ชั้นบนสุด C0 ใช้ token น้อยกว่าสรุปข้อความต้นฉบับเกิน 97% · Guo เทียบที่ community ระดับ 2 (610 ชิ้น ~610,000 token ต่อคำถาม) ต้นทุนของ GraphRAG จึงขึ้นกับระดับที่เลือก"},
+  {"from": 15, "to": "H-004", "rel": "questions", "reason": "graph ที่ union โดยไม่เก็บวันที่ต้องเก็บ snapshot ทุกงวดเพื่อกัน look-ahead และไม่มี community ให้จับกลุ่มหุ้น"}
+ ]
+}

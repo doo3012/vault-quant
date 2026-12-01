@@ -33,8 +33,8 @@ created: 2026-11-30
 ## ความรู้ที่ใช้
 - concept: [[statistical-arbitrage]] · [[cointegration]] · [[mean-reversion]] · [[asset-embeddings]] · [[look-ahead-bias]]
 - source: [[marupanthorn-statistical-arbitrage-2025]] · [[popquants-statistical-arbitrage-workshop-2026]] · [[popquants-13f-word2vec-strategy3-2026]]
-- paper: [[mikolov-2013-word2vec]] · [[mikolov-2013-phrases]] (ที่มาของ Word2Vec และ negative sampling สำหรับ [[H-002]]) · [[gabaix-2025-asset-embeddings]] (asset embeddings จาก holdings สำหรับ [[H-002]])
-- บทความ: [[mikolov-2013-word2vec-explained]] · [[mikolov-2013-phrases-explained]] · [[gabaix-2025-asset-embeddings-explained]] · [[marupanthorn-statistical-arbitrage-2025-explained]] · [[popquants-statistical-arbitrage-workshop-2026-explained]]
+- paper: [[avellaneda-2010-statistical-arbitrage]] (generalized pairs trading ด้วย β สำหรับ [[H-001]]) · [[mikolov-2013-word2vec]] · [[mikolov-2013-phrases]] (ที่มาของ Word2Vec และ negative sampling สำหรับ [[H-002]]) · [[gabaix-2025-asset-embeddings]] (asset embeddings จาก holdings สำหรับ [[H-002]])
+- บทความ: [[avellaneda-2010-statistical-arbitrage-explained]] · [[mikolov-2013-word2vec-explained]] · [[mikolov-2013-phrases-explained]] · [[gabaix-2025-asset-embeddings-explained]] · [[marupanthorn-statistical-arbitrage-2025-explained]] · [[popquants-statistical-arbitrage-workshop-2026-explained]]
 
 ## การตัดสินใจสำคัญ
 | วันที่ | ตัดสินใจอะไร | เพราะอะไร | ที่มา |

@@ -29,12 +29,16 @@ backtest ใช้ข้อมูลที่ ณ เวลาตัดสิน
 - text embeddings จากโมเดล AI สำเร็จรูป (Cohere, OpenAI) เป็น snapshot ปัจจุบัน จึงใช้ backtest ย้อนหลังไม่ได้เพราะมี look-ahead bias · [[gabaix-2025-asset-embeddings]] จึงทดสอบได้แค่ไตรมาสสุดท้าย (WP p. 24)
   ตรงกับกติกาข้อ 5 ของ pack quant เรื่องห้ามใช้ LLM ให้คะแนนข้อมูลในอดีต
 
+- backtest ของ [[avellaneda-2010-statistical-arbitrage]] ประมาณค่าและเทรดที่ราคาปิดวันเดียวกัน (p. 22) ต่างจาก PopQuants ที่เลื่อนหนึ่งวัน · และเลือก cutoff ของ s-score จากช่วง 2000–2004 ซึ่งอยู่ใน backtest (p. 20)
+  ทั้งสองข้อทำให้ผลที่รายงานน่าจะดีกว่าที่ทำได้จริง (interpretation เรา)
+
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
 |---|---|---|---|
 | [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | lag หนึ่งวันระหว่างสัญญาณกับ position · ใช้ 13F หลัง quarter-end + 46 วัน · alpha ลดเมื่อเทรดช้าหนึ่งวัน | p. 27, 36, 61, 79, 95 |
 | [[gabaix-2025-asset-embeddings]] | เพิ่ม | text embeddings สำเร็จรูปมี look-ahead จึง backtest ย้อนหลังไม่ได้ | WP p. 24 |
 | [[popquants-13f-word2vec-strategy3-2026]] | ยืนยัน | shift(1) ทั้ง rolling mean/SD และ target ก่อนคูณผลตอบแทนวัน t+1 | p. 17 |
+| [[avellaneda-2010-statistical-arbitrage]] | เพิ่ม | ตัวอย่าง backtest ที่เทรดราคาปิดวันเดียวกับสัญญาณ และ calibrate cutoff ในช่วง backtest | p. 20, 22 |
 
 ## ข้อมูลที่ขัดกัน
 (ยังไม่มี)

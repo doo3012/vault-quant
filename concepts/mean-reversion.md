@@ -25,11 +25,16 @@ process ที่มีแนวโน้มกลับสู่ค่าเฉ
 - การกลับสู่ค่าเฉลี่ยขึ้นกับสาเหตุของความเบี่ยง: แรงขายชั่วคราว (ถูกถอนเงิน, rebalance) อาจกลับ แต่ถ้าพื้นฐานเปลี่ยน spread อาจไปอยู่ระดับใหม่ถาวร z-score สูงบอกแค่ว่าเบี่ยงมาก ไม่ได้บอกว่าจะกลับ
   ([[popquants-statistical-arbitrage-workshop-2026]] p. 10–11, 23, 37 (OCR) interpretation ผู้เขียน)
 
+- Avellaneda & Lee model residual เป็น OU บน window 60 วัน ใช้ τ = 1/κ เป็นเวลาลักษณะของการกลับ และเลือกเฉพาะหุ้นที่ κ > 8.4 · ปี 2007 τ มี median 7.5 วันทำการ ([[avellaneda-2010-statistical-arbitrage]] p. 16–19 Table 3)
+  τ = 1/κ เป็นคนละนิยามกับ half-life ใน [[marupanthorn-statistical-arbitrage-2025]] p. 21 ต้องระวังเมื่อเทียบตัวเลข (interpretation เรา)
+- s-score = (X − m)/σ_eq โดย σ_eq = σ/√(2κ) เป็นระยะจากค่าเฉลี่ยในหน่วย SD ที่สมดุล ใช้เปิด ±1.25 ปิด 0.75 / −0.50 ([[avellaneda-2010-statistical-arbitrage]] p. 19–20)
+
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
 |---|---|---|---|
 | [[marupanthorn-statistical-arbitrage-2025]] | เพิ่ม | สูตร AR(1)/OU, half-life และ mean crossing | p. 7–8, 20–21 |
 | [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | mean reversion เป็นสมมติฐาน ไม่ใช่สิ่งแน่นอน: spread อาจไปสู่ equilibrium ใหม่เมื่อพื้นฐานเปลี่ยน | p. 10–11, 17, 37 (OCR) |
+| [[avellaneda-2010-statistical-arbitrage]] | เพิ่ม | OU บน residual หลังหัก factor · τ = 1/κ · κ filter · s-score และกฎเทรด | p. 16–20 |
 
 ## ข้อมูลที่ขัดกัน
 - ภายในเอกสารเดียว: p. 13 เขียน error แบบ mean-reverting เป็น ϵ_t = θ(µ − ϵ_{t−1}) + η_t ไม่ใช่รูป Δϵ_t แบบ p. 21

@@ -45,6 +45,9 @@ created: 2026-11-30
 - source แรกที่มีผล backtest คือ workshop ของ PopQuants แต่เป็นตัวเลขที่ผู้สอนรายงาน ช่วงเดียว ไม่มี out-of-sample จึงยังไม่ใช่หลักฐานว่ามี edge
   ([[popquants-statistical-arbitrage-workshop-2026]] p. 53, 97 interpretation เรา)
 
+- generalized pairs trading: จับหุ้นแต่ละตัวกับ sector ETF หรือ PCA factors แทนหุ้นคู่ แล้วเทรด residual · hedge ด้วย β จาก regression window 60 วัน ([[avellaneda-2010-statistical-arbitrage]] p. 2–3, 14, 20)
+  หลังต้นทุน PCA Sharpe 1.44 ช่วง 1997–2007 แต่ 0.9 ช่วง 2003–2007 ([[avellaneda-2010-statistical-arbitrage]] p. 1 · WP 2008 ตัวเลขอาจต่างจากฉบับตีพิมพ์) · เป็น paper แรกใน vault ที่มีผล backtest ช่วงยาว
+
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
 |---|---|---|---|
@@ -52,6 +55,7 @@ created: 2026-11-30
 | [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | pairs → triangulated votes → เลือกคู่ด้วย 13F embeddings พร้อมผล backtest ที่ผู้สอนรายงาน | p. 47–98 |
 | [[popquants-13f-word2vec-strategy3-2026]] | เพิ่ม | กฎของโค้ดสอน Strategy 3: เฉลี่ย vote ไม่ถ่วงน้ำหนัก · Depth ≥ 1 · Consistency > 0.5 · long 1 short 1 หรือ flat · universe 4 หุ้น | p. 3–5, 12–14, 18 |
 | [[popquants-statistical-arbitrage-workshop-2026]] | แย้ง (บางส่วน) | ใช้ spread 1:1 ไม่มี hedge ratio และไม่ทดสอบ cointegration ต่างจากแนวของ Marupanthorn | p. 50 |
+| [[avellaneda-2010-statistical-arbitrage]] | เพิ่ม | generalized pairs trading ด้วย β บน ETF / PCA factors + OU s-score · ผลอ่อนลงหลัง 2002 · ไม่ได้เทียบกับ spread 1:1 | p. 1–43 |
 
 ## ข้อมูลที่ขัดกัน
 | เรื่อง | ฝั่งที่ 1 | ฝั่งที่ 2 |
@@ -59,6 +63,8 @@ created: 2026-11-30
 | วิธีสร้างและตรวจ spread | Y − βX โดย β เป็น hedge ratio และตรวจ stationarity ด้วย ADF / Johansen ([[marupanthorn-statistical-arbitrage-2025]] p. 11, 16–18 ลงวันที่ 2025-10-04) | ln P_A − ln P_B แบบ 1:1 ไม่มี hedge ratio จาก regression ใช้ rolling z-score และเหตุผลทางเศรษฐกิจแทนการทดสอบ ([[popquants-statistical-arbitrage-workshop-2026]] p. 50–51 ไม่ระบุวันที่ ใช้ข้อมูลถึง 2026-11-19) |
 
 ยังไม่เลือกฝั่ง: ทั้งสองไม่ได้แสดงผลเทียบกันว่าวิธีไหนให้ spread ที่กลับสู่ค่าเฉลี่ยได้ดีกว่า และ PopQuants ระบุเองว่า 1:1 อาจ neutralize ความเสี่ยงได้ไม่ครบ
+
+เพิ่ม 2026-12-01: [[avellaneda-2010-statistical-arbitrage]] อยู่ข้าง β hedge (ใช้ regression ทุก strategy p. 14, 20) แต่ไม่ใช้ ADF / Johansen ตรวจด้วยความเร็ว κ ของ OU แทน (p. 16, 19) และไม่มีการเทียบกับ 1:1 จึงยังไม่ตัดสินข้อขัดแย้งนี้ ดู [[H-001]]
 - ภายในเอกสารเดียว: ทิศทางของ crack spread trade ใน p. 67 ขัดกับสูตรในหน้าเดียวกันและกับ p. 68 ([[marupanthorn-statistical-arbitrage-2025]] p. 67–68 interpretation เรา)
 
 ## คำถามที่ยังเปิด
@@ -67,5 +73,5 @@ created: 2026-11-30
 
 ## เกี่ยวข้องกับ
 - [[cointegration]] · [[mean-reversion]] · [[asset-embeddings]] · [[look-ahead-bias]]
-- [[popquants-statistical-arbitrage-workshop-2026-explained]]
+- [[popquants-statistical-arbitrage-workshop-2026-explained]] · [[avellaneda-2010-statistical-arbitrage-explained]]
 - [[marupanthorn-statistical-arbitrage-2025-explained]]

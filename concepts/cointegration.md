@@ -33,9 +33,11 @@ spread ที่ใช้เทรด StatArb ต้อง stationary จึง�
 |---|---|---|---|
 | [[marupanthorn-statistical-arbitrage-2025]] | เพิ่ม | นิยาม stationarity และ hypothesis ของ ADF, Johansen, Shapiro–Wilk | p. 6, 16–19 |
 | [[popquants-statistical-arbitrage-workshop-2026]] | แย้ง (บางส่วน) | workshop สร้าง pairs ด้วย spread 1:1 และ z-score โดยไม่มีการทดสอบ cointegration ในข้อความที่สกัดได้ | p. 50–51 |
+| [[avellaneda-2010-statistical-arbitrage]] | แย้ง (บางส่วน) | ใช้คำว่า cointegration residual แต่คัดกรองด้วย κ ของ OU แทนการทดสอบ unit root | p. 2, 16, 19 |
 
 ## ข้อมูลที่ขัดกัน
 - จำเป็นต้องทดสอบ cointegration ก่อนเทรดคู่หรือไม่: Marupanthorn ให้ทดสอบ ([[marupanthorn-statistical-arbitrage-2025]] p. 16–18) · PopQuants ใช้เหตุผลทางเศรษฐกิจและ rolling z-score แทน ([[popquants-statistical-arbitrage-workshop-2026]] p. 18, 50–51) รายละเอียดใน [[statistical-arbitrage]]
+  · แนวที่สาม: [[avellaneda-2010-statistical-arbitrage]] เรียก residual ว่า "cointegration residual" แต่ตรวจด้วยความเร็วการกลับ (κ) และ goodness-of-fit ของ OU ไม่ใช้ ADF / Johansen (p. 16, 19)
 
 ## คำถามที่ยังเปิด
 - กรองคู่จำนวนมากด้วย heuristic p-value (p. 19) ทำให้เกิด multiple testing แค่ไหน และควรนับเป็น trial อย่างไรตามกติกาของ pack quant (interpretation เรา)

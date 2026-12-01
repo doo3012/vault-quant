@@ -1,0 +1,115 @@
+{
+ "source": "avellaneda-2010-statistical-arbitrage",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {
+   "claim": 1,
+   "label": "PCA Sharpe 1.44 → 0.9 หลัง 2003",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 2,
+   "label": "pairs: long $1 P short β$ Q",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 3,
+   "label": "generalized pairs กับ ETF/PCA",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "OU บน residual · κ > 8.4",
+   "concepts": [
+    "mean-reversion",
+    "cointegration"
+   ]
+  },
+  {
+   "claim": 7,
+   "label": "s-score เปิด ±1.25",
+   "concepts": [
+    "mean-reversion"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "5 bps · เทรดราคาปิดวันเดียวกัน",
+   "concepts": [
+    "look-ahead-bias"
+   ]
+  },
+  {
+   "claim": 11,
+   "label": "factor มาก/น้อยเกินไปผลแย่",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 12,
+   "label": "ปรับด้วย volume ช่วย ETF",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "ไม่ได้เทียบ β กับ 1:1",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 15,
+   "label": "cutoff ในช่วง backtest",
+   "concepts": [
+    "look-ahead-bias"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 2,
+   "to": "marupanthorn-statistical-arbitrage-2025#2",
+   "rel": "supports",
+   "reason": "ทั้งสองนิยาม spread เป็น Y − βX โดย β เป็น hedge ratio"
+  },
+  {
+   "from": 3,
+   "to": "popquants-statistical-arbitrage-workshop-2026#3",
+   "rel": "differs",
+   "reason": "paper hedge ด้วย β จาก regression ส่วน workshop ใช้ log spread 1:1"
+  },
+  {
+   "from": 5,
+   "to": "marupanthorn-statistical-arbitrage-2025#4",
+   "rel": "differs",
+   "reason": "paper คัดกรองด้วย κ ของ OU ส่วน Marupanthorn ให้ทดสอบด้วย ADF / Johansen"
+  },
+  {
+   "from": 7,
+   "to": "popquants-statistical-arbitrage-workshop-2026#3",
+   "rel": "supports",
+   "reason": "ทั้งสองใช้ window 60 วันและวัดระยะจากค่าเฉลี่ยในหน่วย SD (s-score vs z-score)"
+  },
+  {
+   "from": 8,
+   "to": "popquants-13f-word2vec-strategy3-2026#9",
+   "rel": "differs",
+   "reason": "paper เทรดราคาปิดวันเดียวกับสัญญาณ ส่วน PopQuants เลื่อนหนึ่งวันด้วย shift(1)"
+  },
+  {
+   "from": 14,
+   "to": "H-001",
+   "rel": "questions",
+   "reason": "paper ใช้ β ทุก strategy ไม่มี baseline 1:1 H-001 ต้องทดสอบเอง"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 52 โน้ต
+vault: **vault-quant** · 53 โน้ต
 
 ## sources (4)
 
@@ -21,7 +21,7 @@ vault: **vault-quant** · 52 โน้ต
 - [[retrieval-augmented-generation]] — ให้ LLM ตอบคำถามจากเอกสารภายนอกโดยดึงข้อความที่เกี่ยวข้องมาใส่ context · vector RAG ดีกับคำถามขั้นเดียวเชิงรายละเอียด · GraphRAG ดีกับคำถามหลายขั้นหรือระดับทั้งคลังแต่แพงกว่า · ไม่มีฝ่ายชนะตลอด และการให้ LLM ตัดสินมี position bias
 - [[statistical-arbitrage]] — StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน
 
-## articles (18)
+## articles (19)
 
 - [[avellaneda-2010-statistical-arbitrage-explained]] — บทความอ่านเข้าใจ: แยกผลตอบแทนหุ้นเป็นส่วนของ factor (ETF หรือ PCA) กับ residual แล้วเทรด residual แบบ OU ด้วย s-score · ผลลดลงหลัง 2002 · ใช้เป็นแบบของ H-001 ได้ แต่ไม่ได้ตอบว่า β ดีกว่า 1:1 (status: draft)
 - [[barry-2025-graphrag-finance-explained]] — บทความอ่านเข้าใจ: ทีม BNP Paribas แปลง chunk ของ filing เป็น fact สั้นๆ ด้วย LLM แล้วพบว่า faithfulness สูงขึ้นและใช้ token น้อยลง · แต่ตัววัดดูแค่ความสอดคล้องกับ context ตัวเลขหลักใน abstract ตรวจกับตารางไม่ได้ และ schema ของ graph สร้างจากคำถามทดสอบ · บทเรียนสำหรับ H-004 คือเรื่องการออกแบบการทดลองมากกว่าวิธี (status: draft)
@@ -29,6 +29,7 @@ vault: **vault-quant** · 52 โน้ต
 - [[chen-2024-m3-embedding-explained]] — บทความอ่านเข้าใจ: โมเดลที่ให้คะแนนการค้นสามแบบจากการ encode ครั้งเดียว ผลที่ sparse ชนะ dense บนเอกสารยาว hybrid ที่ดีที่สุด และเหตุที่น้ำหนัก hybrid ต้องกำหนดล่วงหน้าถ้าจะใช้กับการเลือกคู่หุ้น (status: draft)
 - [[edge-2024-graphrag-explained]] — บทความอ่านเข้าใจ: vector RAG กับ GraphRAG ต่างกันตรงไหน GraphRAG สร้าง graph และ community อย่างไร ผลที่ LLM ตัดสินว่าดีกว่า และเหตุที่นำมาใช้กับการเลือกคู่หุ้นตรงๆ ไม่ได้ (status: draft)
 - [[gabaix-2025-asset-embeddings-explained]] — บทความอ่านเข้าใจ: ทำไม holdings จึงเป็นข้อมูลที่ดีสำหรับแทนบริษัท วิธีประมาณ embedding สามแบบ ผลบน benchmark สามตัว และทำไมผลนี้ยังไม่ใช่หลักฐานว่าเลือกคู่ pairs trading ได้ดี (status: draft)
+- [[graph-rag-for-h-004]] — คำตอบ ask-wiki: vault มี paper graph RAG 9 ชิ้น แต่ไม่มีชิ้นใดทดสอบการเลือกคู่หุ้น ชิ้นเดียวที่ backtest (FinKario) มีข้อบกพร่อง · ความรู้ที่ได้คือความเสี่ยง (look-ahead, graph ไม่มีเวลา, เส้นผิดเรื่องเวลา, การทดลองที่รั่ว) และแนวออกแบบสำหรับ H-004 · พร้อมรายการที่ vault ยังไม่มี (status: draft · project: statarb-research)
 - [[guo-2025-lightrag-explained]] — บทความอ่านเข้าใจ: LightRAG ตัดขั้น community ของ GraphRAG ออก ค้น entity และ relation ด้วย keyword สองระดับ ชนะ RAG แบบ chunk ชัดเจนแต่สูสีกับ GraphRAG ยกเว้นด้าน diversity ถูกกว่ามากตอนค้นและตอนเพิ่มข้อมูล และทำไมยังใช้เลือกคู่หุ้นตรงๆ ไม่ได้ (status: draft)
 - [[han-2026-rag-vs-graphrag-explained]] — บทความอ่านเข้าใจ: เทียบ RAG กับ GraphRAG สี่แบบภายใต้ setting เดียวกัน ผลที่แต่ละฝ่ายชนะคนละงาน ต้นทุนของ graph และ position bias ของ LLM-as-a-judge ที่ทำให้ต้องอ่านผลของ Edge et al. อย่างระวัง (status: draft)
 - [[kumar-2026-finreflectkg-explained]] — บทความอ่านเข้าใจ: benchmark 755 คำถามจาก 10-K ของ S&P 100 วัดว่าตัวตรวจ hallucination ทำงานอย่างไรเมื่อได้ triplet ที่ LLM ดึงมาโดยไม่ตรวจ · ตัวตรวจส่วนใหญ่แย่ลงมาก ยกเว้นแบบ embedding · ข้อผิดพลาดที่พบบ่อยที่สุดคือเวลาไม่ตรง · และ F1 ในตารางหลอกตาเพราะคลาสไม่สมดุล (status: draft)

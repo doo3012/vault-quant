@@ -1,0 +1,17 @@
+{
+ "source": "zaratiana-2024-gliner",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {"claim": 1, "label": "จับคู่ span กับชื่อชนิดใน encoder เดียว", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 3, "label": "ฝึกด้วย Pile-NER ป้ายจาก ChatGPT", "concepts": ["look-ahead-bias"]},
+  {"claim": 5, "label": "OOD F1 60.9 vs ChatGPT 47.5", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 7, "label": "ตัวเลขคู่เทียบคัดจาก paper อื่น", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 10, "label": "fine-tune ช่วยมากเมื่อข้อมูลน้อย", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 13, "label": "ไม่เชื่อม entity กับ ticker", "concepts": ["retrieval-augmented-generation"]}
+ ],
+ "edges": [
+  {"from": 1, "to": "stepanov-2026-gliner-relex#1", "rel": "leads-to", "reason": "GLiNER-Relex ขยายสถาปัตยกรรมจับคู่ span–ชนิดของ GLiNER ให้ดึงความสัมพันธ์ด้วย"},
+  {"from": 1, "to": "bastakoti-2026-graph-rag-sentiment#3", "rel": "explains", "reason": "Bastakoti ใช้โมเดลตระกูล GLiNER (รุ่น bi-encoder) ดึงชื่อหุ้นจากข่าว · paper นี้คือต้นฉบับของวิธีจับคู่ span กับชนิด"},
+  {"from": 13, "to": "H-004", "rel": "questions", "reason": "GLiNER คืน span ไม่คืน ticker H-004 ต้องมีขั้นเชื่อมชื่อบริษัทกับ ticker แบบ point-in-time เพิ่ม"}
+ ]
+}

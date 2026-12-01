@@ -58,6 +58,8 @@ created: 2026-12-01
   ([[kumar-2026-finreflectkg]] p. 8 Table 3, p. 10) · ข้อผิดพลาดของ triplet ที่พบบ่อยที่สุดคือเวลาไม่ตรง และ LLM judge เชื่อ triplet มากกว่าข้อความ (p. 10)
 - **ดึง entity และความสัมพันธ์ด้วยโมเดลเล็กแทน LLM:** GLiNER-Relex (encoder DeBERTa-v3-large) ดึงทั้งสองอย่างพร้อมกันตาม label ที่กำหนดเอง Micro-F1 เฉลี่ย 25.6% บน 4 benchmark เทียบ GPT-5-mini 22.1% และเร็วกว่าราว 70 เท่า
   ([[stepanov-2026-gliner-relex]] p. 12–13 Table 2) · ยังไม่ได้ทดสอบกับข้อความการเงิน ผู้เขียนระบุว่าความแม่นยำลดในข้อความที่มี entity หนาแน่น และยังไม่ได้เทียบ GraphRAG ที่ใช้โมเดลนี้กับที่ใช้ LLM (p. 14–15)
+- **ต้นฉบับของ GLiNER:** NER แบบ zero-shot ที่จับคู่ช่วงคำกับชื่อชนิด entity ใน encoder ขนาด 50M–0.3B ได้ F1 เฉลี่ย 60.9 บน OOD benchmark เทียบ ChatGPT 47.5 (ตัวเลขคู่เทียบคัดจาก paper อื่น)
+  ([[zaratiana-2024-gliner]] p. 5367 Table 1) · ไม่มีชุดข้อมูลการเงิน และคืนแค่ span กับชนิด ไม่เชื่อมกับ ID อย่าง ticker (p. 5366, 5368)
 - ถ้าใช้ LLM สร้าง graph เพื่อ backtest จะเสี่ยง look-ahead ตามกติกาข้อ 5 ของ pack quant ดู [[look-ahead-bias]]
 
 ## หลักฐาน
@@ -72,6 +74,7 @@ created: 2026-12-01
 | [[li-2025-finkario]] | เพิ่ม | event graph จากบทวิเคราะห์ + RAG สองขั้นเป็นสัญญาณเทรด · backtest สั้น ไม่หักค่าธรรมเนียม LLM อาจรู้อนาคต · ตัวเลขในเนื้อความกับตาราง ablation ไม่ตรงกัน | pdf p. 3–9 |
 | [[kumar-2026-finreflectkg]] | เพิ่ม / ยืนยัน | triplet จาก LLM บน 10-K มีข้อผิดพลาด (เวลา, entity แต่ง, ตัวเลข) และทำให้ตัวตรวจ hallucination แย่ลง · ยืนยันว่า graph จาก LLM ไม่ครบและผิดได้ (สอดคล้องกับ Han, Edge) | p. 4–10 |
 | [[stepanov-2026-gliner-relex]] | เพิ่ม | โมเดลเล็กดึง entity + ความสัมพันธ์แบบ zero-shot เป็นทางเลือกแทน LLM ในขั้นสร้าง graph · F1 ยังต่ำและไม่ได้ทดสอบกับการเงิน | p. 4–15 |
+| [[zaratiana-2024-gliner]] | เพิ่ม | ต้นฉบับ GLiNER: NER zero-shot ด้วย encoder เล็ก ดีกว่า ChatGPT บน benchmark ทั่วไป เป็นฐานของตัวดึง entity ที่ Bastakoti และ GLiNER-Relex ใช้ | p. 5365–5372 |
 | [[han-2026-rag-vs-graphrag]] | แย้ง (บางส่วน) | เมื่อคุมเงื่อนไขและวัดกับคำตอบอ้างอิง ไม่มีฝ่ายชนะตลอด · GraphRAG Global แพ้ RAG ในงานรายละเอียด · LLM-as-a-judge มี position bias | p. 4–7, 12 |
 
 ## ข้อมูลที่ขัดกัน
@@ -92,4 +95,4 @@ created: 2026-12-01
 
 ## เกี่ยวข้องกับ
 - [[embeddings]] · [[asset-embeddings]] · [[look-ahead-bias]] · [[community-detection]] (Leiden ที่ GraphRAG ใช้ ดู [[traag-2019-leiden]])
-- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]] · [[guo-2025-lightrag-explained]] · [[rasmussen-2025-zep-graphiti-explained]] · [[bastakoti-2026-graph-rag-sentiment-explained]] · [[barry-2025-graphrag-finance-explained]] · [[lee-2026-stock-kg-reasoning-explained]] · [[li-2025-finkario-explained]] · [[kumar-2026-finreflectkg-explained]] · [[stepanov-2026-gliner-relex-explained]]
+- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]] · [[guo-2025-lightrag-explained]] · [[rasmussen-2025-zep-graphiti-explained]] · [[bastakoti-2026-graph-rag-sentiment-explained]] · [[barry-2025-graphrag-finance-explained]] · [[lee-2026-stock-kg-reasoning-explained]] · [[li-2025-finkario-explained]] · [[kumar-2026-finreflectkg-explained]] · [[stepanov-2026-gliner-relex-explained]] · [[zaratiana-2024-gliner-explained]]

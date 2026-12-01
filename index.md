@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 62 โน้ต
+vault: **vault-quant** · 64 โน้ต
 
 ## sources (4)
 
@@ -22,8 +22,9 @@ vault: **vault-quant** · 62 โน้ต
 - [[retrieval-augmented-generation]] — ให้ LLM ตอบคำถามจากเอกสารภายนอกโดยดึงข้อความที่เกี่ยวข้องมาใส่ context · vector RAG ดีกับคำถามขั้นเดียวเชิงรายละเอียด · GraphRAG ดีกับคำถามหลายขั้นหรือระดับทั้งคลังแต่แพงกว่า · ไม่มีฝ่ายชนะตลอด และการให้ LLM ตัดสินมี position bias
 - [[statistical-arbitrage]] — StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน
 
-## articles (23)
+## articles (24)
 
+- [[araci-2019-finbert-explained]] — บทความอ่านเข้าใจ: วิทยานิพนธ์ปริญญาโทที่ฝึก BERT ต่อบนข่าว Reuters 2008–2010 แล้วจำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง ได้ accuracy 0.86 แต่ BERT ธรรมดาได้แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด ซึ่งดีต่อการกัน look-ahead · แต่วัดผลต่อบริษัทเดียวในประโยคเดียว ไม่ใช่ความสัมพันธ์ระหว่างหุ้น (status: draft)
 - [[avellaneda-2010-statistical-arbitrage-explained]] — บทความอ่านเข้าใจ: แยกผลตอบแทนหุ้นเป็นส่วนของ factor (ETF หรือ PCA) กับ residual แล้วเทรด residual แบบ OU ด้วย s-score · ผลลดลงหลัง 2002 · ใช้เป็นแบบของ H-001 ได้ แต่ไม่ได้ตอบว่า β ดีกว่า 1:1 (status: draft)
 - [[barry-2025-graphrag-finance-explained]] — บทความอ่านเข้าใจ: ทีม BNP Paribas แปลง chunk ของ filing เป็น fact สั้นๆ ด้วย LLM แล้วพบว่า faithfulness สูงขึ้นและใช้ token น้อยลง · แต่ตัววัดดูแค่ความสอดคล้องกับ context ตัวเลขหลักใน abstract ตรวจกับตารางไม่ได้ และ schema ของ graph สร้างจากคำถามทดสอบ · บทเรียนสำหรับ H-004 คือเรื่องการออกแบบการทดลองมากกว่าวิธี (status: draft)
 - [[bastakoti-2026-graph-rag-sentiment-explained]] — บทความอ่านเข้าใจ: Graph-RAG สองขั้นที่ขยายการค้นจากหุ้นตัวหนึ่งไปหุ้นเพื่อนบ้านตามเส้น sentiment จากข่าว · ได้ entity ครบขึ้นแต่คุณภาพคำตอบเท่าเดิม · การประเมินพึ่งคำตอบจาก LLM ตัวเดียวกัน · ไม่มีการทดสอบกับราคา จึงยังไม่ใช่หลักฐานสำหรับการเลือกคู่หุ้น (status: draft)
@@ -52,8 +53,9 @@ vault: **vault-quant** · 62 โน้ต
 
 - [[statarb-research]] — วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่สามวิธี (Word2Vec, hybrid dense+BM25, GraphRAG) บน 13F เทียบ baseline ภายใต้โปรโตคอลร่วม v1 (status: active)
 
-## papers (20)
+## papers (21)
 
+- [[araci-2019-finbert]] — FinBERT = BERT-base ที่ฝึกต่อบนข่าว Reuters ช่วง 2008–2010 แล้ว fine-tune จำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง · Financial PhraseBank accuracy 0.86 F1 0.84 (0.97/0.95 บนประโยคที่ผู้ติดป้ายเห็นตรงกันหมด) · แต่ BERT ที่ไม่ฝึกต่อได้ 0.85/0.84 แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด · ไม่ได้ทดสอบกับราคา (status: ingested)
 - [[avellaneda-2010-statistical-arbitrage]] — generalized pairs trading ในหุ้นสหรัฐ: hedge แต่ละหุ้นด้วย β จาก regression บน sector ETF หรือ PCA factors แล้วเทรด residual แบบ OU ด้วย s-score · หลังต้นทุน PCA Sharpe 1.44 (1997–2007) แต่เหลือ 0.9 ช่วง 2003–2007 · ไม่ได้เทียบ β hedge กับ spread 1:1 (status: ingested)
 - [[barry-2025-graphrag-finance]] — BNP Paribas, Lingua Custodia และ Neo4j ทดสอบ RAG แบบ graph บน FinanceBench (150 คำถาม): แปลง chunk เป็น fact ด้วย LLM ทำให้ faithfulness สูงขึ้น 0.016–0.093 และใช้ token น้อยลงมาก · แต่วัดแค่ความสอดคล้องกับ context ไม่ได้วัดความถูกต้องของคำตอบ · ตัวเลข '6%' และ '734 เท่า' ใน abstract ตรวจกับตารางไม่ได้ตรงๆ (status: ingested)
 - [[bastakoti-2026-graph-rag-sentiment]] — Graph-RAG สองขั้นบนข่าวหุ้นเทคโนโลยี 10 ตัว (graph 59 entity เส้น INFLUENCES ถ่วงด้วย FinBERT) เทียบ vector RAG: entity recall ดีขึ้น 0.064 (p < 0.001) คุณภาพคำตอบเท่าเดิม · คำตอบอ้างอิงสร้างด้วย LLM ตัวเดียวกับผู้ตอบ ไม่มีราคาหรือผลตอบแทน และไม่ได้อธิบายว่าเส้นระหว่างหุ้นสร้างอย่างไร (status: ingested)

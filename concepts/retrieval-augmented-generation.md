@@ -62,6 +62,8 @@ created: 2026-12-01
   ([[zaratiana-2024-gliner]] p. 5367 Table 1) · ไม่มีชุดข้อมูลการเงิน และคืนแค่ span กับชนิด ไม่เชื่อมกับ ID อย่าง ticker (p. 5366, 5368)
 - **GLiNER แบบ bi-encoder** (รุ่นที่ Bastakoti ใช้) แยก encoder ของชนิดกับข้อความ ความแม่นยำใกล้รุ่นเดิม (F1 เฉลี่ย 49.7% บน 19 ชุด) แต่เร็วกว่ามากเมื่อมีชนิดจำนวนมาก และเสนอ GLiNKER สำหรับ entity linking โดยไม่มีผลประเมิน
   ([[stepanov-2026-gliner-biencoder]] p. 7–11 Table 1–4)
+- **FinBERT** (ที่ Bastakoti ใช้ถ่วงน้ำหนักเส้น) จำแนก sentiment ระดับประโยคต่อบริษัทเดียว accuracy 0.86 บน Financial PhraseBank แต่ BERT ที่ไม่ฝึกต่อได้ 0.85 แทบเท่ากัน ([[araci-2019-finbert]] p. 6–7 Table 2, 4)
+  · ไม่ได้วัดความสัมพันธ์ระหว่างสองบริษัท การใช้คะแนนเป็นน้ำหนักเส้นจึงเป็นการใช้นอกงานที่ถูกประเมิน (interpretation เรา)
 - ถ้าใช้ LLM สร้าง graph เพื่อ backtest จะเสี่ยง look-ahead ตามกติกาข้อ 5 ของ pack quant ดู [[look-ahead-bias]]
 
 ## หลักฐาน
@@ -78,6 +80,7 @@ created: 2026-12-01
 | [[stepanov-2026-gliner-relex]] | เพิ่ม | โมเดลเล็กดึง entity + ความสัมพันธ์แบบ zero-shot เป็นทางเลือกแทน LLM ในขั้นสร้าง graph · F1 ยังต่ำและไม่ได้ทดสอบกับการเงิน | p. 4–15 |
 | [[zaratiana-2024-gliner]] | เพิ่ม | ต้นฉบับ GLiNER: NER zero-shot ด้วย encoder เล็ก ดีกว่า ChatGPT บน benchmark ทั่วไป เป็นฐานของตัวดึง entity ที่ Bastakoti และ GLiNER-Relex ใช้ | p. 5365–5372 |
 | [[stepanov-2026-gliner-biencoder]] | เพิ่ม | GLiNER bi-encoder: เร็วกว่าเมื่อชนิดมาก แม่นยำใกล้รุ่นเดิม · แนวทาง entity linking (GLiNKER) ยังไม่มีตัวเลข | p. 2–11 |
+| [[araci-2019-finbert]] | เพิ่ม | ต้นทาง FinBERT: sentiment ระดับประโยคต่อบริษัทเดียว การฝึกต่อบนข่าวการเงินแทบไม่ช่วย | p. 3–9 |
 | [[han-2026-rag-vs-graphrag]] | แย้ง (บางส่วน) | เมื่อคุมเงื่อนไขและวัดกับคำตอบอ้างอิง ไม่มีฝ่ายชนะตลอด · GraphRAG Global แพ้ RAG ในงานรายละเอียด · LLM-as-a-judge มี position bias | p. 4–7, 12 |
 
 ## ข้อมูลที่ขัดกัน
@@ -98,4 +101,4 @@ created: 2026-12-01
 
 ## เกี่ยวข้องกับ
 - [[embeddings]] · [[asset-embeddings]] · [[look-ahead-bias]] · [[community-detection]] (Leiden ที่ GraphRAG ใช้ ดู [[traag-2019-leiden]])
-- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]] · [[guo-2025-lightrag-explained]] · [[rasmussen-2025-zep-graphiti-explained]] · [[bastakoti-2026-graph-rag-sentiment-explained]] · [[barry-2025-graphrag-finance-explained]] · [[lee-2026-stock-kg-reasoning-explained]] · [[li-2025-finkario-explained]] · [[kumar-2026-finreflectkg-explained]] · [[stepanov-2026-gliner-relex-explained]] · [[zaratiana-2024-gliner-explained]] · [[stepanov-2026-gliner-biencoder-explained]]
+- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]] · [[guo-2025-lightrag-explained]] · [[rasmussen-2025-zep-graphiti-explained]] · [[bastakoti-2026-graph-rag-sentiment-explained]] · [[barry-2025-graphrag-finance-explained]] · [[lee-2026-stock-kg-reasoning-explained]] · [[li-2025-finkario-explained]] · [[kumar-2026-finreflectkg-explained]] · [[stepanov-2026-gliner-relex-explained]] · [[zaratiana-2024-gliner-explained]] · [[stepanov-2026-gliner-biencoder-explained]] · [[araci-2019-finbert-explained]]

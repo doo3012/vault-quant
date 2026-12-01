@@ -1,0 +1,17 @@
+{
+ "source": "araci-2019-finbert",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {"claim": 2, "label": "BERT → ฝึกต่อข่าว → fine-tune sentiment", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 3, "label": "ข้อมูลฝึก Reuters 2008–2010", "concepts": ["look-ahead-bias"]},
+  {"claim": 6, "label": "PhraseBank acc 0.86 F1 0.84", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 9, "label": "ฝึกต่อบนข่าวการเงินแทบไม่ช่วย", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 13, "label": "sentiment ต่อบริษัทเดียว ไม่ใช่คู่", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 15, "label": "ข้อมูลฝึกมีวันที่ชัด", "concepts": ["look-ahead-bias"]}
+ ],
+ "edges": [
+  {"from": 13, "to": "bastakoti-2026-graph-rag-sentiment#4", "rel": "questions", "reason": "Bastakoti ใช้ |บวก − ลบ| ของ FinBERT เป็นน้ำหนักเส้นระหว่างหุ้น แต่ FinBERT ถูกประเมินแค่ sentiment ต่อบริษัทเดียวในประโยคเดียว"},
+  {"from": 15, "to": "stepanov-2026-gliner-relex#4", "rel": "differs", "reason": "FinBERT ระบุช่วงข้อมูลฝึก (Reuters 2008–2010) · GLiNER-Relex ฝึกด้วยข้อความเว็บที่ไม่ระบุช่วงวันที่"},
+  {"from": 13, "to": "H-004", "rel": "questions", "reason": "ถ้า H-004 ถ่วงน้ำหนักเส้นด้วย sentiment ต้องนิยามเองว่าคะแนนระดับประโยคต่อบริษัทเดียวแปลงเป็นน้ำหนักระหว่างคู่อย่างไร"}
+ ]
+}

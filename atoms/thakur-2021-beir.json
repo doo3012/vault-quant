@@ -1,0 +1,82 @@
+{
+ "source": "thakur-2021-beir",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {
+   "claim": 1,
+   "label": "BEIR: 18 ชุดข้อมูล 9 งาน",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 4,
+   "label": "dense แพ้ BM25 โดยเฉลี่ย",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "ผลในโดเมนไม่บอกผลนอกโดเมน",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "FiQA: dense ชนะ BM25",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "ชุดประเมินเอียงไปทาง lexical",
+   "concepts": [
+    "embeddings"
+   ]
+  },
+  {
+   "claim": 11,
+   "label": "cosine vs dot product",
+   "concepts": [
+    "embeddings",
+    "asset-embeddings"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "บทเรียนการออกแบบ H-002",
+   "concepts": [
+    "embeddings"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 4,
+   "to": "luan-2021-sparse-dense#3",
+   "rel": "supports",
+   "reason": "ทั้งสองพบว่า BM25 ชนะ dense encoder ได้ · BEIR ขยายผลไปยัง 18 ชุดข้อมูลนอกโดเมน"
+  },
+  {
+   "from": 4,
+   "to": "acumen-dense-sparse-embeddings-2024#7",
+   "rel": "contradicts",
+   "reason": "บทความภาพรวมบอกว่า dense generalize ดีกว่า แต่ BEIR พบว่า dense ทุกตัวแพ้ BM25 โดยเฉลี่ยนอกโดเมน (TAS-B −2.8% ถึง DPR −47.7%)"
+  },
+  {
+   "from": 15,
+   "to": "luan-2021-sparse-dense#9",
+   "rel": "questions",
+   "reason": "BEIR อ้าง hybrid ของ Luan แต่ไม่ได้ประเมิน hybrid"
+  },
+  {
+   "from": 11,
+   "to": "H-002",
+   "rel": "questions",
+   "reason": "H-002 ใช้ cosine · ต้องกำหนดล่วงหน้าเพราะ similarity function เปลี่ยนผลได้"
+  }
+ ]
+}

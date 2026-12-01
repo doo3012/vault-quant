@@ -19,3 +19,5 @@
 - 2026-12-01 · hypothesis · [[H-002]] · ตัดสินใจใช้ SEC Form 13F ระดับผู้ยื่นเป็นข้อมูล holdings ของทุกวิธี · บันทึกข้อจำกัดจาก [[gabaix-2025-asset-embeddings]] และการตัดสินใจใน [[statarb-research]] · ยังเป็น status: idea · model: claude-opus-5-5
 - 2026-12-01 · ingest · [[acumen-dense-sparse-embeddings-2024]] · concepts: [[embeddings]] (ใหม่), [[asset-embeddings]] · ตารางเปรียบเทียบอ่านจากภาพ · ไม่เขียนบทความแยก · model: claude-opus-5-5
 - 2026-12-01 · find-paper · [[reading-list]] · ตรวจ metadata 6 paper ด้าน Dense vs Sparse Embeddings และ Hybrid Search (Crossref + OpenAlex + DataCite + arXiv) · model: Gemini 4 Hydrogen
+- 2026-12-01 · find-paper · [[reading-list]] · ดาวน์โหลดและตรวจต้นฉบับ Luan 2021, Thakur 2021 BEIR, Chen 2024 M3-Embedding ลง raw/pdf/ (ยังไม่ ingest) · model: Gemini 4 Hydrogen
+- 2026-12-01 · find-paper · [[reading-list]] · ดาวน์โหลดและตรวจต้นฉบับ Avellaneda & Lee (2008/2010) จากคลัง NYU Courant ลง raw/pdf/avellaneda-2010-statistical-arbitrage-wp.pdf (45 หน้า ผ่านการตรวจ) · model: Gemini 4 Hydrogen

@@ -56,3 +56,4 @@
 - 2026-12-01 · find-paper · [[reading-list]] · ตรวจ metadata 6 paper ด้าน graph-based pair selection และ stock returns (Crossref + DataCite + OpenAlex + arXiv) · model: Gemini 4 Hydrogen
 - 2026-12-01 · find-paper · [[reading-list]] · ดาวน์โหลดและตรวจต้นฉบับทั้ง 6 paper ด้าน graph-based pair selection และ stock returns ลง raw/pdf/ (ยังไม่ ingest) · model: Gemini 4 Hydrogen
 - 2026-12-01 · ingest-paper · [[qureshi-2024-graphical-matching]] · basis: working_paper (arXiv v1) · article: [[qureshi-2024-graphical-matching-explained]] · concepts: [[pair-selection]] (ใหม่), [[cointegration]], [[statistical-arbitrage]] · ลิงก์ใน [[statarb-research]] (ความรู้ที่ใช้) · reading-list ✅ 📄 📖 · model: claude-opus-5-5
+- 2026-12-01 · hypothesis · [[H-007]] · สร้างจากไอเดียหลัง ingest [[qureshi-2024-graphical-matching]] status: idea (ขั้นจับคู่: maximum weight matching vs mutual top-K ด้วยคะแนนคู่ชุดเดิม) · ลิงก์จาก [[statarb-research]] · model: claude-opus-5-5

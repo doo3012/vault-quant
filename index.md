@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 67 โน้ต
+vault: **vault-quant** · 68 โน้ต
 
 ## sources (4)
 
@@ -80,7 +80,7 @@ vault: **vault-quant** · 67 โน้ต
 - [[traag-2019-leiden]] — Louvain อาจให้ community ที่เชื่อมกันไม่ดีหรือขาดออกจากกัน (สูงสุด 25% และ 16% ในเครือข่ายจริง) · Leiden เพิ่มขั้น refinement รับประกันว่าทุก community เชื่อมกัน เร็วกว่าและได้ modularity สูงกว่า · ผลขึ้นกับ resolution γ และมีความสุ่ม (θ, ลำดับ node) ต้องรันหลายรอบ (status: ingested)
 - [[zaratiana-2024-gliner]] — NER แบบ zero-shot ด้วย encoder ขนาดเล็ก (50M–0.3B) จับคู่ span ในข้อความกับชื่อชนิด entity ที่ผู้ใช้กำหนด · GLiNER-L ได้ F1 เฉลี่ย 60.9 บน OOD benchmark เทียบ ChatGPT 47.5 และ 47.8 บน 20 ชุดเทียบ 36.5 · ฝึกด้วย Pile-NER ที่ ChatGPT ติดป้าย · ไม่มีชุดข้อมูลการเงินและไม่เชื่อม entity กับ ticker (status: ingested)
 
-## hypotheses (6)
+## hypotheses (7)
 
 - [[H-001]] — pairs trading ที่สร้าง spread ด้วย hedge ratio ที่ประมาณจากข้อมูล (Y − βX) ให้ผลสุทธิ out-of-sample ดีกว่า spread 1:1 หรือไม่ (status: idea · project: statarb-research)
 - [[H-002]] — เลือกคู่หุ้นด้วย embedding จากการถือหุ้นร่วมใน 13F (Word2Vec หรือวิธีคล้ายกัน) ให้ pairs ที่ผลสุทธิ out-of-sample ดีกว่าคู่จาก baseline (รวม PCA แบบ RS-L-Min) หรือไม่ (status: idea · project: statarb-research)
@@ -88,3 +88,4 @@ vault: **vault-quant** · 67 โน้ต
 - [[H-004]] — เลือกคู่หุ้นจาก graph หุ้น–หุ้นที่สร้างจากข่าวและเอกสารบริษัทด้วยโมเดลเล็ก (เช่น GLiNER, FinBERT) ไม่ใช้ LLM ใหญ่ และกรองเอกสารตามวันเผยแพร่ ให้ผลสุทธิ out-of-sample ดีกว่า baseline ของโปรโตคอล v1 หรือไม่ · ขอบเขตกำหนด 2026-12-01 แยกจาก H-005 (graph 13F) (status: idea · project: statarb-research)
 - [[H-005]] — เลือกคู่หุ้นจาก graph ผู้ยื่น–หุ้นของ 13F ที่เก็บ snapshot ทุกไตรมาสโดยไม่ใช้ LLM: นับเพื่อนบ้านร่วมแบบ LightRAG หรือดู community ร่วมจาก Leiden แบบ GraphRAG ให้ผลสุทธิ out-of-sample ดีกว่า baseline ของโปรโตคอล v1 หรือไม่ · ไม่มี look-ahead จาก LLM (status: idea · project: statarb-research)
 - [[H-006]] — ถ้าจำนวนผู้ถือร่วมของคู่ที่เปิดสถานะอยู่ลดลงระหว่างสอง snapshot ของ 13F (ตามวันยื่น) การปิดสถานะเร็วขึ้นช่วยลด drawdown โดยไม่ลดผลตอบแทนสุทธิ out-of-sample มากเกินไปหรือไม่ · เป็นกฎปิดสถานะ ไม่ใช่วิธีเลือกคู่ (status: idea · project: statarb-research)
+- [[H-007]] — ใช้คะแนนคู่ชุดเดิม แต่เปลี่ยนขั้นจับคู่จาก mutual top-K เป็น maximum weight matching (หุ้นแต่ละตัวอยู่ได้คู่เดียว) ให้ผลสุทธิ out-of-sample ดีกว่าหรือไม่ · ทดสอบขั้นจับคู่ของโปรโตคอล v1 ข้อ 5 ไม่ใช่วิธีให้คะแนนคู่ (status: idea · project: statarb-research)

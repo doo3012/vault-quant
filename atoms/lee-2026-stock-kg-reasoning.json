@@ -1,0 +1,20 @@
+{
+ "source": "lee-2026-stock-kg-reasoning",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {"claim": 2, "label": "ข้อมูล API เกาหลี + คู่แข่งจากรายงาน", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 3, "label": "graph จากข้อมูลโครงสร้าง ไม่ใช้ LLM", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 4, "label": "ไม่มีวันเผยแพร่ / วันที่ของเส้น", "concepts": ["look-ahead-bias"]},
+  {"claim": 5, "label": "GPT-4.1 แปลงคำถามเป็น Cypher", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 6, "label": "ไม่มีการวัดผลเชิงปริมาณ", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 7, "label": "Cypher ไม่ตรงคำบรรยาย", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 11, "label": "อ้างว่าเป็นงานแรก (ขัดกับ Barry)", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 13, "label": "LLM คัดหุ้นย้อนหลัง = look-ahead", "concepts": ["look-ahead-bias"]}
+ ],
+ "edges": [
+  {"from": 11, "to": "barry-2025-graphrag-finance#14", "rel": "contradicts", "reason": "Lee อ้างว่ายังไม่มีงานใช้ LLM แปลงคำถามเป็น query ของ graph กับข้อมูลการเงิน แต่ Barry (HAL ม.ค. 2025) ใช้ text-to-Cypher กับเอกสาร DORA/FFIEC แล้ว"},
+  {"from": 3, "to": "bastakoti-2026-graph-rag-sentiment#3", "rel": "supports", "reason": "ทั้งสองสร้าง graph หุ้นโดยไม่ใช้ LLM ใหญ่ (Lee: ข้อมูลโครงสร้าง · Bastakoti: GLiNER + FinBERT)"},
+  {"from": 4, "to": "rasmussen-2025-zep-graphiti#3", "rel": "differs", "reason": "Lee ไม่มีวันเผยแพร่หรือวันที่ของเส้น · Graphiti เก็บเวลาสองแกนบนทุกเส้น"},
+  {"from": 4, "to": "H-004", "rel": "questions", "reason": "เส้นคู่แข่งจากรายงานนักวิเคราะห์ใช้ได้กับขอบเขต H-004 ก็ต่อเมื่อมีวันที่ของรายงานย้อนหลัง"}
+ ]
+}

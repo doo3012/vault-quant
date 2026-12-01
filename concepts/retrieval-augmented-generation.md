@@ -49,6 +49,8 @@ created: 2026-12-01
 - **ใช้กับ filing ของบริษัท:** บน FinanceBench การให้ LLM แปลง chunk เป็นประโยค fact ก่อนตอบ เพิ่ม faithfulness 0.016–0.093 (มากในโมเดลเล็ก) และส่ง token เข้าโมเดลตอบน้อยลงมาก
   ([[barry-2025-graphrag-finance]] pdf p. 7 Table 1, Figure 4) · แต่ตัววัดดูแค่ความสอดคล้องกับ context ไม่ได้ดูความถูกต้อง และ schema ของ KG-RAG สร้างจากคำถามทดสอบ (pdf p. 5–6)
 - ตัววัด faithfulness และ hallucination แบบ LLM-as-a-judge (RAGAS, DeepEval) เทียบคำตอบกับ context ที่ระบบดึงมาเอง ระบบที่ดึง context ผิดแต่ตอบตามนั้นก็ได้คะแนนสูงได้ (interpretation เรา จาก [[barry-2025-graphrag-finance]] pdf p. 6 และ [[bastakoti-2026-graph-rag-sentiment]] p. 4)
+- **graph จากข้อมูลโครงสร้าง + LLM เขียน query:** graph หุ้นเกาหลี 2,879 บริษัทสร้างจาก API (ราคา, PER/PBR, งบ, sector) และรายชื่อคู่แข่งจากรายงานนักวิเคราะห์ ไม่ใช้ LLM สร้าง graph แต่ใช้ GPT-4.1 แปลงคำถามเป็น Cypher
+  ([[lee-2026-stock-kg-reasoning]] pdf p. 2–3) · มีแค่ case study สองกรณี ไม่มีการวัดผล และ Cypher ที่แสดงไม่ตรงกับคำบรรยาย (pdf p. 3–6)
 - ถ้าใช้ LLM สร้าง graph เพื่อ backtest จะเสี่ยง look-ahead ตามกติกาข้อ 5 ของ pack quant ดู [[look-ahead-bias]]
 
 ## หลักฐาน
@@ -59,21 +61,25 @@ created: 2026-12-01
 | [[rasmussen-2025-zep-graphiti]] | เพิ่ม | graph แบบ bi-temporal ที่ยกเลิก fact เก่าด้วย LLM · ประเมินบนหน่วยความจำบทสนทนาที่มีคำตอบอ้างอิง ไม่ใช่คลังเอกสาร | p. 2–8 |
 | [[bastakoti-2026-graph-rag-sentiment]] | ยืนยัน | ข้อมูลข่าวหุ้น: graph ช่วยคำถามที่โยงหลายบริษัท แต่ไม่ช่วยหรือแย่ลงในคำถามหุ้นตัวเดียว (สอดคล้องกับ Han) · ตัวอย่างเล็กและคำตอบอ้างอิงจาก LLM | p. 4–5 |
 | [[barry-2025-graphrag-finance]] | เพิ่ม | graph/fact ช่วยความสอดคล้องกับ context และลด token บน filing แต่ไม่ได้วัดความถูกต้อง · ตัวเลขใน abstract ตรวจกับตารางไม่ได้ | pdf p. 5–8 |
+| [[lee-2026-stock-kg-reasoning]] | เพิ่ม | graph หุ้นจากข้อมูลโครงสร้าง (ไม่ใช้ LLM สร้าง) + text-to-Cypher · ไม่มีการประเมินเชิงปริมาณ | pdf p. 2–6 |
 | [[han-2026-rag-vs-graphrag]] | แย้ง (บางส่วน) | เมื่อคุมเงื่อนไขและวัดกับคำตอบอ้างอิง ไม่มีฝ่ายชนะตลอด · GraphRAG Global แพ้ RAG ในงานรายละเอียด · LLM-as-a-judge มี position bias | p. 4–7, 12 |
 
 ## ข้อมูลที่ขัดกัน
 | เรื่อง | ฝั่งที่ 1 | ฝั่งที่ 2 |
 |---|---|---|
 | GraphRAG (community, global) ดีกว่า vector RAG หรือไม่ | ดีกว่าด้าน comprehensiveness 72–83% และ diversity 62–82% บนคำถามระดับทั้งคลังที่ LLM สร้าง ตัดสินด้วย LLM ([[edge-2024-graphrag]] p. 9 · arXiv v2 2025-02-19) | บนชุดข้อมูลที่มีคำตอบอ้างอิงของคน Global แพ้ RAG และการตัดสินด้วย LLM เปลี่ยนตามลำดับที่แสดง เมื่อเฉลี่ยสองลำดับ Global ชนะเฉพาะ diversity ส่วน RAG ชนะ comprehensiveness ([[han-2026-rag-vs-graphrag]] p. 7, 12 · KDD 2026) |
+| มีงานก่อนหน้าที่ใช้ LLM แปลงคำถามเป็น query ของ graph กับข้อมูลการเงินหรือไม่ | ยังไม่มี ([[lee-2026-stock-kg-reasoning]] pdf p. 2 · arXiv v1 2025-11-16 / CIKM 2025) | มีแล้ว: HybridRAG ใช้ text-to-Cypher กับเอกสาร DORA/FFIEC ([[barry-2025-graphrag-finance]] pdf p. 5 · HAL 2025-01-22) |
 
 ยังไม่เลือกฝั่งทั้งหมด: สองงานใช้คำถามต่างชนิดกัน (ระดับทั้งคลัง vs เฉพาะเรื่อง) แต่ position bias ที่ [[han-2026-rag-vs-graphrag]] พบทำให้ผลด้าน comprehensiveness ของ [[edge-2024-graphrag]] ต้องอ่านอย่างระวัง เพราะ [[edge-2024-graphrag]] ไม่ได้ระบุว่าสลับลำดับคำตอบ (p. 8) (interpretation เรา)
+
+แถวที่สอง (ข้อเท็จจริงเรื่องงานก่อนหน้า): ถือฝั่งที่ 2 เพราะ [[barry-2025-graphrag-finance]] เผยแพร่ใน HAL ก่อน (2025-01-22) และบรรยาย text-to-Cypher ไว้จริง (pdf p. 5) แม้จะไม่ได้ประเมินส่วนนั้น (interpretation เรา)
 
 ## คำถามที่ยังเปิด
 - RAG กับ GraphRAG เทียบกันอย่างไรบนงานที่มีคำตอบอ้างอิงชัดเจน (ตอบแล้ว 2026-12-01 ดู [[han-2026-rag-vs-graphrag]])
 - วิธี graph ที่เบากว่า เช่น LightRAG (ingest แล้ว 2026-12-01 ดู [[guo-2025-lightrag]]) และ graph ที่มีมิติเวลาอย่าง Zep/Graphiti (ingest แล้ว 2026-12-01 ดู [[rasmussen-2025-zep-graphiti]])
 - LightRAG ยังไม่มีผลบนชุดข้อมูลที่มีคำตอบอ้างอิง ([[han-2026-rag-vs-graphrag]] ไม่ได้รวม LightRAG ในการเทียบ)
-- งานที่ใช้ graph RAG กับข้อมูลการเงินจัดการเรื่อง look-ahead และการแต่งความสัมพันธ์อย่างไร ([[bastakoti-2026-graph-rag-sentiment]] ไม่ได้จัดการ: ไม่ระบุช่วงข่าวและ graph ไม่ใช้วันเผยแพร่ · [[barry-2025-graphrag-finance]] ไม่ได้ทดสอบ แต่ผู้เขียนเชื่อว่า LLM จำ filing ไม่ได้ (pdf p. 6) · ยังเหลือ Lee 2026, Li 2025, Kumar 2026)
+- งานที่ใช้ graph RAG กับข้อมูลการเงินจัดการเรื่อง look-ahead และการแต่งความสัมพันธ์อย่างไร ([[bastakoti-2026-graph-rag-sentiment]] ไม่ได้จัดการ: ไม่ระบุช่วงข่าวและ graph ไม่ใช้วันเผยแพร่ · [[barry-2025-graphrag-finance]] ไม่ได้ทดสอบ แต่ผู้เขียนเชื่อว่า LLM จำ filing ไม่ได้ (pdf p. 6) · [[lee-2026-stock-kg-reasoning]] ไม่มีวันเผยแพร่ของงบและวันที่ของเส้นคู่แข่ง (pdf p. 3) · ยังเหลือ Li 2025, Kumar 2026)
 
 ## เกี่ยวข้องกับ
 - [[embeddings]] · [[asset-embeddings]] · [[look-ahead-bias]]
-- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]] · [[guo-2025-lightrag-explained]] · [[rasmussen-2025-zep-graphiti-explained]] · [[bastakoti-2026-graph-rag-sentiment-explained]] · [[barry-2025-graphrag-finance-explained]]
+- [[edge-2024-graphrag-explained]] · [[han-2026-rag-vs-graphrag-explained]] · [[guo-2025-lightrag-explained]] · [[rasmussen-2025-zep-graphiti-explained]] · [[bastakoti-2026-graph-rag-sentiment-explained]] · [[barry-2025-graphrag-finance-explained]] · [[lee-2026-stock-kg-reasoning-explained]]

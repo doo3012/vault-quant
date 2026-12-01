@@ -1,0 +1,50 @@
+---
+type: concept
+title: "การเลือกคู่ (pair selection) ใน pairs trading"
+summary: "ขั้นเลือกว่าจะเทรดคู่หุ้นคู่ไหนก่อนดูสัญญาณ · คะแนนคู่มาจาก cointegration, embedding หรือ graph · แล้วต้องตัดสินว่าหุ้นตัวเดียวอยู่หลายคู่ได้หรือไม่: top-K ปล่อยให้ซ้ำ maximum weight matching ห้ามซ้ำ ซึ่ง Qureshi & Zaman พบว่าลด covariance และ turnover"
+aliases: ["pair selection", "pairs selection", "การเลือกคู่", "การจับคู่หุ้น", "maximum weight matching", "graphical matching", "mutual top-K"]
+model: "claude-opus-5-5"
+tags: [concept]
+created: 2026-12-01
+---
+
+# การเลือกคู่ (pair selection) ใน pairs trading
+
+## นิยาม
+ขั้นก่อนการเทรดใน pairs trading ที่ตัดสินว่าจะติดตาม spread ของคู่หุ้นคู่ไหน แบ่งได้เป็นสองส่วน
+(1) ให้คะแนนว่าหุ้นสองตัวควรเคลื่อนไหวด้วยกันแค่ไหน และ (2) เลือกชุดคู่จากคะแนนนั้นเป็นพอร์ต
+paper แบ่ง pairs trading เป็น identification → selection ด้วย cointegration → trading ([[qureshi-2024-graphical-matching]] p. 4–5)
+
+## ทำไมสำคัญ
+เป็นเป้าหมายข้อ 2 ของ [[statarb-research]] และเป็นส่วนเดียวที่ [[H-002]] ถึง [[H-005]] ต่างกันในโปรโตคอล v1
+ส่วนที่ (2) มักถูกมองข้าม: วิธีเลือกชุดคู่เปลี่ยนความเสี่ยงของพอร์ตได้แม้คะแนนคู่จะเหมือนเดิม ([[qureshi-2024-graphical-matching]] p. 2–3)
+
+## สิ่งที่เรารู้ตอนนี้
+- **คะแนนคู่แบบราคา:** regress log ราคาคู่ แล้วใช้ ADF t-statistic ของ residual เป็นคะแนน ([[qureshi-2024-graphical-matching]] p. 13)
+  การกรองด้วย p-value บนคู่ทั้งหมดของ S&P 500 (ราว 125,000 คู่) ที่ p < 0.01 โดยไม่แก้ multiple testing ให้คู่ผ่านโดยบังเอิญได้ราว 1,250 คู่ ([[qureshi-2024-graphical-matching]] p. 10)
+- **คะแนนคู่แบบ holdings:** cosine similarity ของ Word2Vec ที่ฝึกจากพอร์ต 13F แล้วจับคู่ด้วย mutual top-K ([[popquants-statistical-arbitrage-workshop-2026]] p. 70–72, 89)
+- **หุ้นซ้ำหลายคู่:** ถ้าเลือก 250 คู่ที่ p-value ต่ำสุด หุ้นไม่กี่ตัวกินคู่ไปมาก: median 1,748 คู่ของคู่ที่ใช้หุ้นร่วมต่อเดือน เทียบ 249.5 ถ้าสุ่ม ([[qureshi-2024-graphical-matching]] p. 11–12)
+  และหุ้นตัวเดียวอยู่ในคู่เฉลี่ยสูงสุด 10.2 คู่ เกิน 100 คู่ได้ ([[qureshi-2024-graphical-matching]] p. 24)
+- **ผลต่อความเสี่ยง:** ในแบบจำลองของ Qureshi & Zaman สองคู่ cointegrated ที่ใช้หุ้นร่วมกันมี covariance เป็นบวก (Theorem 2) และในพอร์ต baseline ส่วนนี้คิดเป็น 50% ของ variance ([[qureshi-2024-graphical-matching]] p. 8, 12)
+- **maximum weight matching:** เลือกชุดคู่ที่ผลรวมคะแนนสูงสุดโดยหุ้นแต่ละตัวอยู่ได้คู่เดียว ได้ไม่เกิน n/2 คู่ และคู่ที่คะแนนสูงสุดอาจไม่ถูกเลือกถ้าหุ้นตัวนั้นไปจับคู่อื่นแล้วผลรวมสูงกว่า ([[qureshi-2024-graphical-matching]] p. 14)
+  บน S&P 500 ม.ค. 2017–พ.ค. 2023 ได้ gross Sharpe 1.23 เทียบ 0.34–0.48 ของ top-250 p-value และ turnover เป็นหนึ่งในสาม ([[qureshi-2024-graphical-matching]] p. 20, 22 · ช่วงเดียว ไม่มี out-of-sample ดู claim 15 ของ source note)
+- **อีกทางแก้หุ้นซ้ำ:** triangulation รวม vote ของทุกคู่ที่หุ้นอยู่เป็นคะแนนสุทธิต่อหุ้น แล้วเทรดเป็นรายหุ้น ([[popquants-statistical-arbitrage-workshop-2026]] p. 33–35) ต่างจาก matching ที่ห้ามซ้ำตั้งแต่เลือกคู่ (interpretation เรา)
+
+## หลักฐาน
+| source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
+|---|---|---|---|
+| [[popquants-statistical-arbitrage-workshop-2026]] | เพิ่ม | เลือกคู่ด้วย cosine ของ Word2Vec จาก 13F + mutual top-K · triangulation รวม vote ต่อหุ้น | p. 33–35, 70–72, 89 |
+| [[qureshi-2024-graphical-matching]] | เพิ่ม | top-K ตาม p-value ทำให้หุ้นกระจุก · maximum weight matching ห้ามหุ้นซ้ำ ลด covariance และ turnover · ผลช่วงเดียวไม่มี out-of-sample | p. 8–14, 18–24 |
+
+## ข้อมูลที่ขัดกัน
+ยังไม่มี
+
+## คำถามที่ยังเปิด
+- mutual top-K ในโปรโตคอล v1 ([[statarb-research]] ข้อ 5) ปล่อยให้หุ้นอยู่หลายคู่ได้ ถ้ารันแล้วหุ้นกระจุกแบบที่ Qureshi & Zaman พบ ควรเพิ่มขั้น matching ก่อนหรือหลัง top-K (ต้องตัดสินก่อน pre-register ไม่ใช่หลังเห็นผล)
+- matching กับคะแนนคู่ที่ไม่ใช่ ADF (cosine ของ embedding, คะแนน graph) ยังลด covariance ได้เท่าเดิมหรือไม่ vault ยังไม่มีหลักฐาน
+- ผลของ matching มาจากการกระจายหุ้น หรือจากต้นทุนที่ต่ำกว่าเพราะ turnover ต่ำ แยกกันอย่างไร
+- งาน graph-based pair selection อีกห้าชิ้นใน `reading-list.md` (Jin 2023, Korniejczuk 2024, Šarić 2024, Tatsumura 2023, Zhu 2026) ยังไม่ได้ ingest
+
+## เกี่ยวข้องกับ
+- [[statistical-arbitrage]] · [[cointegration]] · [[asset-embeddings]] · [[community-detection]]
+- [[qureshi-2024-graphical-matching-explained]]

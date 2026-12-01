@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 64 โน้ต
+vault: **vault-quant** · 67 โน้ต
 
 ## sources (4)
 
@@ -11,7 +11,7 @@ vault: **vault-quant** · 64 โน้ต
 - [[popquants-13f-word2vec-strategy3-2026]] — สไลด์ 18 หน้าอธิบายกฎในโค้ด Strategy 3 ของ PopQuants: vote จาก z-score 60 วัน → ค่าเฉลี่ยไม่ถ่วงน้ำหนัก → กรอง Depth ≥ 1, Consistency > 0.5 → long 1 ตัว short 1 ตัว ±50% หรือ flat · universe สอน 4 หุ้น (status: ingested · doc_type: other)
 - [[popquants-statistical-arbitrage-workshop-2026]] — สไลด์ workshop 98 หน้า: จาก price discovery สู่ pairs trading (AMAT/LRCX), triangulated votes หลายคู่ และการเลือกคู่ด้วย 13F + Word2Vec พร้อมผล backtest ที่ผู้สอนรันเองแบบไม่มีการแบ่ง out-of-sample (status: ingested · doc_type: other)
 
-## concepts (8)
+## concepts (9)
 
 - [[asset-embeddings]] — แทนหุ้นแต่ละตัวด้วยเวกเตอร์ที่เรียนจากพอร์ตของนักลงทุนสถาบัน (13F / holdings ระดับกองทุน) · อธิบาย valuation และ comovement ได้ดีตาม Gabaix et al. แต่ยังไม่มีหลักฐานว่าใช้เลือกคู่ pairs trading แล้วทำกำไร
 - [[cointegration]] — cointegration คือ linear combination ของ series ที่ non-stationary ที่ได้ผลเป็น stationary · ทดสอบด้วย ADF (spread เดียว) หรือ Johansen (หลาย series) ก่อนใช้ spread เทรด
@@ -19,10 +19,11 @@ vault: **vault-quant** · 64 โน้ต
 - [[embeddings]] — เวกเตอร์ตัวเลขที่แทนคำ เอกสาร หรือสิ่งของ · sparse (one-hot, BoW, TF-IDF) มิติสูง ตีความง่าย ไม่จับความหมาย · dense (word2vec, GloVe, BERT) มิติต่ำ จับความหมายแต่ตีความยาก · asset embeddings คือการนำแนวคิดนี้มาใช้กับหุ้น
 - [[look-ahead-bias]] — การใช้ข้อมูลที่ยังไม่มีให้ใช้ ณ เวลาตัดสินใจ ทำให้ backtest ดีเกินจริง · กันได้ด้วยการเลื่อน position หนึ่งงวดและใช้วันที่ข้อมูลเผยแพร่จริง (เช่น 13F ยื่นภายใน 45 วัน)
 - [[mean-reversion]] — process ที่ดึงกลับสู่ค่าเฉลี่ย · รูป AR(1) / Ornstein–Uhlenbeck · วัดความเร็วด้วย half-life และจำนวนครั้งที่ตัดค่าเฉลี่ย
+- [[pair-selection]] — ขั้นเลือกว่าจะเทรดคู่หุ้นคู่ไหนก่อนดูสัญญาณ · คะแนนคู่มาจาก cointegration, embedding หรือ graph · แล้วต้องตัดสินว่าหุ้นตัวเดียวอยู่หลายคู่ได้หรือไม่: top-K ปล่อยให้ซ้ำ maximum weight matching ห้ามซ้ำ ซึ่ง Qureshi & Zaman พบว่าลด covariance และ turnover
 - [[retrieval-augmented-generation]] — ให้ LLM ตอบคำถามจากเอกสารภายนอกโดยดึงข้อความที่เกี่ยวข้องมาใส่ context · vector RAG ดีกับคำถามขั้นเดียวเชิงรายละเอียด · GraphRAG ดีกับคำถามหลายขั้นหรือระดับทั้งคลังแต่แพงกว่า · ไม่มีฝ่ายชนะตลอด และการให้ LLM ตัดสินมี position bias
 - [[statistical-arbitrage]] — StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน
 
-## articles (24)
+## articles (25)
 
 - [[araci-2019-finbert-explained]] — บทความอ่านเข้าใจ: วิทยานิพนธ์ปริญญาโทที่ฝึก BERT ต่อบนข่าว Reuters 2008–2010 แล้วจำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง ได้ accuracy 0.86 แต่ BERT ธรรมดาได้แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด ซึ่งดีต่อการกัน look-ahead · แต่วัดผลต่อบริษัทเดียวในประโยคเดียว ไม่ใช่ความสัมพันธ์ระหว่างหุ้น (status: draft)
 - [[avellaneda-2010-statistical-arbitrage-explained]] — บทความอ่านเข้าใจ: แยกผลตอบแทนหุ้นเป็นส่วนของ factor (ETF หรือ PCA) กับ residual แล้วเทรด residual แบบ OU ด้วย s-score · ผลลดลงหลัง 2002 · ใช้เป็นแบบของ H-001 ได้ แต่ไม่ได้ตอบว่า β ดีกว่า 1:1 (status: draft)
@@ -42,6 +43,7 @@ vault: **vault-quant** · 64 โน้ต
 - [[mikolov-2013-phrases-explained]] — บทความอ่านเข้าใจ: เทคนิคสามอย่างที่ทำให้ Word2Vec เร็วและแม่นขึ้น ผลเทียบ NEG กับ hierarchical softmax ที่กลับด้านระหว่างคำกับ phrase และความหมายต่อการใช้กับพอร์ต 13F (status: draft)
 - [[mikolov-2013-word2vec-explained]] — บทความอ่านเข้าใจ: CBOW กับ Skip-gram คืออะไร ทำไมเร็วกว่าโมเดลก่อนหน้า วัดผลอย่างไร และต่างจากการนำไปใช้กับพอร์ต 13F ของ PopQuants ตรงไหน (status: draft)
 - [[popquants-statistical-arbitrage-workshop-2026-explained]] — บทความอ่านเข้าใจ: workshop สร้าง StatArb สามขั้น (pairs → triangulated votes → 13F Word2Vec) เน้นเหตุผลทางเศรษฐกิจก่อนสถิติ แต่ผลที่แสดงยังไม่มี out-of-sample (status: draft)
+- [[qureshi-2024-graphical-matching-explained]] — บทความอ่านเข้าใจ: ถ้าเลือกคู่หุ้นตาม p-value ของ cointegration หุ้นไม่กี่ตัวจะอยู่ในหลายสิบคู่จนพอร์ตเสี่ยงกระจุก · paper เปลี่ยนการเลือกเป็น maximum weight matching บน graph ให้หุ้นอยู่ได้คู่เดียว ได้ Sharpe สูงกว่าและ turnover ต่ำกว่า · แต่ทดสอบช่วงเดียวไม่มี out-of-sample ต้นทุนไม่ได้คิดตาม turnover และตารางผลขัดกันเองบางจุด · ใช้ได้กับขั้นจับคู่ของโปรโตคอล v1 (status: draft)
 - [[rasmussen-2025-zep-graphiti-explained]] — บทความอ่านเข้าใจ: Graphiti เก็บเวลาสองแกน (เวลาที่ fact เป็นจริง กับเวลาที่ระบบรับรู้) และใช้ LLM ปิดช่วงเวลาของ fact เก่าแทนการลบ · ผลบน LongMemEval ดีกว่าการใส่บทสนทนาเต็มด้วย context น้อยกว่ามาก · ตัวเลขเปอร์เซ็นต์ใน paper เป็นแบบสัมพัทธ์ · แนวคิดสองแกนเวลาใช้กับ point-in-time backtest ได้ แต่ตัวระบบใช้ LLM จึงมี look-ahead (status: draft)
 - [[stepanov-2026-gliner-biencoder-explained]] — บทความอ่านเข้าใจ: GLiNER รุ่น bi-encoder (รุ่นที่ Bastakoti ใช้) แม่นยำใกล้รุ่นเดิมแต่เร็วกว่ามากเมื่อมีชนิด entity จำนวนมาก และเปิดทางไปสู่ entity linking ซึ่ง H-004 ต้องใช้แปลงชื่อบริษัทเป็น ticker · แต่ยังไม่มีตัวเลขของ entity linking ไม่มีข้อมูลการเงิน และมีข้อความที่ขัดกับตารางของตัวเอง (status: draft)
 - [[stepanov-2026-gliner-relex-explained]] — บทความอ่านเข้าใจ: โมเดล encoder ตัวเดียวที่ดึงทั้ง entity และความสัมพันธ์ตาม label ที่กำหนดเอง ได้ F1 เฉลี่ยสูงกว่า GPT-5-mini เล็กน้อยและเร็วกว่ามาก แต่ยังผิดมาก ไม่ได้ทดสอบกับข้อความการเงิน และตัวเลขคู่เทียบไม่ตรงกันในตัว paper · เป็นตัวเลือกดึงเส้นหุ้น–หุ้นใน H-004 ที่ต้องวัดเองก่อนใช้ (status: draft)
@@ -53,7 +55,7 @@ vault: **vault-quant** · 64 โน้ต
 
 - [[statarb-research]] — วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่สามวิธี (Word2Vec, hybrid dense+BM25, GraphRAG) บน 13F เทียบ baseline ภายใต้โปรโตคอลร่วม v1 (status: active)
 
-## papers (21)
+## papers (22)
 
 - [[araci-2019-finbert]] — FinBERT = BERT-base ที่ฝึกต่อบนข่าว Reuters ช่วง 2008–2010 แล้ว fine-tune จำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง · Financial PhraseBank accuracy 0.86 F1 0.84 (0.97/0.95 บนประโยคที่ผู้ติดป้ายเห็นตรงกันหมด) · แต่ BERT ที่ไม่ฝึกต่อได้ 0.85/0.84 แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด · ไม่ได้ทดสอบกับราคา (status: ingested)
 - [[avellaneda-2010-statistical-arbitrage]] — generalized pairs trading ในหุ้นสหรัฐ: hedge แต่ละหุ้นด้วย β จาก regression บน sector ETF หรือ PCA factors แล้วเทรด residual แบบ OU ด้วย s-score · หลังต้นทุน PCA Sharpe 1.44 (1997–2007) แต่เหลือ 0.9 ช่วง 2003–2007 · ไม่ได้เทียบ β hedge กับ spread 1:1 (status: ingested)
@@ -70,6 +72,7 @@ vault: **vault-quant** · 64 โน้ต
 - [[luan-2021-sparse-dense]] — dense dual encoder (BERT) ขนาดคงที่จับการซ้อนของคำได้แย่ลงเมื่อเอกสารยาวขึ้น และบางงานแพ้ BM25 · เสนอ multi-vector encoder (ME-BERT) และ hybrid ที่รวมคะแนน sparse กับ dense ด้วยน้ำหนักเดียว ซึ่งดีที่สุดหรือเกือบดีที่สุดทุกงาน (status: ingested)
 - [[mikolov-2013-phrases]] — ต่อยอด Skip-gram ด้วย negative sampling, subsampling คำที่พบบ่อย และการเรียน phrase · NEG ชนะ hierarchical softmax ใน word analogy แต่ HS + subsampling ดีที่สุดใน phrase analogy · ผู้เขียนเตือนว่า hyperparameter ที่ดีที่สุดขึ้นกับงาน (status: ingested)
 - [[mikolov-2013-word2vec]] — paper ต้นทางของ Word2Vec: เสนอ CBOW และ Skip-gram ที่ตัด hidden layer ออกจึงฝึกบนข้อมูลหลายพันล้านคำได้ถูกกว่า NNLM · Skip-gram ดีที่สุดด้าน semantic · ฉบับนี้ใช้ hierarchical softmax ไม่มี negative sampling (status: ingested)
+- [[qureshi-2024-graphical-matching]] — เลือกคู่ด้วย maximum weight matching บน graph ที่น้ำหนักเส้นคือ −(ADF t-stat) ทำให้หุ้นแต่ละตัวอยู่ได้คู่เดียว · S&P 500 ม.ค. 2017–พ.ค. 2023: gross Sharpe 1.23 เทียบ baseline top-250 p-value 0.34/0.48 · net 1.12 เทียบ −0.49/−0.13 · ไม่มีการแบ่ง out-of-sample และตารางผลมีจุดที่ขัดกันเอง (status: ingested)
 - [[rasmussen-2025-zep-graphiti]] — Zep/Graphiti เป็น knowledge graph แบบ bi-temporal สำหรับหน่วยความจำของ agent: ทุก fact มีเวลาที่เป็นจริง (valid/invalid) และเวลาที่ระบบรับรู้ (created/expired) และใช้ LLM ยกเลิก fact เก่าที่ขัดกับของใหม่ · LongMemEval ดีกว่าการใส่บทสนทนาเต็ม 8.4–11.0 จุด ใช้ context ราว 1.6k แทน 115k token · ผู้เขียนเป็นบริษัทเจ้าของผลิตภัณฑ์ (status: ingested)
 - [[stepanov-2026-gliner-biencoder]] — GLiNER แบบ bi-encoder แยก encoder ของข้อความกับของชื่อชนิด entity ทำให้คำนวณ embedding ของชนิดไว้ล่วงหน้าได้ · gliner-bi-large-v2.0 (รุ่นที่ Bastakoti ใช้) ได้ F1 เฉลี่ย 61.5% บน CrossNER/MIT และ 49.7% บน 19 ชุด · เร็วกว่า uni-encoder 130 เท่าที่ 1024 ชนิด · เสนอ GLiNKER สำหรับ entity linking แต่ไม่มีผลประเมิน · ไม่มีข้อมูลการเงิน (status: ingested)
 - [[stepanov-2026-gliner-relex]] — โมเดล encoder ขนาดเล็ก (DeBERTa-v3-large) ดึง entity และความสัมพันธ์พร้อมกันแบบ zero-shot ตาม label ที่ผู้ใช้กำหนด · Micro-F1 เฉลี่ย 25.6% บน 4 benchmark สูงกว่า GPT-5-mini (22.1%) และเร็วกว่าราว 70 เท่า · ยังผิดมาก ไม่ได้ทดสอบกับข้อความการเงิน ข้อมูลฝึกติดป้ายด้วย LLM และตัวเลขของคู่เทียบในเนื้อความไม่ตรงกับตาราง (status: ingested)

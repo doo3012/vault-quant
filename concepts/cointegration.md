@@ -27,6 +27,8 @@ spread ที่ใช้เทรด StatArb ต้อง stationary จึง�
   ([[marupanthorn-statistical-arbitrage-2025]] p. 19 interpretation ผู้เขียน)
 - Shapiro–Wilk ใช้ตรวจว่า spread แจกแจงปกติหรือไม่ เพื่อรองรับการตั้ง threshold เป็นจำนวน standard deviation
   ([[marupanthorn-statistical-arbitrage-2025]] p. 17)
+- ADF t-statistic ใช้เป็นคะแนนคู่ได้โดยตรง: [[qureshi-2024-graphical-matching]] regress log ราคาคู่ ทดสอบ ADF แบบ lag เดียวบน residual แล้วใช้ค่าลบของ t เป็นน้ำหนักเส้นใน graph สำหรับเลือกคู่ (p. 13) ดู [[pair-selection]]
+- การกรองคู่จำนวนมากด้วย p-value สร้าง false positive จำนวนมาก: S&P 500 มีราว 125,000 คู่ ถ้าไม่มีคู่ใด cointegrated เลย เกณฑ์ p < 0.01 ที่ไม่แก้ multiple testing ยังให้คู่ผ่านราว 1,250 คู่ ([[qureshi-2024-graphical-matching]] p. 10)
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
@@ -34,6 +36,7 @@ spread ที่ใช้เทรด StatArb ต้อง stationary จึง�
 | [[marupanthorn-statistical-arbitrage-2025]] | เพิ่ม | นิยาม stationarity และ hypothesis ของ ADF, Johansen, Shapiro–Wilk | p. 6, 16–19 |
 | [[popquants-statistical-arbitrage-workshop-2026]] | แย้ง (บางส่วน) | workshop สร้าง pairs ด้วย spread 1:1 และ z-score โดยไม่มีการทดสอบ cointegration ในข้อความที่สกัดได้ | p. 50–51 |
 | [[avellaneda-2010-statistical-arbitrage]] | แย้ง (บางส่วน) | ใช้คำว่า cointegration residual แต่คัดกรองด้วย κ ของ OU แทนการทดสอบ unit root | p. 2, 16, 19 |
+| [[qureshi-2024-graphical-matching]] | เพิ่ม | ใช้ ADF t-stat ของ residual เป็นคะแนนคู่ · ชี้ว่าการกรอง p-value บนคู่หลักแสนคู่ให้คู่ที่ผ่านโดยบังเอิญหลักพัน | p. 10, 13 |
 
 ## ข้อมูลที่ขัดกัน
 - จำเป็นต้องทดสอบ cointegration ก่อนเทรดคู่หรือไม่: Marupanthorn ให้ทดสอบ ([[marupanthorn-statistical-arbitrage-2025]] p. 16–18) · PopQuants ใช้เหตุผลทางเศรษฐกิจและ rolling z-score แทน ([[popquants-statistical-arbitrage-workshop-2026]] p. 18, 50–51) รายละเอียดใน [[statistical-arbitrage]]
@@ -41,6 +44,7 @@ spread ที่ใช้เทรด StatArb ต้อง stationary จึง�
 
 ## คำถามที่ยังเปิด
 - กรองคู่จำนวนมากด้วย heuristic p-value (p. 19) ทำให้เกิด multiple testing แค่ไหน และควรนับเป็น trial อย่างไรตามกติกาของ pack quant (interpretation เรา)
+  · ตอบได้บางส่วน: [[qureshi-2024-graphical-matching]] ประมาณว่า p < 0.01 บน 125,000 คู่ให้ false positive ราว 1,250 คู่ (p. 10) แต่ไม่ได้เสนอวิธีแก้ multiple testing ยังเหลือคำถามเรื่องการนับ trial
 
 ## เกี่ยวข้องกับ
-- [[statistical-arbitrage]] · [[mean-reversion]]
+- [[statistical-arbitrage]] · [[mean-reversion]] · [[pair-selection]]

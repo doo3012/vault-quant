@@ -1,0 +1,124 @@
+{
+ "source": "qureshi-2024-graphical-matching",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {
+   "claim": 1,
+   "label": "gross Sharpe 1.23 vs 0.34/0.48",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 2,
+   "label": "net: matching 1.12 baseline ติดลบ",
+   "concepts": [
+    "pair-selection",
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 3,
+   "label": "คู่ที่ใช้หุ้นร่วม Cov > 0",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "p<0.01 บน 125k คู่ ผ่านบังเอิญ ~1,250",
+   "concepts": [
+    "cointegration"
+   ]
+  },
+  {
+   "claim": 6,
+   "label": "หุ้นซ้ำ 1,748 vs สุ่ม 249.5",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "−ADF t เป็นน้ำหนัก + max matching",
+   "concepts": [
+    "pair-selection",
+    "cointegration"
+   ]
+  },
+  {
+   "claim": 9,
+   "label": "β hedge · z/q-score · k ไม่ระบุ",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "ต้นทุน 1% ต่อปีต่อหุ้น",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 11,
+   "label": "turnover 1/3 · concentration 10.2",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "ตารางผลขัดกันเอง 3 จุด",
+   "concepts": [
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 15,
+   "label": "ไม่มี OOS · survivorship?",
+   "concepts": [
+    "look-ahead-bias",
+    "pair-selection"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 8,
+   "to": "marupanthorn-statistical-arbitrage-2025#2",
+   "rel": "supports",
+   "reason": "ทั้งสองสร้าง spread เป็น Y − βX ด้วย hedge ratio แล้วตรวจด้วย ADF"
+  },
+  {
+   "from": 5,
+   "to": "marupanthorn-statistical-arbitrage-2025#5",
+   "rel": "questions",
+   "reason": "Marupanthorn เสนอ heuristic p-value กรองคู่จำนวนมาก Qureshi ชี้ว่า p<0.01 บน 125,000 คู่ให้ false positive ราว 1,250 คู่"
+  },
+  {
+   "from": 9,
+   "to": "popquants-statistical-arbitrage-workshop-2026#3",
+   "rel": "differs",
+   "reason": "paper ซื้อขาย β ดอลลาร์ต่อ 1 ดอลลาร์ตาม regression ส่วน workshop ใช้ spread 1:1"
+  },
+  {
+   "from": 10,
+   "to": "avellaneda-2010-statistical-arbitrage#8",
+   "rel": "differs",
+   "reason": "paper ใช้ต้นทุน 1% ต่อปีต่อหุ้น (0.00397% ต่อวัน) ส่วน Avellaneda ใช้ 5 bps ต่อการเทรด"
+  },
+  {
+   "from": 11,
+   "to": "popquants-statistical-arbitrage-workshop-2026#4",
+   "rel": "differs",
+   "reason": "matching ห้ามหุ้นอยู่หลายคู่ ส่วน triangulation รวม vote ของหุ้นที่อยู่หลายคู่เป็นคะแนนสุทธิ"
+  },
+  {
+   "from": 9,
+   "to": "avellaneda-2010-statistical-arbitrage#2",
+   "rel": "supports",
+   "reason": "ทั้งสองเปิดสถานะด้วย 1 ดอลลาร์ขาหนึ่งและ β ดอลลาร์อีกขาหนึ่งตาม regression ของ log ราคา"
+  }
+ ]
+}

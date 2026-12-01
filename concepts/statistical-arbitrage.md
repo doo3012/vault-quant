@@ -47,6 +47,8 @@ created: 2026-11-30
 
 - generalized pairs trading: จับหุ้นแต่ละตัวกับ sector ETF หรือ PCA factors แทนหุ้นคู่ แล้วเทรด residual · hedge ด้วย β จาก regression window 60 วัน ([[avellaneda-2010-statistical-arbitrage]] p. 2–3, 14, 20)
   หลังต้นทุน PCA Sharpe 1.44 ช่วง 1997–2007 แต่ 0.9 ช่วง 2003–2007 ([[avellaneda-2010-statistical-arbitrage]] p. 1 · WP 2008 ตัวเลขอาจต่างจากฉบับตีพิมพ์) · เป็น paper แรกใน vault ที่มีผล backtest ช่วงยาว
+- พอร์ต pairs หลายคู่มีความเสี่ยงซ่อนจากหุ้นที่อยู่หลายคู่: สองคู่ที่ใช้หุ้นร่วมกันมี covariance เป็นบวก ([[qureshi-2024-graphical-matching]] p. 8)
+  การเลือกคู่ด้วย maximum weight matching (หุ้นละหนึ่งคู่) บน S&P 500 ม.ค. 2017–พ.ค. 2023 ได้ net Sharpe 1.12 เทียบ −0.49 / −0.13 ของ top-250 p-value ([[qureshi-2024-graphical-matching]] p. 21 Table 3 · ช่วงเดียว ไม่มี out-of-sample ต้นทุน 1% ต่อปี) รายละเอียดใน [[pair-selection]]
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
@@ -56,6 +58,7 @@ created: 2026-11-30
 | [[popquants-13f-word2vec-strategy3-2026]] | เพิ่ม | กฎของโค้ดสอน Strategy 3: เฉลี่ย vote ไม่ถ่วงน้ำหนัก · Depth ≥ 1 · Consistency > 0.5 · long 1 short 1 หรือ flat · universe 4 หุ้น | p. 3–5, 12–14, 18 |
 | [[popquants-statistical-arbitrage-workshop-2026]] | แย้ง (บางส่วน) | ใช้ spread 1:1 ไม่มี hedge ratio และไม่ทดสอบ cointegration ต่างจากแนวของ Marupanthorn | p. 50 |
 | [[avellaneda-2010-statistical-arbitrage]] | เพิ่ม | generalized pairs trading ด้วย β บน ETF / PCA factors + OU s-score · ผลอ่อนลงหลัง 2002 · ไม่ได้เทียบกับ spread 1:1 | p. 1–43 |
+| [[qureshi-2024-graphical-matching]] | เพิ่ม | ความเสี่ยงจากหุ้นซ้ำหลายคู่ในพอร์ต pairs · maximum weight matching ลด covariance และ turnover · ใช้ β hedge จาก regression ทุกกรณี | p. 8, 16, 19–24 |
 
 ## ข้อมูลที่ขัดกัน
 | เรื่อง | ฝั่งที่ 1 | ฝั่งที่ 2 |
@@ -63,6 +66,8 @@ created: 2026-11-30
 | วิธีสร้างและตรวจ spread | Y − βX โดย β เป็น hedge ratio และตรวจ stationarity ด้วย ADF / Johansen ([[marupanthorn-statistical-arbitrage-2025]] p. 11, 16–18 ลงวันที่ 2025-10-04) | ln P_A − ln P_B แบบ 1:1 ไม่มี hedge ratio จาก regression ใช้ rolling z-score และเหตุผลทางเศรษฐกิจแทนการทดสอบ ([[popquants-statistical-arbitrage-workshop-2026]] p. 50–51 ไม่ระบุวันที่ ใช้ข้อมูลถึง 2026-11-19) |
 
 ยังไม่เลือกฝั่ง: ทั้งสองไม่ได้แสดงผลเทียบกันว่าวิธีไหนให้ spread ที่กลับสู่ค่าเฉลี่ยได้ดีกว่า และ PopQuants ระบุเองว่า 1:1 อาจ neutralize ความเสี่ยงได้ไม่ครบ
+
+เพิ่ม 2026-12-01: [[qureshi-2024-graphical-matching]] ก็ใช้ β จาก regression และ ADF (p. 13, 16) แต่ไม่ได้เทียบกับ 1:1 เช่นกัน
 
 เพิ่ม 2026-12-01: [[avellaneda-2010-statistical-arbitrage]] อยู่ข้าง β hedge (ใช้ regression ทุก strategy p. 14, 20) แต่ไม่ใช้ ADF / Johansen ตรวจด้วยความเร็ว κ ของ OU แทน (p. 16, 19) และไม่มีการเทียบกับ 1:1 จึงยังไม่ตัดสินข้อขัดแย้งนี้ ดู [[H-001]]
 - ภายในเอกสารเดียว: ทิศทางของ crack spread trade ใน p. 67 ขัดกับสูตรในหน้าเดียวกันและกับ p. 68 ([[marupanthorn-statistical-arbitrage-2025]] p. 67–68 interpretation เรา)
@@ -72,6 +77,6 @@ created: 2026-11-30
 - latency arbitrage นิยามเป็นราคาเดียวกันต่างเวลา (p. 22) หรือหุ้นเดียวกันต่างตลาด (p. 46–47)
 
 ## เกี่ยวข้องกับ
-- [[cointegration]] · [[mean-reversion]] · [[asset-embeddings]] · [[look-ahead-bias]]
+- [[cointegration]] · [[mean-reversion]] · [[asset-embeddings]] · [[look-ahead-bias]] · [[pair-selection]]
 - [[popquants-statistical-arbitrage-workshop-2026-explained]] · [[avellaneda-2010-statistical-arbitrage-explained]]
 - [[marupanthorn-statistical-arbitrage-2025-explained]]

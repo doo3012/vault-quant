@@ -128,13 +128,14 @@ created: 2026-11-30
 - [ ] หาแหล่งรายชื่อคู่แข่งของหุ้นสหรัฐที่มีย้อนหลังพร้อมวันที่ (สำหรับ baseline ตัวเลือก "คู่แข่งตามรายงานนักวิเคราะห์" ในข้อ 8) หรือตัดตัวเลือกนี้ทิ้ง
 
 ## ความรู้ที่ใช้
-- concept: [[statistical-arbitrage]] · [[cointegration]] · [[mean-reversion]] · [[asset-embeddings]] · [[embeddings]] · [[retrieval-augmented-generation]] · [[look-ahead-bias]] · [[community-detection]]
+- concept: [[statistical-arbitrage]] · [[pair-selection]] · [[cointegration]] · [[mean-reversion]] · [[asset-embeddings]] · [[embeddings]] · [[retrieval-augmented-generation]] · [[look-ahead-bias]] · [[community-detection]]
 - source: [[marupanthorn-statistical-arbitrage-2025]] · [[popquants-statistical-arbitrage-workshop-2026]] · [[popquants-13f-word2vec-strategy3-2026]]
 - paper (สำหรับ [[H-004]]): [[edge-2024-graphrag]] · [[han-2026-rag-vs-graphrag]] · [[guo-2025-lightrag]] (graph แบบไม่มี community อัปเดตทีละงวดได้ แต่ไม่มีมิติเวลา) · [[rasmussen-2025-zep-graphiti]] (graph เวลาสองแกน ใช้ออกแบบ point-in-time สำหรับ [[H-005]]) · [[bastakoti-2026-graph-rag-sentiment]] (graph หุ้นจากข่าว ไม่มีการทดสอบกับราคา) · [[barry-2025-graphrag-finance]] (graph/fact บน filing · ตัวอย่าง schema ที่รั่วจากชุดทดสอบ) · [[lee-2026-stock-kg-reasoning]] (graph หุ้นเกาหลีจากข้อมูลโครงสร้าง · เส้นคู่แข่งจากรายงานนักวิเคราะห์ · ไม่มีการวัดผล) · [[li-2025-finkario]] (backtest สัญญาณ graph RAG · ตัวอย่างข้อบกพร่องที่โปรโตคอล v1 กันไว้) · [[kumar-2026-finreflectkg]] (triplet จาก 10-K ผิดบ่อยที่สุดเรื่องเวลา) · [[stepanov-2026-gliner-relex]] (โมเดลเล็กดึงเส้นหุ้น–หุ้น ตัวเลือกของ H-004) · [[zaratiana-2024-gliner]] (ต้นฉบับ GLiNER ไม่มี entity linking) · [[stepanov-2026-gliner-biencoder]] (รุ่นที่ Bastakoti ใช้ · แนว entity linking GLiNKER) · [[araci-2019-finbert]] (sentiment ระดับประโยค ข้อมูลฝึก 2008–2010)
 - paper (สำหรับ [[H-005]]): [[traag-2019-leiden]] (Leiden: ต้นฉบับของการแบ่ง community ที่รับประกันว่ากลุ่มเชื่อมกัน)
+- paper (ขั้นจับคู่ของโปรโตคอล v1 ข้อ 5 ใช้ได้ทุกวิธี): [[qureshi-2024-graphical-matching]] (maximum weight matching ให้หุ้นอยู่ได้คู่เดียว ลด covariance และ turnover เทียบ top-K · ช่วงเดียวไม่มี out-of-sample) · concept [[pair-selection]]
 - paper (สำหรับ [[H-003]]): [[luan-2021-sparse-dense]] · [[thakur-2021-beir]] · [[chen-2024-m3-embedding]]
 - paper: [[avellaneda-2010-statistical-arbitrage]] (generalized pairs trading ด้วย β สำหรับ [[H-001]]) · [[mikolov-2013-word2vec]] · [[mikolov-2013-phrases]] (ที่มาของ Word2Vec และ negative sampling สำหรับ [[H-002]]) · [[gabaix-2025-asset-embeddings]] (asset embeddings จาก holdings สำหรับ [[H-002]])
-- บทความ: [[avellaneda-2010-statistical-arbitrage-explained]] · [[mikolov-2013-word2vec-explained]] · [[mikolov-2013-phrases-explained]] · [[gabaix-2025-asset-embeddings-explained]] · [[marupanthorn-statistical-arbitrage-2025-explained]] · [[popquants-statistical-arbitrage-workshop-2026-explained]]
+- บทความ: [[qureshi-2024-graphical-matching-explained]] · [[avellaneda-2010-statistical-arbitrage-explained]] · [[mikolov-2013-word2vec-explained]] · [[mikolov-2013-phrases-explained]] · [[gabaix-2025-asset-embeddings-explained]] · [[marupanthorn-statistical-arbitrage-2025-explained]] · [[popquants-statistical-arbitrage-workshop-2026-explained]]
 
 ## การตัดสินใจสำคัญ
 | วันที่ | ตัดสินใจอะไร | เพราะอะไร | ที่มา |

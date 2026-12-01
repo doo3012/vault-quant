@@ -6,5 +6,6 @@
   "look-ahead-bias": "Look-ahead bias ใน backtest",
   "embeddings": "Embeddings (dense และ sparse)",
   "retrieval-augmented-generation": "RAG และ GraphRAG",
-  "community-detection": "Community detection (Leiden, Louvain)"
+  "community-detection": "Community detection (Leiden, Louvain)",
+  "pair-selection": "การเลือกคู่ (pair selection, matching)"
 }

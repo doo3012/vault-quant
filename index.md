@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 31 โน้ต
+vault: **vault-quant** · 34 โน้ต
 
 ## sources (4)
 
@@ -11,19 +11,21 @@ vault: **vault-quant** · 31 โน้ต
 - [[popquants-13f-word2vec-strategy3-2026]] — สไลด์ 18 หน้าอธิบายกฎในโค้ด Strategy 3 ของ PopQuants: vote จาก z-score 60 วัน → ค่าเฉลี่ยไม่ถ่วงน้ำหนัก → กรอง Depth ≥ 1, Consistency > 0.5 → long 1 ตัว short 1 ตัว ±50% หรือ flat · universe สอน 4 หุ้น (status: ingested · doc_type: other)
 - [[popquants-statistical-arbitrage-workshop-2026]] — สไลด์ workshop 98 หน้า: จาก price discovery สู่ pairs trading (AMAT/LRCX), triangulated votes หลายคู่ และการเลือกคู่ด้วย 13F + Word2Vec พร้อมผล backtest ที่ผู้สอนรันเองแบบไม่มีการแบ่ง out-of-sample (status: ingested · doc_type: other)
 
-## concepts (6)
+## concepts (7)
 
 - [[asset-embeddings]] — แทนหุ้นแต่ละตัวด้วยเวกเตอร์ที่เรียนจากพอร์ตของนักลงทุนสถาบัน (13F / holdings ระดับกองทุน) · อธิบาย valuation และ comovement ได้ดีตาม Gabaix et al. แต่ยังไม่มีหลักฐานว่าใช้เลือกคู่ pairs trading แล้วทำกำไร
 - [[cointegration]] — cointegration คือ linear combination ของ series ที่ non-stationary ที่ได้ผลเป็น stationary · ทดสอบด้วย ADF (spread เดียว) หรือ Johansen (หลาย series) ก่อนใช้ spread เทรด
 - [[embeddings]] — เวกเตอร์ตัวเลขที่แทนคำ เอกสาร หรือสิ่งของ · sparse (one-hot, BoW, TF-IDF) มิติสูง ตีความง่าย ไม่จับความหมาย · dense (word2vec, GloVe, BERT) มิติต่ำ จับความหมายแต่ตีความยาก · asset embeddings คือการนำแนวคิดนี้มาใช้กับหุ้น
 - [[look-ahead-bias]] — การใช้ข้อมูลที่ยังไม่มีให้ใช้ ณ เวลาตัดสินใจ ทำให้ backtest ดีเกินจริง · กันได้ด้วยการเลื่อน position หนึ่งงวดและใช้วันที่ข้อมูลเผยแพร่จริง (เช่น 13F ยื่นภายใน 45 วัน)
 - [[mean-reversion]] — process ที่ดึงกลับสู่ค่าเฉลี่ย · รูป AR(1) / Ornstein–Uhlenbeck · วัดความเร็วด้วย half-life และจำนวนครั้งที่ตัดค่าเฉลี่ย
+- [[retrieval-augmented-generation]] — ให้ LLM ตอบคำถามจากเอกสารภายนอกโดยดึงข้อความที่เกี่ยวข้องมาใส่ context · vector RAG ดึงด้วย embedding ตอบคำถามเฉพาะจุดได้ดี · GraphRAG สร้าง knowledge graph ด้วย LLM แล้วสรุปเป็น community เพื่อตอบคำถามระดับทั้งคลัง
 - [[statistical-arbitrage]] — StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน
 
-## articles (9)
+## articles (10)
 
 - [[avellaneda-2010-statistical-arbitrage-explained]] — บทความอ่านเข้าใจ: แยกผลตอบแทนหุ้นเป็นส่วนของ factor (ETF หรือ PCA) กับ residual แล้วเทรด residual แบบ OU ด้วย s-score · ผลลดลงหลัง 2002 · ใช้เป็นแบบของ H-001 ได้ แต่ไม่ได้ตอบว่า β ดีกว่า 1:1 (status: draft)
 - [[chen-2024-m3-embedding-explained]] — บทความอ่านเข้าใจ: โมเดลที่ให้คะแนนการค้นสามแบบจากการ encode ครั้งเดียว ผลที่ sparse ชนะ dense บนเอกสารยาว hybrid ที่ดีที่สุด และเหตุที่น้ำหนัก hybrid ต้องกำหนดล่วงหน้าถ้าจะใช้กับการเลือกคู่หุ้น (status: draft)
+- [[edge-2024-graphrag-explained]] — บทความอ่านเข้าใจ: vector RAG กับ GraphRAG ต่างกันตรงไหน GraphRAG สร้าง graph และ community อย่างไร ผลที่ LLM ตัดสินว่าดีกว่า และเหตุที่นำมาใช้กับการเลือกคู่หุ้นตรงๆ ไม่ได้ (status: draft)
 - [[gabaix-2025-asset-embeddings-explained]] — บทความอ่านเข้าใจ: ทำไม holdings จึงเป็นข้อมูลที่ดีสำหรับแทนบริษัท วิธีประมาณ embedding สามแบบ ผลบน benchmark สามตัว และทำไมผลนี้ยังไม่ใช่หลักฐานว่าเลือกคู่ pairs trading ได้ดี (status: draft)
 - [[luan-2021-sparse-dense-explained]] — บทความอ่านเข้าใจ: ทำไม dense encoder ขนาดคงที่จับการซ้อนของคำได้แย่ลงเมื่อเอกสารยาว ผลทดลองที่ BM25 ชนะ BERT และวิธี hybrid ที่รวมคะแนน sparse กับ dense ด้วยน้ำหนักเดียว (status: draft)
 - [[marupanthorn-statistical-arbitrage-2025-explained]] — บทความอ่านเข้าใจ: StatArb ตามสไลด์นี้คือการสร้าง spread ที่ stationary ตรวจด้วยสถิติ 5 ตัว แล้วใช้กับ 4 กรณีศึกษา พร้อมจุดที่สไลด์พิมพ์ผิดหรือขัดกันเอง (status: draft)
@@ -36,10 +38,11 @@ vault: **vault-quant** · 31 โน้ต
 
 - [[statarb-research]] — วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่สามวิธี (Word2Vec, hybrid dense+BM25, GraphRAG) บน 13F เทียบ baseline ภายใต้โปรโตคอลร่วม v1 (status: active)
 
-## papers (7)
+## papers (8)
 
 - [[avellaneda-2010-statistical-arbitrage]] — generalized pairs trading ในหุ้นสหรัฐ: hedge แต่ละหุ้นด้วย β จาก regression บน sector ETF หรือ PCA factors แล้วเทรด residual แบบ OU ด้วย s-score · หลังต้นทุน PCA Sharpe 1.44 (1997–2007) แต่เหลือ 0.9 ช่วง 2003–2007 · ไม่ได้เทียบ β hedge กับ spread 1:1 (status: ingested)
 - [[chen-2024-m3-embedding]] — โมเดลเดียวที่ให้ทั้ง dense, sparse และ multi-vector retrieval แล้วรวมคะแนนแบบถ่วงน้ำหนัก · บนเอกสารยาว sparse ชนะ dense ราว 10 คะแนน และ hybrid ดีที่สุด · น้ำหนัก hybrid เปลี่ยนตามงานโดยไม่บอกวิธีเลือก (status: ingested)
+- [[edge-2024-graphrag]] — GraphRAG ใช้ LLM สร้าง knowledge graph จากเอกสาร แบ่ง community ด้วย Leiden แล้วสรุปเป็นชั้นเพื่อตอบคำถามระดับทั้งคลังข้อความ · ชนะ vector RAG ด้าน comprehensiveness 72–83% · ใช้ LLM ทุกขั้นรวมถึงการตัดสินผล ไม่มีคำตอบอ้างอิง (status: ingested)
 - [[gabaix-2025-asset-embeddings]] — เสนอ asset embeddings จาก holdings ของกองทุน (PCA/recommender, Word2Vec, BERT) · อธิบาย relative valuation ได้ดีกว่า firm characteristics มาก แต่ comovement ต้องใช้มิติสูงจึงชนะ FF5+momentum · ไม่มีการทดสอบกลยุทธ์เทรดหรือ expected returns (status: ingested)
 - [[luan-2021-sparse-dense]] — dense dual encoder (BERT) ขนาดคงที่จับการซ้อนของคำได้แย่ลงเมื่อเอกสารยาวขึ้น และบางงานแพ้ BM25 · เสนอ multi-vector encoder (ME-BERT) และ hybrid ที่รวมคะแนน sparse กับ dense ด้วยน้ำหนักเดียว ซึ่งดีที่สุดหรือเกือบดีที่สุดทุกงาน (status: ingested)
 - [[mikolov-2013-phrases]] — ต่อยอด Skip-gram ด้วย negative sampling, subsampling คำที่พบบ่อย และการเรียน phrase · NEG ชนะ hierarchical softmax ใน word analogy แต่ HS + subsampling ดีที่สุดใน phrase analogy · ผู้เขียนเตือนว่า hyperparameter ที่ดีที่สุดขึ้นกับงาน (status: ingested)

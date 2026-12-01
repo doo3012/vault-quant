@@ -66,4 +66,4 @@ created: 2026-12-01
 - ควร ingest ต้นฉบับของ GloVe และ BERT หรือไม่ ถ้าจะใช้เป็นวิธีเทียบใน [[H-002]]
 
 ## เกี่ยวข้องกับ
-- [[asset-embeddings]] · [[luan-2021-sparse-dense-explained]] · [[thakur-2021-beir-explained]] · [[chen-2024-m3-embedding-explained]]
+- [[asset-embeddings]] · [[retrieval-augmented-generation]] · [[luan-2021-sparse-dense-explained]] · [[thakur-2021-beir-explained]] · [[chen-2024-m3-embedding-explained]]

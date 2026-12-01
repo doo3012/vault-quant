@@ -31,6 +31,8 @@ backtest ใช้ข้อมูลที่ ณ เวลาตัดสิน
 
 - backtest ของ [[avellaneda-2010-statistical-arbitrage]] ประมาณค่าและเทรดที่ราคาปิดวันเดียวกัน (p. 22) ต่างจาก PopQuants ที่เลื่อนหนึ่งวัน · และเลือก cutoff ของ s-score จากช่วง 2000–2004 ซึ่งอยู่ใน backtest (p. 20)
   ทั้งสองข้อทำให้ผลที่รายงานน่าจะดีกว่าที่ทำได้จริง (interpretation เรา)
+- GraphRAG สร้าง graph ด้วย LLM (gpt-4-turbo) ซึ่งเป็นการสรุปแบบ abstractive ที่อาจเติมความสัมพันธ์ที่ไม่ได้เขียนไว้ในเอกสาร ([[edge-2024-graphrag]] p. 5, 9)
+  ถ้าใช้ graph แบบนี้ใน backtest จะเสี่ยงทั้ง look-ahead จากความรู้ของ LLM และความสัมพันธ์ที่ถูกแต่งขึ้น (interpretation เรา) ดู [[H-004]]
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
@@ -39,6 +41,7 @@ backtest ใช้ข้อมูลที่ ณ เวลาตัดสิน
 | [[gabaix-2025-asset-embeddings]] | เพิ่ม | text embeddings สำเร็จรูปมี look-ahead จึง backtest ย้อนหลังไม่ได้ | WP p. 24 |
 | [[popquants-13f-word2vec-strategy3-2026]] | ยืนยัน | shift(1) ทั้ง rolling mean/SD และ target ก่อนคูณผลตอบแทนวัน t+1 | p. 17 |
 | [[avellaneda-2010-statistical-arbitrage]] | เพิ่ม | ตัวอย่าง backtest ที่เทรดราคาปิดวันเดียวกับสัญญาณ และ calibrate cutoff ในช่วง backtest | p. 20, 22 |
+| [[edge-2024-graphrag]] | เพิ่ม | graph ที่ LLM สร้างจากเอกสารเสี่ยง look-ahead และความสัมพันธ์ที่ถูกแต่ง ถ้านำไปใช้ใน backtest | p. 5, 9 |
 
 ## ข้อมูลที่ขัดกัน
 (ยังไม่มี)

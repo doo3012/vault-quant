@@ -30,3 +30,4 @@
 - 2026-12-01 · find-paper · [[reading-list]] · ดาวน์โหลดและตรวจต้นฉบับ GraphRAG (Edge 2024), LightRAG (Guo 2025), Zep/Graphiti (Rasmussen 2025) ลง raw/pdf/ (ยังไม่ ingest) · model: Gemini 4 Hydrogen
 - 2026-12-01 · find-paper · [[reading-list]] · ดาวน์โหลดและตรวจต้นฉบับอีก 6 paper ด้าน Graph RAG การเงินและการเปรียบเทียบ (Bastakoti 2026, Lee 2026, Li 2025 FinKario, Barry 2025, Kumar 2026, Han 2026) ลง raw/pdf/ · model: Gemini 4 Hydrogen
 - 2026-12-01 · hypothesis · [[H-003]], [[H-004]] · สร้าง hypothesis ใหม่ 2 ข้อ status: idea · ร่าง "โปรโตคอลเลือกคู่ v1" ใน [[statarb-research]] ให้ [[H-002]], [[H-003]], [[H-004]] ใช้ร่วม · บันทึกการตัดสินใจ · model: claude-opus-5-5
+- 2026-12-01 · ingest-paper · [[edge-2024-graphrag]] · basis: working_paper (arXiv v2) · article: [[edge-2024-graphrag-explained]] · concepts: [[retrieval-augmented-generation]] (ใหม่), [[look-ahead-bias]] · หมายเหตุใน [[H-004]] · reading-list ✅ 📄 📖 · model: claude-opus-5-5

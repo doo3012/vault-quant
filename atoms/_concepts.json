@@ -4,5 +4,6 @@
   "mean-reversion": "การกลับสู่ค่าเฉลี่ย (OU, half-life)",
   "asset-embeddings": "Asset embeddings จาก 13F (Word2Vec)",
   "look-ahead-bias": "Look-ahead bias ใน backtest",
-  "embeddings": "Embeddings (dense และ sparse)"
+  "embeddings": "Embeddings (dense และ sparse)",
+  "retrieval-augmented-generation": "RAG และ GraphRAG"
 }

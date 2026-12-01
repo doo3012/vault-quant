@@ -1,0 +1,20 @@
+{
+ "source": "bastakoti-2026-graph-rag-sentiment",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {"claim": 3, "label": "graph หุ้นจากข่าว GLiNER+FinBERT", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 4, "label": "ไม่อธิบายวิธีสร้างเส้นหุ้น–หุ้น", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 5, "label": "seed 5 chunk → เพื่อนบ้าน τ>0.7", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 7, "label": "คำตอบอ้างอิงจาก LLM ตัวเดียวกัน", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 8, "label": "entity recall +0.064 คำตอบเท่าเดิม", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 12, "label": "τ เลือกจากชุดประเมิน ส่วนต่างเล็ก", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 14, "label": "แลกความแม่นกับความครอบคลุม", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 15, "label": "ไม่ทดสอบราคา ไม่ใช้วันที่ข่าว", "concepts": ["look-ahead-bias"]}
+ ],
+ "edges": [
+  {"from": 14, "to": "han-2026-rag-vs-graphrag#2", "rel": "supports", "reason": "ทั้งสองพบว่า RAG แบบเวกเตอร์พอสำหรับคำถามขั้นเดียว/หุ้นตัวเดียว ส่วน graph ช่วยคำถามที่โยงหลาย entity"},
+  {"from": 5, "to": "guo-2025-lightrag#4", "rel": "supports", "reason": "ทั้งสองใช้ vector search หาจุดตั้งต้นแล้วขยายไปเพื่อนบ้านหนึ่งขั้น ไม่ใช้ community (LightRAG จับ keyword กับ entity · Bastakoti ใช้ chunk ข่าวเป็น seed)"},
+  {"from": 7, "to": "edge-2024-graphrag#7", "rel": "differs", "reason": "Edge ไม่มีคำตอบอ้างอิงและให้ LLM ตัดสินแบบตัวต่อตัว · Bastakoti มีคำตอบอ้างอิงแต่ LLM ตัวเดียวกับผู้ตอบเป็นผู้สร้าง"},
+  {"from": 15, "to": "H-004", "rel": "questions", "reason": "graph หุ้นจากข่าวไม่ได้ทดสอบกับราคาและไม่ใช้วันเผยแพร่ จึงยังไม่ใช่หลักฐานสำหรับการเลือกคู่"}
+ ]
+}

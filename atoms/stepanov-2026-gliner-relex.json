@@ -1,0 +1,18 @@
+{
+ "source": "stepanov-2026-gliner-relex",
+ "made_by": "claude-opus-5-5 · 2026-12-01",
+ "atoms": [
+  {"claim": 1, "label": "encoder เดียวดึง entity + ความสัมพันธ์", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 4, "label": "ฝึกด้วยเว็บที่ LLM ติดป้าย ไม่ระบุวันที่", "concepts": ["look-ahead-bias"]},
+  {"claim": 6, "label": "Micro-F1 เฉลี่ย 25.6% vs GPT-5-mini 22.1%", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 7, "label": "ตัวเลขคู่เทียบเนื้อความ ≠ ตาราง", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 9, "label": "เร็วกว่า GPT-5-mini ~70 เท่า", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 10, "label": "แม่นยำลดในข้อความ entity หนาแน่น", "concepts": ["retrieval-augmented-generation"]},
+  {"claim": 12, "label": "F1 ต่ำ ต้องวัดบนการเงินเอง", "concepts": ["retrieval-augmented-generation"]}
+ ],
+ "edges": [
+  {"from": 1, "to": "bastakoti-2026-graph-rag-sentiment#4", "rel": "explains", "reason": "Bastakoti ใช้ GLiNER ดึง entity แต่ไม่อธิบายว่าเส้นหุ้น–หุ้นสร้างอย่างไร · GLiNER-Relex ดึงชนิดความสัมพันธ์มาพร้อม entity ในโมเดลเดียว"},
+  {"from": 11, "to": "edge-2024-graphrag#3", "rel": "questions", "reason": "Edge ให้ LLM ดึง entity และความสัมพันธ์ · Stepanov เสนอโมเดล encoder เล็กเป็นตัวดึงแทน แต่ยังไม่ได้เทียบคุณภาพ GraphRAG ปลายทาง"},
+  {"from": 12, "to": "H-004", "rel": "questions", "reason": "ตัวเลือกดึงเส้นหุ้น–หุ้นด้วยโมเดลเล็ก แต่ F1 เฉลี่ย 25.6% บนข้อความทั่วไป ต้องวัดอัตราผิดบนเอกสารการเงินก่อน pre-register"}
+ ]
+}

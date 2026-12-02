@@ -40,6 +40,7 @@ spread ที่ใช้เทรด StatArb ต้อง stationary จึง�
 | [[qureshi-2024-graphical-matching]] | เพิ่ม | ใช้ ADF t-stat ของ residual เป็นคะแนนคู่ · ชี้ว่าการกรอง p-value บนคู่หลักแสนคู่ให้คู่ที่ผ่านโดยบังเอิญหลักพัน | p. 10, 13 |
 | [[rad-2016-pairs-trading]] | เพิ่ม | Engle–Granger OLS สองขั้นหลังเรียง SSD บนหุ้นสหรัฐ 1962–2014 ได้ Sharpe หลังต้นทุนเท่า Distance 1:1 (0.35) แต่เด่นช่วงวิกฤต | WP p. 10–11, 17, 27 |
 | [[ramos-requena-2020-pair-formation]] | เพิ่ม | ใช้ OLS log-price `p_A = b p_B` เป็นหนึ่งในการคำนวณ `b` เทียบกับ EW และวิธีอื่น · ช่วง 2007–2012 แพ้ EW ในตารางเลือกคู่ด้วย cointegration | p. 5, 14 Table A8 |
+| [[shcherbyna-2026-phantom-mean-reversion]] | เพิ่ม | แม้คู่ cointegrated จริง (AR(1) φ=0.95) การคิด P&L rolling OLS จาก Δspread ยังขยาย Sharpe จาก +7.57 เป็น +12.80 (41% เป็นกำไรหลอก) | WP p. 5 Table 2 |
 
 ## ข้อมูลที่ขัดกัน
 - จำเป็นต้องทดสอบ cointegration ก่อนเทรดคู่หรือไม่: Marupanthorn ให้ทดสอบ ([[marupanthorn-statistical-arbitrage-2025]] p. 16–18) · PopQuants ใช้เหตุผลทางเศรษฐกิจและ rolling z-score แทน ([[popquants-statistical-arbitrage-workshop-2026]] p. 18, 50–51) รายละเอียดใน [[statistical-arbitrage]]

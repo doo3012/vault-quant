@@ -1,0 +1,80 @@
+{
+ "source": "shcherbyna-2026-phantom-mean-reversion",
+ "made_by": "Gemini 4 Neon · 2026-12-02",
+ "atoms": [
+  {
+   "claim": 1,
+   "label": "พจน์หลอก = −q(Δβ·x + Δα) = q(s−ê)",
+   "concepts": [
+    "statistical-arbitrage",
+    "look-ahead-bias"
+   ]
+  },
+  {
+   "claim": 3,
+   "label": "เกิดแม้ไม่มี look-ahead หรือ overfit",
+   "concepts": [
+    "look-ahead-bias"
+   ]
+  },
+  {
+   "claim": 4,
+   "label": "Random walk 400 คู่: booked SR +4.4..+14.8",
+   "concepts": [
+    "statistical-arbitrage",
+    "look-ahead-bias"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "เกิดกับ EWMA และ Kalman ด้วย",
+   "concepts": [
+    "statistical-arbitrage",
+    "cointegration"
+   ]
+  },
+  {
+   "claim": 6,
+   "label": "คู่ cointegrated จริงก็พอง (+7.6→+12.8)",
+   "concepts": [
+    "cointegration",
+    "look-ahead-bias"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "กันได้ด้วย leg P&L + random-walk null",
+   "concepts": [
+    "look-ahead-bias",
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 12,
+   "label": "Kalman δ ใหญ่เกินทำให้ไม่เปิดเทรดเลย",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 1,
+   "to": "H-001",
+   "rel": "explains",
+   "reason": "ชี้ข้อผิดพลาดร้ายแรงของ rolling/Kalman β: ห้ามคิด P&L จาก Δspread ต้องคิดจากขาหุ้นจริงเท่านั้น"
+  },
+  {
+   "from": 8,
+   "to": "H-001",
+   "rel": "leads-to",
+   "reason": "เสนอสอง unit test ก่อนรัน experiment จริงของ H-001: leg P&L reconciliation และ random-walk null test"
+  },
+  {
+   "from": 5,
+   "to": "avellaneda-2010-statistical-arbitrage#8",
+   "rel": "updates",
+   "reason": "เสริมข้อควรระวังเรื่อง rolling β รายวัน: นอกจาก lag 1 วันแล้ว ต้องตรวจว่า P&L คิดจากขาหุ้นจริงและไม่รั่วจาก Δβ"
+  }
+ ]
+}

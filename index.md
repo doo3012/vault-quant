@@ -103,7 +103,7 @@ vault: **vault-quant** · 93 โน้ต
 
 ## hypotheses (11)
 
-- [[H-001]] — pairs trading ที่สร้าง spread ด้วย hedge ratio ที่ประมาณจากข้อมูล (Y − βX) ให้ผลสุทธิ out-of-sample ดีกว่า spread 1:1 หรือไม่ (status: idea · project: statarb-research)
+- [[H-001]] — pairs trading ที่สร้าง spread ด้วย hedge ratio ที่ประมาณจากข้อมูล (static / rolling return OLS คง gross exposure) ให้ผลสุทธิ out-of-sample ดีกว่า spread 1:1 หรือไม่ (preregistered 2026-12-02) (status: preregistered · project: statarb-research)
 - [[H-002]] — เลือกคู่หุ้นด้วย embedding จากการถือหุ้นร่วมใน 13F (Word2Vec หรือวิธีคล้ายกัน) ให้ pairs ที่ผลสุทธิ out-of-sample ดีกว่าคู่จาก baseline (รวม PCA แบบ RS-L-Min) หรือไม่ (status: idea · project: statarb-research)
 - [[H-003]] — เลือกคู่หุ้นด้วยคะแนน hybrid ที่รวม dense embedding กับคะแนน sparse แบบ BM25 บนข้อมูลการถือหุ้น 13F ให้ผลสุทธิ out-of-sample ดีกว่า baseline ของโปรโตคอล v1 หรือไม่ (status: idea · project: statarb-research)
 - [[H-004]] — เลือกคู่หุ้นจาก graph หุ้น–หุ้นที่สร้างจากข่าวและเอกสารบริษัทด้วยโมเดลเล็ก (เช่น GLiNER, FinBERT) ไม่ใช้ LLM ใหญ่ และกรองเอกสารตามวันเผยแพร่ ให้ผลสุทธิ out-of-sample ดีกว่า baseline ของโปรโตคอล v1 หรือไม่ · ขอบเขตกำหนด 2026-12-01 แยกจาก H-005 (graph 13F) (status: idea · project: statarb-research)

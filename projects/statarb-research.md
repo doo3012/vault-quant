@@ -5,7 +5,7 @@ status: active
 summary: "วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่สามวิธี (Word2Vec, hybrid dense+BM25, GraphRAG) บน 13F เทียบ baseline ภายใต้โปรโตคอลร่วม v1"
 code_repo: "https://github.com/doo3012/statistical-arbitrage"
 started: 2026-11-30
-model: "claude-opus-5-5"
+model: "claude-opus-5-5 · Gemini 4 Neon · Gemini 4 Carbon"
 tags: [project]
 created: 2026-11-30
 ---
@@ -31,10 +31,10 @@ created: 2026-11-30
 - 2026-12-01: หลัง ingest [[korniejczuk-2024-graph-clustering]] เพิ่ม [[H-009]] (idea) · ตัดสินให้รายงานกำไรกระจุกรายหุ้นในข้อ 9 และผูก universe ด้วยรหัสถาวรพร้อมตรวจความผิดปกติของราคาในข้อ 2–3 · ยังไม่มี experiment
 - 2026-12-01: หลัง ingest [[saric-2024-preference-graph]] เพิ่ม [[H-010]] และ [[H-011]] (idea) · ตัดสินให้รายงานผลเมื่อเทรดที่ราคาเปิดวัน t+1 เป็น robustness check ในข้อ 9 · ยังไม่มี experiment
 - 2026-12-01: หลัง ingest [[zhu-2026-graph-factor-statarb]] (ครบหมวด graph pair selection 6 ชิ้น) ตัดสินวิธีทดสอบนัยสำคัญในข้อ 9, บังคับ ablation แบบไม่มี graph ในข้อ 8 และขยายกติกา bi-temporal ในข้อ 2 · ยังไม่มี experiment
+- 2026-12-02: ingest paper ด้าน hedge ratio และ state-space เพิ่ม 5 ชิ้น · เขียนสคริปต์ `scripts/test_h001_hedge_ratio.py` (พร้อม unit test กัน phantom mean reversion) และ **pre-register [[H-001]]** เป็นข้อแรกของโปรเจกต์ · รอส่งออกข้อมูล S&P 500 point-in-time จาก pipeline uSMART ลง `data/usmart_sp500/` เพื่อรัน experiment แรก
 
 ## งานของโปรเจกต์นี้
 **idea**
-- [[H-001]] spread ที่ใช้ hedge ratio ดีกว่า spread 1:1 หรือไม่
 - [[H-002]] เลือกคู่ด้วย embedding ของการถือหุ้นร่วม (Word2Vec หรือวิธีคล้ายกัน) ดีกว่า baseline หรือไม่
 - [[H-003]] เลือกคู่ด้วย hybrid dense + sparse (BM25) บน 13F ดีกว่า baseline หรือไม่
 - [[H-004]] เลือกคู่จาก graph หุ้น–หุ้นที่สร้างจากข่าวและเอกสารบริษัทด้วยโมเดลเล็ก (ไม่ใช้ LLM ใหญ่) ดีกว่า baseline หรือไม่
@@ -47,7 +47,7 @@ created: 2026-11-30
 - [[H-011]] ถือสถานะจนสัญญาณกลับเครื่องหมาย ลด turnover โดยไม่เสียผลสุทธิหรือไม่ (กฎปิดสถานะ)
 
 **preregistered / testing / promoted / rejected**
-- (ยังไม่มี)
+- [[H-001]] (`preregistered` 2026-12-02 · `scripts/test_h001_hedge_ratio.py`) — เทียบ `static_ret_ols` และ `rolling_ret_ols_60d` (คง gross exposure + leg P&L) กับ baseline `ew_1to1` บนคู่ S&P 500 point-in-time ใน GICS sector เดียวกัน (IS `2010-01..2018-12`, OOS `2019-01..2025-12`) · รอข้อมูลจาก pipeline uSMART
 
 ## โปรโตคอลเลือกคู่ v1 (ร่าง ยังไม่ใช่ pre-registration)
 ร่าง 2026-12-01 · ใช้ร่วมกันโดย [[H-002]] (Word2Vec) · [[H-003]] (hybrid dense + BM25) · [[H-004]] (graph จากข่าว/เอกสาร โมเดลเล็ก) · [[H-005]] (graph 13F ไม่ใช้ LLM) · [[H-006]] (กฎปิดสถานะ ใช้ขั้น 2 และ 6) · [[H-007]] (ขั้นจับคู่ ใช้ขั้น 5) · [[H-008]] (เทรดเป็นกลุ่ม ใช้ขั้น 2, 7–10 แต่เขียนขั้น 6 เอง) · [[H-009]] (เพิ่มขั้นกรองสัญญาณหลังข้อ 6) · [[H-010]] (เปลี่ยนการแปลงสัญญาณเป็นพอร์ตในข้อ 6) · [[H-011]] (เปลี่ยนกฎปิดในข้อ 6)
@@ -195,6 +195,7 @@ created: 2026-11-30
 | 2026-12-01 | โปรโตคอล v1 ข้อ 9: ทดสอบผลต่าง Sharpe ด้วย HAC delta method และ circular block bootstrap | เป็นวิธีที่ [[zhu-2026-graph-factor-statarb]] ใช้แยกผลของ graph (WP p. 15) · ปิดรายการที่ยังเปิดในข้อ 12 · ใช้วิธีเดียวทุก hypothesis | บทสนทนากับผู้ใช้ |
 | 2026-12-01 | โปรโตคอล v1 ข้อ 8: บังคับ ablation แบบไม่มี graph สำหรับ [[H-004]], [[H-005]], [[H-008]] | แยกผลของ graph ออกจากผลของส่วนอื่นของวิธี ([[zhu-2026-graph-factor-statarb]] WP p. 13) · v1 ยังไม่มี experiment จึงแก้ได้ | บทสนทนากับผู้ใช้ |
 | 2026-12-01 | โปรโตคอล v1 ข้อ 2: ข้อมูลรายงวดทุกชนิดใช้ตามวันเผยแพร่แบบ bi-temporal | ขยายกติกาของ 13F ให้ครอบคลุมข้อมูลที่อาจเพิ่มภายหลัง · กันปัญหาแบบ macro "ณ วันเดียวกัน" ใน [[zhu-2026-graph-factor-statarb]] (WP p. 10–12) | บทสนทนากับผู้ใช้ |
+| 2026-12-02 | Pre-register [[H-001]] แยกจาก 13F โดยใช้คู่ SSD ต่ำสุด 20 คู่ใน GICS sector เดียวกันบน S&P 500 point-in-time เทียบ `static_ret_ols` และ `rolling_ret_ols_60d` กับ `ew_1to1` (IS 2010–2018, OOS 2019–2025, ต้นทุน 5 bps + short borrow 50 bps/ปี) | แยกคำถาม hedge ratio ออกจาก 13F เด็ดขาด · คง gross exposure ตาม [[ramos-requena-2020-pair-formation]] (p. 5) · บังคับ leg P&L + random-walk null test ตาม [[shcherbyna-2026-phantom-mean-reversion]] (WP p. 2, 6) · ใช้ return OLS เลี่ยง spurious regression หลังเห็น OLS ระดับราคาไม่ชนะ 1:1 ใน [[rad-2016-pairs-trading]] และ [[clegg-2018-partial-cointegration]] | บทสนทนากับผู้ใช้ |
 
 ## คำถามที่ยังเปิด
 - สคริปต์ทดสอบของ hypothesis ต้องอยู่ใน `scripts/test_*.py` ของ vault

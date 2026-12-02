@@ -43,6 +43,7 @@ spread ที่ใช้เทรด StatArb ต้อง stationary จึง�
 | [[ramos-requena-2020-pair-formation]] | เพิ่ม | ใช้ OLS log-price `p_A = b p_B` เป็นหนึ่งในการคำนวณ `b` เทียบกับ EW และวิธีอื่น · ช่วง 2007–2012 แพ้ EW ในตารางเลือกคู่ด้วย cointegration | p. 5, 14 Table A8 |
 | [[shcherbyna-2026-phantom-mean-reversion]] | เพิ่ม | แม้คู่ cointegrated จริง (AR(1) φ=0.95) การคิด P&L rolling OLS จาก Δspread ยังขยาย Sharpe จาก +7.57 เป็น +12.80 (41% เป็นกำไรหลอก) | WP p. 5 Table 2 |
 | [[clegg-2018-partial-cointegration]] | เพิ่ม | เสนอ Partial Cointegration (M_t + R_t) และ LRT · ยืนยันว่า OLS CI (CI1/CI2) ไม่ชนะ 1:1 บน S&P 500 1990–2015 | WP p. 5, 10–11, 25–26 |
+| [[triantafyllopoulos-2011-dynamic-spreads]] | เพิ่ม | เสนอ Flexible Least Squares (FLS) ประมาณ β_t แบบ recursive เชื่อมกับ Kalman filter และเทียบการเฝ้าระวัง |B_t| < 1 กับ ADF/PP/PO บน XOM–LUV และ GLD–GDX | WP p. 19–23 |
 
 ## ข้อมูลที่ขัดกัน
 - จำเป็นต้องทดสอบ cointegration ก่อนเทรดคู่หรือไม่: Marupanthorn ให้ทดสอบ ([[marupanthorn-statistical-arbitrage-2025]] p. 16–18) · PopQuants ใช้เหตุผลทางเศรษฐกิจและ rolling z-score แทน ([[popquants-statistical-arbitrage-workshop-2026]] p. 18, 50–51) รายละเอียดใน [[statistical-arbitrage]]

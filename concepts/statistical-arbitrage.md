@@ -79,6 +79,7 @@ created: 2026-11-30
 | [[ramos-requena-2020-pair-formation]] | เพิ่ม | สูตรน้ำหนัก 1/(b+1) และ b/(b+1) เทียบ 6 วิธีหา b บนชุดคู่เดียวกัน · 1999–2003 ชนะ EW แต่ 2007–2012 EW สูสี/ชนะ · มี survivorship bias และไม่บอกต้นทุน | p. 5, 8–10, 14 |
 | [[shcherbyna-2026-phantom-mean-reversion]] | เพิ่ม | พิสูจน์ phantom P&L = −q(Δβx + Δα) เมื่อคิดกำไร rolling/Kalman β จาก Δspread · เสก Sharpe +4.4..+14.8 บน random walk · เสนอ leg accounting + null test | WP p. 1–6 |
 | [[clegg-2018-partial-cointegration]] | เพิ่ม | PCI แยก spread เป็น AR(1) M_t + random walk R_t (β คงที่) · S&P 500 1990–2015 ได้ Sharpe 1.11 ชนะ GGR/CI ที่ติดลบ แต่ปี 2010–2015 ติดลบหมด (−2.76%/ปี) | WP p. 5, 18, 25–29 |
+| [[triantafyllopoulos-2011-dynamic-spreads]] | เพิ่ม | Bayesian TVAR(1) ออนไลน์ติดตาม |B_t| < 1 พร้อม FLS สำหรับปรับ β_t แบบ recursive · ไม่มี backtest | WP p. 4, 9, 13, 19–20 |
 
 ## ข้อมูลที่ขัดกัน
 | เรื่อง | ฝั่งที่ 1 | ฝั่งที่ 2 |

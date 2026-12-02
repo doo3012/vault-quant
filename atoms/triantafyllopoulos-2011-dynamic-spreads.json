@@ -1,0 +1,72 @@
+{
+ "source": "triantafyllopoulos-2011-dynamic-spreads",
+ "made_by": "Gemini 4 Neon · 2026-12-02",
+ "atoms": [
+  {
+   "claim": 2,
+   "label": "Bayesian TVAR(1) + Student-t posterior",
+   "concepts": [
+    "mean-reversion",
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 3,
+   "label": "ติดตาม |B_t| < 1 ออนไลน์เช็ก mean reversion",
+   "concepts": [
+    "mean-reversion",
+    "cointegration"
+   ]
+  },
+  {
+   "claim": 4,
+   "label": "Component discounting (δ_1, δ_2) ไม่ใช้ EM",
+   "concepts": [
+    "mean-reversion"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "FLS ประมาณ β_t แบบ recursive ปรับด้วย μ",
+   "concepts": [
+    "cointegration",
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 9,
+   "label": "ไม่มี backtest เทรดเลย มีแค่ 2 ตัวอย่าง",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 12,
+   "label": "ใช้ FLS และ |B_t| monitor กับ H-001 ได้",
+   "concepts": [
+    "statistical-arbitrage",
+    "mean-reversion"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 5,
+   "to": "clegg-2018-partial-cointegration#2",
+   "rel": "differs",
+   "reason": "FLS ปรับ β_t ตามเวลา (เชื่อมกับ Kalman) ส่วน PCI ของ Clegg & Krauss คง β ตลอดงวดและใช้ Kalman แยก M_t+R_t"
+  },
+  {
+   "from": 5,
+   "to": "shcherbyna-2026-phantom-mean-reversion#1",
+   "rel": "questions",
+   "reason": "FLS ปรับ β_t ทุกก้าว จึงต้องคิด P&L จากขาหุ้นจริงเท่านั้นเพื่อกัน phantom mean reversion"
+  },
+  {
+   "from": 9,
+   "to": "H-001",
+   "rel": "questions",
+   "reason": "paper ไม่มีผล backtest จึงไม่ใช่หลักฐานว่า dynamic β ชนะ 1:1 ให้ได้เฉพาะสูตร FLS และตัวเฝ้าดู |B_t|"
+  }
+ ]
+}

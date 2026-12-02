@@ -30,6 +30,7 @@ process ที่มีแนวโน้มกลับสู่ค่าเฉ
 - s-score = (X − m)/σ_eq โดย σ_eq = σ/√(2κ) เป็นระยะจากค่าเฉลี่ยในหน่วย SD ที่สมดุล ใช้เปิด ±1.25 ปิด 0.75 / −0.50 ([[avellaneda-2010-statistical-arbitrage]] p. 19–20)
 - อีกตัววัดความกลับสู่ค่าเฉลี่ยคือ **Hurst exponent (H)** (H < 0.5 = anti-persistent / กลับทิศ, H = 0.5 = Brownian motion, H > 0.5 = persistent) ประมาณด้วย Generalized Hurst Exponent (GHE) · [[ramos-requena-2020-pair-formation]] เสนอเลือก `b` ที่ทำให้ H(p_A − b p_B) ต่ำที่สุดโดยไม่ต้องบังคับว่า spread ต้อง stationary แท้ (p. 4–5)
 - **สัดส่วนความแปรปรวนจาก mean reversion (`R^2_{MR}`):** ในโมเดล Partial Cointegration (`W_t = M_t + R_t`) วัดด้วย `R^2_{MR} = 2σ_M^2 / [2σ_M^2 + (1+ρ)σ_R^2]` · การจำลองพบว่าทั้ง CI และ PCI ไม่ทำกำไรเมื่อ `R^2_{MR} < 0.5` และ PCI ชนะ CI ชัดเมื่อ `R^2_{MR} > 0.5` และ `ρ < 0.9` ([[clegg-2018-partial-cointegration]] WP p. 5, 20)
+- **การติดตาม mean reversion แบบออนไลน์ (Bayesian TVAR(1)):** [[triantafyllopoulos-2011-dynamic-spreads]] ให้ `y_t = A_t + B_t y_{t−1} + ε_t` ปรับตามเวลาด้วย component discount factors `(δ_1, δ_2)` ให้ posterior แบบ Student-t และพิสูจน์ว่า spread ยังกลับสู่ค่าเฉลี่ยเมื่อ `|B_t| < 1` (Theorem 1) จึงใช้เฝ้าจับการเปลี่ยนระบอบ/stop-loss แบบเรียลไทม์ได้ (WP p. 8–14, 19)
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
@@ -39,6 +40,7 @@ process ที่มีแนวโน้มกลับสู่ค่าเฉ
 | [[avellaneda-2010-statistical-arbitrage]] | เพิ่ม | OU บน residual หลังหัก factor · τ = 1/κ · κ filter · s-score และกฎเทรด | p. 16–20 |
 | [[ramos-requena-2020-pair-formation]] | เพิ่ม | ใช้ Hurst exponent (GHE) วัดความ anti-persistent และหา hedge ratio `b` ที่ทำให้ H ต่ำสุด | p. 4–5 |
 | [[clegg-2018-partial-cointegration]] | เพิ่ม | แยก spread เป็น AR(1) M_t + random walk R_t · นิยาม R^2_MR · พบว่าต้องมี R^2_MR > 0.5 จึงเทรดทำกำไรได้ในจำลอง | WP p. 5, 18, 20 |
+| [[triantafyllopoulos-2011-dynamic-spreads]] | เพิ่ม | Bayesian TVAR(1) ออนไลน์ด้วย discount factors · เงื่อนไข |B_t| < 1 พร้อม credible band สำหรับตรวจจับการสูญเสีย mean reversion | WP p. 8–16, 21–23 |
 
 ## ข้อมูลที่ขัดกัน
 - ภายในเอกสารเดียว: p. 13 เขียน error แบบ mean-reverting เป็น ϵ_t = θ(µ − ϵ_{t−1}) + η_t ไม่ใช่รูป Δϵ_t แบบ p. 21

@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 89 โน้ต
+vault: **vault-quant** · 91 โน้ต
 
 ## sources (4)
 
@@ -23,13 +23,14 @@ vault: **vault-quant** · 89 โน้ต
 - [[retrieval-augmented-generation]] — ให้ LLM ตอบคำถามจากเอกสารภายนอกโดยดึงข้อความที่เกี่ยวข้องมาใส่ context · vector RAG ดีกับคำถามขั้นเดียวเชิงรายละเอียด · GraphRAG ดีกับคำถามหลายขั้นหรือระดับทั้งคลังแต่แพงกว่า · ไม่มีฝ่ายชนะตลอด และการให้ LLM ตัดสินมี position bias
 - [[statistical-arbitrage]] — StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน
 
-## articles (34)
+## articles (35)
 
 - [[araci-2019-finbert-explained]] — บทความอ่านเข้าใจ: วิทยานิพนธ์ปริญญาโทที่ฝึก BERT ต่อบนข่าว Reuters 2008–2010 แล้วจำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง ได้ accuracy 0.86 แต่ BERT ธรรมดาได้แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด ซึ่งดีต่อการกัน look-ahead · แต่วัดผลต่อบริษัทเดียวในประโยคเดียว ไม่ใช่ความสัมพันธ์ระหว่างหุ้น (status: draft)
 - [[avellaneda-2010-statistical-arbitrage-explained]] — บทความอ่านเข้าใจ: แยกผลตอบแทนหุ้นเป็นส่วนของ factor (ETF หรือ PCA) กับ residual แล้วเทรด residual แบบ OU ด้วย s-score · ผลลดลงหลัง 2002 · ใช้เป็นแบบของ H-001 ได้ แต่ไม่ได้ตอบว่า β ดีกว่า 1:1 (status: draft)
 - [[barry-2025-graphrag-finance-explained]] — บทความอ่านเข้าใจ: ทีม BNP Paribas แปลง chunk ของ filing เป็น fact สั้นๆ ด้วย LLM แล้วพบว่า faithfulness สูงขึ้นและใช้ token น้อยลง · แต่ตัววัดดูแค่ความสอดคล้องกับ context ตัวเลขหลักใน abstract ตรวจกับตารางไม่ได้ และ schema ของ graph สร้างจากคำถามทดสอบ · บทเรียนสำหรับ H-004 คือเรื่องการออกแบบการทดลองมากกว่าวิธี (status: draft)
 - [[bastakoti-2026-graph-rag-sentiment-explained]] — บทความอ่านเข้าใจ: Graph-RAG สองขั้นที่ขยายการค้นจากหุ้นตัวหนึ่งไปหุ้นเพื่อนบ้านตามเส้น sentiment จากข่าว · ได้ entity ครบขึ้นแต่คุณภาพคำตอบเท่าเดิม · การประเมินพึ่งคำตอบจาก LLM ตัวเดียวกัน · ไม่มีการทดสอบกับราคา จึงยังไม่ใช่หลักฐานสำหรับการเลือกคู่หุ้น (status: draft)
 - [[chen-2024-m3-embedding-explained]] — บทความอ่านเข้าใจ: โมเดลที่ให้คะแนนการค้นสามแบบจากการ encode ครั้งเดียว ผลที่ sparse ชนะ dense บนเอกสารยาว hybrid ที่ดีที่สุด และเหตุที่น้ำหนัก hybrid ต้องกำหนดล่วงหน้าถ้าจะใช้กับการเลือกคู่หุ้น (status: draft)
+- [[clegg-2018-partial-cointegration-explained]] — บทความอ่านเข้าใจ: PCI คง β ตลอดงวดแต่ใช้ Kalman filter แยก spread เป็นส่วนกลับสู่ค่าเฉลี่ย M_t กับส่วน random walk R_t · บน S&P 500 ปี 1990–2015 ได้ 12.34%/ปี (Sharpe 1.11) ชนะทั้ง 1:1 และ OLS cointegration ที่ Sharpe ติดลบ · แต่เมื่อแยกช่วงเวลา กำไรกระจุกก่อน 2001 และวิกฤต 2008–2009 ส่วนปี 2010–2015 PCI ติดลบ −2.76%/ปี (status: draft)
 - [[edge-2024-graphrag-explained]] — บทความอ่านเข้าใจ: vector RAG กับ GraphRAG ต่างกันตรงไหน GraphRAG สร้าง graph และ community อย่างไร ผลที่ LLM ตัดสินว่าดีกว่า และเหตุที่นำมาใช้กับการเลือกคู่หุ้นตรงๆ ไม่ได้ (status: draft)
 - [[gabaix-2025-asset-embeddings-explained]] — บทความอ่านเข้าใจ: ทำไม holdings จึงเป็นข้อมูลที่ดีสำหรับแทนบริษัท วิธีประมาณ embedding สามแบบ ผลบน benchmark สามตัว และทำไมผลนี้ยังไม่ใช่หลักฐานว่าเลือกคู่ pairs trading ได้ดี (status: draft)
 - [[graph-pair-selection-summary]] — คำตอบ ask-wiki: paper ที่ใช้ graph กับ stat arb 6 ชิ้นใช้ graph ต่างกัน (matching, clustering, คะแนนรายหุ้น, เส้นทางอ้อม, สร้าง residual) · ข้อเท็จจริงร่วมคือหุ้นซ้ำหลายคู่เพิ่มความเสี่ยง, industry ได้ผลใกล้ clustering และต้นทุนตัดสินผล · ไม่มีชิ้นไหนพิสูจน์ได้สะอาดว่า graph ทำกำไรหลังต้นทุนนอกตัวอย่าง และไม่มีชิ้นไหนใช้ graph จาก 13F (status: draft · project: statarb-research)
@@ -64,13 +65,14 @@ vault: **vault-quant** · 89 โน้ต
 
 - [[statarb-research]] — วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่สามวิธี (Word2Vec, hybrid dense+BM25, GraphRAG) บน 13F เทียบ baseline ภายใต้โปรโตคอลร่วม v1 (status: active)
 
-## papers (30)
+## papers (31)
 
 - [[araci-2019-finbert]] — FinBERT = BERT-base ที่ฝึกต่อบนข่าว Reuters ช่วง 2008–2010 แล้ว fine-tune จำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง · Financial PhraseBank accuracy 0.86 F1 0.84 (0.97/0.95 บนประโยคที่ผู้ติดป้ายเห็นตรงกันหมด) · แต่ BERT ที่ไม่ฝึกต่อได้ 0.85/0.84 แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด · ไม่ได้ทดสอบกับราคา (status: ingested)
 - [[avellaneda-2010-statistical-arbitrage]] — generalized pairs trading ในหุ้นสหรัฐ: hedge แต่ละหุ้นด้วย β จาก regression บน sector ETF หรือ PCA factors แล้วเทรด residual แบบ OU ด้วย s-score · หลังต้นทุน PCA Sharpe 1.44 (1997–2007) แต่เหลือ 0.9 ช่วง 2003–2007 · ไม่ได้เทียบ β hedge กับ spread 1:1 (status: ingested)
 - [[barry-2025-graphrag-finance]] — BNP Paribas, Lingua Custodia และ Neo4j ทดสอบ RAG แบบ graph บน FinanceBench (150 คำถาม): แปลง chunk เป็น fact ด้วย LLM ทำให้ faithfulness สูงขึ้น 0.016–0.093 และใช้ token น้อยลงมาก · แต่วัดแค่ความสอดคล้องกับ context ไม่ได้วัดความถูกต้องของคำตอบ · ตัวเลข '6%' และ '734 เท่า' ใน abstract ตรวจกับตารางไม่ได้ตรงๆ (status: ingested)
 - [[bastakoti-2026-graph-rag-sentiment]] — Graph-RAG สองขั้นบนข่าวหุ้นเทคโนโลยี 10 ตัว (graph 59 entity เส้น INFLUENCES ถ่วงด้วย FinBERT) เทียบ vector RAG: entity recall ดีขึ้น 0.064 (p < 0.001) คุณภาพคำตอบเท่าเดิม · คำตอบอ้างอิงสร้างด้วย LLM ตัวเดียวกับผู้ตอบ ไม่มีราคาหรือผลตอบแทน และไม่ได้อธิบายว่าเส้นระหว่างหุ้นสร้างอย่างไร (status: ingested)
 - [[chen-2024-m3-embedding]] — โมเดลเดียวที่ให้ทั้ง dense, sparse และ multi-vector retrieval แล้วรวมคะแนนแบบถ่วงน้ำหนัก · บนเอกสารยาว sparse ชนะ dense ราว 10 คะแนน และ hybrid ดีที่สุด · น้ำหนัก hybrid เปลี่ยนตามงานโดยไม่บอกวิธีเลือก (status: ingested)
+- [[clegg-2018-partial-cointegration]] — เสนอ Partial Cointegration (PCI) แยก spread X_2 − βX_1 เป็นส่วนกลับสู่ค่าเฉลี่ย M_t (AR1) + random walk R_t ด้วย state-space/Kalman filter (โดย β คงที่ตลอดงวด) · บน S&P 500 point-in-time 1990–2015 หลังต้นทุน 5 bps PCI ได้ 12.34%/ปี (Sharpe 1.11) ชนะ GGR 1:1 (−0.55) และ OLS CI (−0.24/−0.37) ขาด · แต่กำไรกระจุกช่วง 1990–2001 และวิกฤต 2008–2009 ส่วนปี 2010–2015 ทุกวิธีรวม PCI ติดลบ (−2.76%/ปี, Sharpe −0.57) (status: ingested)
 - [[edge-2024-graphrag]] — GraphRAG ใช้ LLM สร้าง knowledge graph จากเอกสาร แบ่ง community ด้วย Leiden แล้วสรุปเป็นชั้นเพื่อตอบคำถามระดับทั้งคลังข้อความ · ชนะ vector RAG ด้าน comprehensiveness 72–83% · ใช้ LLM ทุกขั้นรวมถึงการตัดสินผล ไม่มีคำตอบอ้างอิง (status: ingested)
 - [[gabaix-2025-asset-embeddings]] — เสนอ asset embeddings จาก holdings ของกองทุน (PCA/recommender, Word2Vec, BERT) · อธิบาย relative valuation ได้ดีกว่า firm characteristics มาก แต่ comovement ต้องใช้มิติสูงจึงชนะ FF5+momentum · ไม่มีการทดสอบกลยุทธ์เทรดหรือ expected returns (status: ingested)
 - [[guo-2025-lightrag]] — LightRAG สร้าง knowledge graph ด้วย LLM แบบไม่มี community แล้วค้นด้วย keyword สองระดับผ่าน vector DB · ชนะ RAG แบบ chunk 54–88% แต่ชนะ GraphRAG แค่ราว 50–55% ยกเว้นด้าน diversity · ถูกกว่า GraphRAG มากตอนค้นและตอนเพิ่มข้อมูล · ประเมินด้วย LLM ตัดสินไม่มีคำตอบอ้างอิง (status: ingested)

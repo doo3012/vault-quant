@@ -1,0 +1,93 @@
+{
+ "source": "clegg-2018-partial-cointegration",
+ "made_by": "Gemini 4 Neon · 2026-12-02",
+ "atoms": [
+  {
+   "claim": 1,
+   "label": "PCI: spread = AR(1) M_t + RW R_t",
+   "concepts": [
+    "cointegration",
+    "mean-reversion"
+   ]
+  },
+  {
+   "claim": 2,
+   "label": "β คงที่ · Kalman กรอง M_t · ใช้ข้อมูล 4 ปี",
+   "concepts": [
+    "cointegration",
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "PCI เทรดบรรจบยังขาดทุนได้ถ้า R_t สวน",
+   "concepts": [
+    "statistical-arbitrage",
+    "mean-reversion"
+   ]
+  },
+  {
+   "claim": 7,
+   "label": "1990-2015: PCI SR 1.11 vs GGR/CI ลบ",
+   "concepts": [
+    "statistical-arbitrage",
+    "cointegration"
+   ]
+  },
+  {
+   "claim": 9,
+   "label": "PCI alpha เหลือ 0.44%/ด. + reversal บวก",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "2010-2015 ทุกวิธีติดลบ (PCI −2.76%/ปี)",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 13,
+   "label": "OLS β ไม่ชนะ 1:1 · แยก R_t ต่างหากที่ช่วย",
+   "concepts": [
+    "statistical-arbitrage",
+    "cointegration"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "ไม่ระบุ lag 1 วันชัด + reversal สูง",
+   "concepts": [
+    "look-ahead-bias"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 7,
+   "to": "rad-2016-pairs-trading#6",
+   "rel": "supports",
+   "reason": "ยืนยันว่า classical OLS cointegration (CI1/CI2: 0.10–0.15%/ด.) ไม่ชนะ Distance 1:1 (GGR: 0.10%/ด.) บนหุ้นใหญ่ S&P 500"
+  },
+  {
+   "from": 10,
+   "to": "rad-2016-pairs-trading#12",
+   "rel": "supports",
+   "reason": "ยืนยันการหดตัวของกำไรยุคหลัง: ช่วง 2010–2015 ทั้ง GGR, CI1, CI2 และ PCI ขาดทุนหลังต้นทุนทั้งหมด"
+  },
+  {
+   "from": 13,
+   "to": "H-001",
+   "rel": "questions",
+   "reason": "OLS β คงที่ไม่ชนะ 1:1 ใน S&P 500 1990–2015 และแม้ PCI ที่แยก permanent shock ก็ติดลบช่วง 2010–2015"
+  },
+  {
+   "from": 14,
+   "to": "avellaneda-2010-statistical-arbitrage#8",
+   "rel": "supports",
+   "reason": "ทั้งสองงานไม่ชัดเจนเรื่อง lag 1 วันและเทรดสัญญาณสิ้นวัน ซึ่งอาจรับผล short-term reversal/bid-ask bounce"
+  }
+ ]
+}

@@ -30,6 +30,7 @@ spread ที่ใช้เทรด StatArb ต้อง stationary จึง�
 - ADF t-statistic ใช้เป็นคะแนนคู่ได้โดยตรง: [[qureshi-2024-graphical-matching]] regress log ราคาคู่ ทดสอบ ADF แบบ lag เดียวบน residual แล้วใช้ค่าลบของ t เป็นน้ำหนักเส้นใน graph สำหรับเลือกคู่ (p. 13) ดู [[pair-selection]]
 - การกรองคู่จำนวนมากด้วย p-value สร้าง false positive จำนวนมาก: S&P 500 มีราว 125,000 คู่ ถ้าไม่มีคู่ใด cointegrated เลย เกณฑ์ p < 0.01 ที่ไม่แก้ multiple testing ยังให้คู่ผ่านราว 1,250 คู่ ([[qureshi-2024-graphical-matching]] p. 10)
 - การทดสอบ cointegration แบบ Engle–Granger สองขั้น (เรียง SSD ก่อนแล้วคัดจนได้ 20 คู่ที่ cointegrated) บนหุ้นสหรัฐ 1962–2014 ได้ผลตอบแทนหลังต้นทุนสูสีกับ Distance 1:1 ที่ไม่ทดสอบ cointegration (33 เทียบ 38 bps/เดือน, monthly Sharpe 0.3497 เทียบ 0.3498) แต่ทำ Sortino ดีกว่าในช่วงตลาดวิกฤต (0.84 เทียบ 0.64) ([[rad-2016-pairs-trading]] WP p. 11, 17, 27)
+- **Partial Cointegration (PCI):** ผ่อนคลายสมมติฐาน cointegration ให้ residual `W_t = M_t + R_t` มีทั้งส่วน AR(1) และ random walk แทนที่จะบังคับว่าทุก shock ต้องชั่วคราว · ทดสอบด้วย Likelihood Ratio Test (LRT) แทน ADF/Johansen แต่ต้องใช้ข้อมูลยาว ~1,000 วัน (48 เดือน) จึงมี power 50–87% ([[clegg-2018-partial-cointegration]] WP p. 3, 5, 10–11, 13)
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
@@ -41,6 +42,7 @@ spread ที่ใช้เทรด StatArb ต้อง stationary จึง�
 | [[rad-2016-pairs-trading]] | เพิ่ม | Engle–Granger OLS สองขั้นหลังเรียง SSD บนหุ้นสหรัฐ 1962–2014 ได้ Sharpe หลังต้นทุนเท่า Distance 1:1 (0.35) แต่เด่นช่วงวิกฤต | WP p. 10–11, 17, 27 |
 | [[ramos-requena-2020-pair-formation]] | เพิ่ม | ใช้ OLS log-price `p_A = b p_B` เป็นหนึ่งในการคำนวณ `b` เทียบกับ EW และวิธีอื่น · ช่วง 2007–2012 แพ้ EW ในตารางเลือกคู่ด้วย cointegration | p. 5, 14 Table A8 |
 | [[shcherbyna-2026-phantom-mean-reversion]] | เพิ่ม | แม้คู่ cointegrated จริง (AR(1) φ=0.95) การคิด P&L rolling OLS จาก Δspread ยังขยาย Sharpe จาก +7.57 เป็น +12.80 (41% เป็นกำไรหลอก) | WP p. 5 Table 2 |
+| [[clegg-2018-partial-cointegration]] | เพิ่ม | เสนอ Partial Cointegration (M_t + R_t) และ LRT · ยืนยันว่า OLS CI (CI1/CI2) ไม่ชนะ 1:1 บน S&P 500 1990–2015 | WP p. 5, 10–11, 25–26 |
 
 ## ข้อมูลที่ขัดกัน
 - จำเป็นต้องทดสอบ cointegration ก่อนเทรดคู่หรือไม่: Marupanthorn ให้ทดสอบ ([[marupanthorn-statistical-arbitrage-2025]] p. 16–18) · PopQuants ใช้เหตุผลทางเศรษฐกิจและ rolling z-score แทน ([[popquants-statistical-arbitrage-workshop-2026]] p. 18, 50–51) รายละเอียดใน [[statistical-arbitrage]]

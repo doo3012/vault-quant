@@ -79,6 +79,7 @@ backtest ใช้ข้อมูลที่ ณ เวลาตัดสิน
 | [[korniejczuk-2024-graph-clustering]] | เพิ่ม | ใช้รายชื่อ S&P 500 ในอดีต (point-in-time universe) แต่ใช้ช่วง out-of-sample ซ้ำในการเลือกค่า และราคาจาก Yahoo ที่ ticker อาจเปลี่ยนเจ้าของ | p. 5, 7–8, 20–30 |
 | [[ramos-requena-2020-pair-formation]] | เพิ่ม | ตัวอย่าง survivorship bias (ใช้รายชื่อ Nasdaq 100 Tech ปัจจุบันย้อนไป 1999–2003) และเลือกเฉพาะสองช่วงวิกฤตที่รู้ผลล่วงหน้า | p. 5, 10 Table A1 |
 | [[shcherbyna-2026-phantom-mean-reversion]] | เพิ่ม | แยก accounting bug ของ rolling/Kalman hedge (`Δspread` แทนขาหุ้นจริง) ออกจาก look-ahead bias · เกิดแม้ causal ล้วนๆ และลอดด่าน DSR/bootstrap · กันด้วย leg P&L + random-walk null test | WP p. 1–6 |
+| [[clegg-2018-partial-cointegration]] | เพิ่ม | ใช้ S&P 500 point-in-time พร้อม delisting return แต่ไม่ระบุ lag 1 วันชัดเจนหลังประมาณ M_t ณ สิ้นวัน และมี loading ด้าน short-term reversal สูง | WP p. 11–12, 17–18, 27 |
 
 ## ข้อมูลที่ขัดกัน
 (ยังไม่มี)

@@ -1,0 +1,83 @@
+{
+ "source": "ramos-requena-2020-pair-formation",
+ "made_by": "Gemini 4 Neon · 2026-12-02",
+ "atoms": [
+  {
+   "claim": 1,
+   "label": "สูตรน้ำหนัก 1/(b+1) และ b/(b+1)",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 2,
+   "label": "เทียบ 6 วิธีหา b รวม return OLS/Hurst",
+   "concepts": [
+    "cointegration",
+    "mean-reversion"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "24 กรณี: Corr ชนะ EW 67%, Coint 58%",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 6,
+   "label": "1999-2003: วิธีหา b ชนะ EW 75–83%",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 7,
+   "label": "2007-2012: EW สูสีหรือชนะ Coint b",
+   "concepts": [
+    "statistical-arbitrage",
+    "cointegration"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "Survivorship bias ชัดและไม่บอกต้นทุน",
+   "concepts": [
+    "look-ahead-bias"
+   ]
+  },
+  {
+   "claim": 12,
+   "label": "สูตร gross-neutral ใช้กับ H-001 ได้",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 1,
+   "to": "rad-2016-pairs-trading#3",
+   "rel": "updates",
+   "reason": "ปรับขนาดสองขาเป็น 1/(b+1) และ b/(b+1) ให้ gross exposure คงที่ แทนการเปิด $1:β$ แล้วหาร $1 ใน Rad et al."
+  },
+  {
+   "from": 6,
+   "to": "H-001",
+   "rel": "supports",
+   "reason": "ช่วง 1999–2003 บนชุดคู่เดียวกัน วิธีประมาณ b (Cointegration, Correlation, Distance, Hurst) ชนะ EW 75–83%"
+  },
+  {
+   "from": 7,
+   "to": "H-001",
+   "rel": "questions",
+   "reason": "ช่วง 2007–2012 EW กลับมาสูสีหรือชนะ (Table A8 EW ชนะ Cointegration b ทุกขนาดพอร์ต)"
+  },
+  {
+   "from": 10,
+   "to": "korniejczuk-2024-graph-clustering#15",
+   "rel": "supports",
+   "reason": "เป็นอีกตัวอย่างที่ universe ไม่เป็น point-in-time (มีหุ้น IPO ทีหลังอย่าง FB, GOOGL ในช่วงทดสอบ 1999–2003)"
+  }
+ ]
+}

@@ -3,7 +3,7 @@ type: concept
 title: "Look-ahead bias ใน backtest"
 summary: "การใช้ข้อมูลที่ยังไม่มีให้ใช้ ณ เวลาตัดสินใจ ทำให้ backtest ดีเกินจริง · กันได้ด้วยการเลื่อน position หนึ่งงวดและใช้วันที่ข้อมูลเผยแพร่จริง (เช่น 13F ยื่นภายใน 45 วัน)"
 aliases: ["look-ahead", "lookahead bias", "point-in-time", "data leakage"]
-model: "claude-opus-5-5"
+model: "claude-opus-5-5 · Gemini 4 Neon"
 tags: [concept]
 created: 2026-11-30
 ---
@@ -54,6 +54,7 @@ backtest ใช้ข้อมูลที่ ณ เวลาตัดสิน
 
 - universe point-in-time ที่ครบกว่า: [[zhu-2026-graph-factor-statarb]] ใช้ตาราง membership ของ S&P 500 ใน CRSP ผูกด้วย PERMNO และรวม delisting return ของวันสุดท้าย (WP p. 10) ซึ่งกันทั้ง survivorship และปัญหา ticker เปลี่ยนเจ้าของที่พบใน [[korniejczuk-2024-graph-clustering]]
   · แต่ข้อมูล macro รายเดือนจาก FRED-MD ถูกใช้เป็นค่า "ณ วันเดียวกัน" โดย paper ไม่บอกว่าเลื่อนตามวันเผยแพร่หรือใช้ข้อมูลรุ่นไหน (WP p. 10–12) · ข้อมูลที่เผยแพร่เป็นงวดต้องใช้ตามวันเผยแพร่ เหมือนที่โปรโตคอล v1 ทำกับ 13F (interpretation เรา)
+- **survivorship bias จากรายชื่อดัชนียุคหลัง:** [[ramos-requena-2020-pair-formation]] ทดสอบช่วง 1999–2003 และ 2007–2012 ด้วยรายชื่อหุ้น Nasdaq 100 Tech 36 ตัวที่มีหุ้นเข้าตลาดทีหลัง (เช่น FB, GOOG, GOOGL, AVGO, BIDU, VRSK) และเลือกเฉพาะสองช่วงวิกฤตที่งานก่อนหน้าของผู้เขียนพบว่าทำกำไรได้ (p. 5, 10 Table A1) (interpretation เรา)
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
@@ -75,6 +76,7 @@ backtest ใช้ข้อมูลที่ ณ เวลาตัดสิน
 | [[guo-2025-lightrag]] | เพิ่ม | graph ที่อัปเดตด้วย union ไม่เก็บวันที่ ต้องเก็บ snapshot เองเพื่อให้เป็น point-in-time | p. 10748–10749, 10754 |
 | [[zhu-2026-graph-factor-statarb]] | เพิ่ม | ตัวอย่าง universe point-in-time ที่ดี (รายชื่อ S&P 500 ในอดีตจาก CRSP ผูก PERMNO รวม delisting return) แต่ใช้ macro รายเดือน "ณ วันเดียวกัน" โดยไม่บอกการจัดการวันเผยแพร่ และเปิดสถานะที่ราคาปิดเดียวกับสัญญาณ | WP p. 10–12, 18 |
 | [[korniejczuk-2024-graph-clustering]] | เพิ่ม | ใช้รายชื่อ S&P 500 ในอดีต (point-in-time universe) แต่ใช้ช่วง out-of-sample ซ้ำในการเลือกค่า และราคาจาก Yahoo ที่ ticker อาจเปลี่ยนเจ้าของ | p. 5, 7–8, 20–30 |
+| [[ramos-requena-2020-pair-formation]] | เพิ่ม | ตัวอย่าง survivorship bias (ใช้รายชื่อ Nasdaq 100 Tech ปัจจุบันย้อนไป 1999–2003) และเลือกเฉพาะสองช่วงวิกฤตที่รู้ผลล่วงหน้า | p. 5, 10 Table A1 |
 
 ## ข้อมูลที่ขัดกัน
 (ยังไม่มี)

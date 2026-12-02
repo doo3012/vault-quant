@@ -57,6 +57,7 @@ created: 2026-11-30
 - StatArb แบบกลุ่ม: แบ่งหุ้นด้วย clustering บน correlation ของ residual return แล้ว long ตัวที่แย่กว่าค่าเฉลี่ยกลุ่ม short ตัวที่ดีกว่า ถือ 3 วัน ได้ 10–12% ต่อปี Sharpe 0.85–1.11 ช่วง 2000–2022 ([[jin-2023-correlation-clustering]] WP p. 9, 13 · ไม่หักต้นทุน ไม่มี out-of-sample) · industry FF12 ได้ Sharpe 1.08 ใกล้กัน
   · เมื่อ replicate แล้วหักต้นทุน 0.05% ต่อครั้ง ผลตอบแทนต่อปีเหลือ 2.44% Sharpe 0.28 ต่ำกว่า SPY และต้นทุนสะสมสูงกว่ากำไรสุทธิราวสี่เท่า ([[korniejczuk-2024-graph-clustering]] p. 7–8 Table 1) · ดูข้อมูลที่ขัดกัน
 - การเทียบระยะยาว 52 ปีระหว่าง spread 1:1 (Distance) กับ OLS hedge ratio β (Cointegration) และ Copula บนหุ้นสหรัฐ CRSP 1962–2014 พร้อมต้นทุนแปรตามเวลา: หลังต้นทุน Distance ได้ 38 bps/เดือน (monthly Sharpe 0.3498) สูสีมากกับ Cointegration 33 bps/เดือน (0.3497) ขณะที่ Copula เหลือ 5 bps (ไม่ significant) · ช่วงวิกฤต 11 ปีที่ S&P 500 แย่สุด Cointegration ทำ Sortino ดีกว่า (0.84 เทียบ 0.64) · แต่ทุกวิธีมี Sharpe ลดลงตั้งแต่หลัง 1985 และสองวิธีเทรดคนละชุดคู่ ([[rad-2016-pairs-trading]] WP p. 1, 17–21, 27)
+- การเทียบ 6 วิธีคำนวณ hedge ratio `b` บนชุดคู่เดียวกันด้วยน้ำหนักคง gross exposure `1/(b+1)` และ `b/(b+1)` (EW 1:1, volatility, L1 distance, return OLS, log-price OLS, min Hurst): ช่วง 1999–2003 วิธีประมาณ `b` ชนะ EW 75–83% แต่ช่วง 2007–2012 EW กลับมาสูสีหรือชนะ · อย่างไรก็ตาม paper มี survivorship bias ชัด (universe ปัจจุบันย้อนหลัง) เลือกเฉพาะช่วงวิกฤต และไม่ระบุอัตราต้นทุน ([[ramos-requena-2020-pair-formation]] p. 5, 8–10, 14)
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
@@ -73,6 +74,7 @@ created: 2026-11-30
 | [[korniejczuk-2024-graph-clustering]] | แย้ง (บางส่วน) | replicate กลยุทธ์ของ Jin et al. แล้วผลหายเมื่อหักต้นทุน 0.05% · กลยุทธ์ใหม่ที่กรองด้วย ML ได้กำไรส่วนใหญ่จากหุ้นสองตัว และใช้ out-of-sample ซ้ำ | p. 7–8, 19–29 |
 | [[qureshi-2024-graphical-matching]] | เพิ่ม | ความเสี่ยงจากหุ้นซ้ำหลายคู่ในพอร์ต pairs · maximum weight matching ลด covariance และ turnover · ใช้ β hedge จาก regression ทุกกรณี | p. 8, 16, 19–24 |
 | [[rad-2016-pairs-trading]] | เพิ่ม | เทียบ Distance (1:1) vs Cointegration (OLS β) vs Copula 1962–2014 · หลังต้นทุน 1:1 กับ β สูสีมาก (38 vs 33 bps/ด., monthly Sharpe 0.35 เท่ากัน) · ช่วงวิกฤต β ดีกว่า · แต่เทรดคนละชุดคู่ | WP p. 1, 17–21, 27 |
+| [[ramos-requena-2020-pair-formation]] | เพิ่ม | สูตรน้ำหนัก 1/(b+1) และ b/(b+1) เทียบ 6 วิธีหา b บนชุดคู่เดียวกัน · 1999–2003 ชนะ EW แต่ 2007–2012 EW สูสี/ชนะ · มี survivorship bias และไม่บอกต้นทุน | p. 5, 8–10, 14 |
 
 ## ข้อมูลที่ขัดกัน
 | เรื่อง | ฝั่งที่ 1 | ฝั่งที่ 2 |

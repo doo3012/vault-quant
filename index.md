@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 85 โน้ต
+vault: **vault-quant** · 87 โน้ต
 
 ## sources (4)
 
@@ -23,7 +23,7 @@ vault: **vault-quant** · 85 โน้ต
 - [[retrieval-augmented-generation]] — ให้ LLM ตอบคำถามจากเอกสารภายนอกโดยดึงข้อความที่เกี่ยวข้องมาใส่ context · vector RAG ดีกับคำถามขั้นเดียวเชิงรายละเอียด · GraphRAG ดีกับคำถามหลายขั้นหรือระดับทั้งคลังแต่แพงกว่า · ไม่มีฝ่ายชนะตลอด และการให้ LLM ตัดสินมี position bias
 - [[statistical-arbitrage]] — StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน
 
-## articles (32)
+## articles (33)
 
 - [[araci-2019-finbert-explained]] — บทความอ่านเข้าใจ: วิทยานิพนธ์ปริญญาโทที่ฝึก BERT ต่อบนข่าว Reuters 2008–2010 แล้วจำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง ได้ accuracy 0.86 แต่ BERT ธรรมดาได้แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด ซึ่งดีต่อการกัน look-ahead · แต่วัดผลต่อบริษัทเดียวในประโยคเดียว ไม่ใช่ความสัมพันธ์ระหว่างหุ้น (status: draft)
 - [[avellaneda-2010-statistical-arbitrage-explained]] — บทความอ่านเข้าใจ: แยกผลตอบแทนหุ้นเป็นส่วนของ factor (ETF หรือ PCA) กับ residual แล้วเทรด residual แบบ OU ด้วย s-score · ผลลดลงหลัง 2002 · ใช้เป็นแบบของ H-001 ได้ แต่ไม่ได้ตอบว่า β ดีกว่า 1:1 (status: draft)
@@ -48,6 +48,7 @@ vault: **vault-quant** · 85 โน้ต
 - [[popquants-statistical-arbitrage-workshop-2026-explained]] — บทความอ่านเข้าใจ: workshop สร้าง StatArb สามขั้น (pairs → triangulated votes → 13F Word2Vec) เน้นเหตุผลทางเศรษฐกิจก่อนสถิติ แต่ผลที่แสดงยังไม่มี out-of-sample (status: draft)
 - [[qureshi-2024-graphical-matching-explained]] — บทความอ่านเข้าใจ: ถ้าเลือกคู่หุ้นตาม p-value ของ cointegration หุ้นไม่กี่ตัวจะอยู่ในหลายสิบคู่จนพอร์ตเสี่ยงกระจุก · paper เปลี่ยนการเลือกเป็น maximum weight matching บน graph ให้หุ้นอยู่ได้คู่เดียว ได้ Sharpe สูงกว่าและ turnover ต่ำกว่า · แต่ทดสอบช่วงเดียวไม่มี out-of-sample ต้นทุนไม่ได้คิดตาม turnover และตารางผลขัดกันเองบางจุด · ใช้ได้กับขั้นจับคู่ของโปรโตคอล v1 (status: draft)
 - [[rad-2016-pairs-trading-explained]] — บทความอ่านเข้าใจ: เทียบ pairs trading 3 วิธี (1:1 distance, OLS cointegration β, copula) บน CRSP 1962–2014 พร้อมต้นทุนแปรตามเวลา · หลังต้นทุน 1:1 กับ β สูสีมาก (38 vs 33 bps/เดือน, monthly Sharpe 0.35 เท่ากัน) แต่ paper คัดคู่ต่างกันและใช้ฐานทุน $1 เหมือนกัน จึงยังตอบ H-001 ไม่ขาด (status: draft)
+- [[ramos-requena-2020-pair-formation-explained]] — บทความอ่านเข้าใจ: ปรับสัดส่วนขาเทรดให้ gross exposure คงที่ด้วย 1/(b+1) และ b/(b+1) แล้วเทียบ 6 วิธีหา b บนชุดคู่เดียวกัน · ช่วง 1999–2003 วิธีหา b ชนะ 1:1 ชัด แต่ช่วง 2007–2012 1:1 กลับมาสูสีหรือชนะ · ใช้โครงสร้างน้ำหนักและตัวเลือก b กับ H-001 ได้ แต่ตัวเลข backtest เชื่อไม่ได้เพราะมี survivorship bias และไม่บอกต้นทุน (status: draft)
 - [[rasmussen-2025-zep-graphiti-explained]] — บทความอ่านเข้าใจ: Graphiti เก็บเวลาสองแกน (เวลาที่ fact เป็นจริง กับเวลาที่ระบบรับรู้) และใช้ LLM ปิดช่วงเวลาของ fact เก่าแทนการลบ · ผลบน LongMemEval ดีกว่าการใส่บทสนทนาเต็มด้วย context น้อยกว่ามาก · ตัวเลขเปอร์เซ็นต์ใน paper เป็นแบบสัมพัทธ์ · แนวคิดสองแกนเวลาใช้กับ point-in-time backtest ได้ แต่ตัวระบบใช้ LLM จึงมี look-ahead (status: draft)
 - [[saric-2024-preference-graph-explained]] — บทความอ่านเข้าใจ: เมื่อเทรดหลายคู่ สัญญาณขัดกันเอง paper ใช้ potential method บน preference graph แปลงสัญญาณทุกคู่เป็นคะแนนรายหุ้น แล้ว long/short 20 ตัวบนและล่าง · หุ้นสหรัฐ 553 ตัว 1990–2019 หลังต้นทุน 0.1% ได้ excess return 14% ต่อปี แต่ 50 หุ้นไม่ได้ผล · ในทางคณิตศาสตร์คะแนนรายหุ้นคือค่าเฉลี่ย z-score ของทุกคู่ แนวเดียวกับ triangulation · ไม่มี out-of-sample และทิศของสัญญาณยังไม่ชัด (status: draft)
 - [[stepanov-2026-gliner-biencoder-explained]] — บทความอ่านเข้าใจ: GLiNER รุ่น bi-encoder (รุ่นที่ Bastakoti ใช้) แม่นยำใกล้รุ่นเดิมแต่เร็วกว่ามากเมื่อมีชนิด entity จำนวนมาก และเปิดทางไปสู่ entity linking ซึ่ง H-004 ต้องใช้แปลงชื่อบริษัทเป็น ticker · แต่ยังไม่มีตัวเลขของ entity linking ไม่มีข้อมูลการเงิน และมีข้อความที่ขัดกับตารางของตัวเอง (status: draft)
@@ -62,7 +63,7 @@ vault: **vault-quant** · 85 โน้ต
 
 - [[statarb-research]] — วิจัย pairs trading / StatArb ในหุ้น: วิธีสร้าง spread (hedge ratio vs 1:1) และวิธีเลือกคู่สามวิธี (Word2Vec, hybrid dense+BM25, GraphRAG) บน 13F เทียบ baseline ภายใต้โปรโตคอลร่วม v1 (status: active)
 
-## papers (28)
+## papers (29)
 
 - [[araci-2019-finbert]] — FinBERT = BERT-base ที่ฝึกต่อบนข่าว Reuters ช่วง 2008–2010 แล้ว fine-tune จำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง · Financial PhraseBank accuracy 0.86 F1 0.84 (0.97/0.95 บนประโยคที่ผู้ติดป้ายเห็นตรงกันหมด) · แต่ BERT ที่ไม่ฝึกต่อได้ 0.85/0.84 แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด · ไม่ได้ทดสอบกับราคา (status: ingested)
 - [[avellaneda-2010-statistical-arbitrage]] — generalized pairs trading ในหุ้นสหรัฐ: hedge แต่ละหุ้นด้วย β จาก regression บน sector ETF หรือ PCA factors แล้วเทรด residual แบบ OU ด้วย s-score · หลังต้นทุน PCA Sharpe 1.44 (1997–2007) แต่เหลือ 0.9 ช่วง 2003–2007 · ไม่ได้เทียบ β hedge กับ spread 1:1 (status: ingested)
@@ -83,6 +84,7 @@ vault: **vault-quant** · 85 โน้ต
 - [[mikolov-2013-word2vec]] — paper ต้นทางของ Word2Vec: เสนอ CBOW และ Skip-gram ที่ตัด hidden layer ออกจึงฝึกบนข้อมูลหลายพันล้านคำได้ถูกกว่า NNLM · Skip-gram ดีที่สุดด้าน semantic · ฉบับนี้ใช้ hierarchical softmax ไม่มี negative sampling (status: ingested)
 - [[qureshi-2024-graphical-matching]] — เลือกคู่ด้วย maximum weight matching บน graph ที่น้ำหนักเส้นคือ −(ADF t-stat) ทำให้หุ้นแต่ละตัวอยู่ได้คู่เดียว · S&P 500 ม.ค. 2017–พ.ค. 2023: gross Sharpe 1.23 เทียบ baseline top-250 p-value 0.34/0.48 · net 1.12 เทียบ −0.49/−0.13 · ไม่มีการแบ่ง out-of-sample และตารางผลมีจุดที่ขัดกันเอง (status: ingested)
 - [[rad-2016-pairs-trading]] — เทียบ pairs trading 3 วิธี (distance 1:1, cointegration β จาก OLS, copula) บน CRSP หุ้นสหรัฐ 1962–2014 พร้อมต้นทุนแปรตามเวลา · หลังต้นทุน distance (38 bps/เดือน, monthly Sharpe 0.350) กับ cointegration (33 bps/เดือน, 0.350) สูสีมากและ copula อ่อนกว่า (5 bps) · แต่ cointegration ใช้สองขั้นเลือกคู่ต่างจาก distance จึงแยกผลของ β ออกจากการคัดคู่ได้ไม่ขาด (status: ingested)
+- [[ramos-requena-2020-pair-formation]] — เทียบ 6 วิธีคำนวณ hedge ratio b (EW 1:1, volatility, L1 distance, return regression, price cointegration, min Hurst) บนชุดคู่เดียวกันของหุ้น Nasdaq 100 Tech 36 ตัว สองช่วงวิกฤต (1999–2003, 2007–2012) · ช่วง 1999–2003 วิธีประมาณ b ชนะ EW 75–83% แต่ช่วง 2007–2012 EW ใกล้เคียงหรือชนะ (เช่น ตาราง cointegration selection EW ชนะทุก N) · มี survivorship bias ชัดเจนและไม่ระบุอัตราต้นทุนหรือความยาว window (status: ingested)
 - [[rasmussen-2025-zep-graphiti]] — Zep/Graphiti เป็น knowledge graph แบบ bi-temporal สำหรับหน่วยความจำของ agent: ทุก fact มีเวลาที่เป็นจริง (valid/invalid) และเวลาที่ระบบรับรู้ (created/expired) และใช้ LLM ยกเลิก fact เก่าที่ขัดกับของใหม่ · LongMemEval ดีกว่าการใส่บทสนทนาเต็ม 8.4–11.0 จุด ใช้ context ราว 1.6k แทน 115k token · ผู้เขียนเป็นบริษัทเจ้าของผลิตภัณฑ์ (status: ingested)
 - [[saric-2024-preference-graph]] — รวมสัญญาณ pairs trading ที่ขัดกันจากทุกคู่เป็นคะแนนรายหุ้นด้วย potential method (คะแนน = ค่าเฉลี่ย z-score ของคู่ที่หุ้นนั้นอยู่) บน preference graph แล้ว long/short หุ้น 20 ตัวบนและล่าง · หุ้นสหรัฐ 553 ตัว 1990–2019 ต้นทุน 0.1% เทรดราคาเปิดวันถัดไป: excess return 14.03% ต่อปี t = 3.94 · 50 หุ้นไม่ได้ผล · ไม่มี out-of-sample ไม่บอกแหล่งข้อมูล และทฤษฎีสมมติให้ noise ของคู่ไม่ correlate กัน (status: ingested)
 - [[stepanov-2026-gliner-biencoder]] — GLiNER แบบ bi-encoder แยก encoder ของข้อความกับของชื่อชนิด entity ทำให้คำนวณ embedding ของชนิดไว้ล่วงหน้าได้ · gliner-bi-large-v2.0 (รุ่นที่ Bastakoti ใช้) ได้ F1 เฉลี่ย 61.5% บน CrossNER/MIT และ 49.7% บน 19 ชุด · เร็วกว่า uni-encoder 130 เท่าที่ 1024 ชนิด · เสนอ GLiNKER สำหรับ entity linking แต่ไม่มีผลประเมิน · ไม่มีข้อมูลการเงิน (status: ingested)

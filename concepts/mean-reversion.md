@@ -3,7 +3,7 @@ type: concept
 title: "Mean reversion (OU process, half-life)"
 summary: "process ที่ดึงกลับสู่ค่าเฉลี่ย · รูป AR(1) / Ornstein–Uhlenbeck · วัดความเร็วด้วย half-life และจำนวนครั้งที่ตัดค่าเฉลี่ย"
 aliases: ["mean-reverting process", "Ornstein-Uhlenbeck", "OU process", "half-life", "AR(1)"]
-model: "claude-opus-5-5 · Gemini 4 Neon"
+model: "claude-opus-5-5 · Gemini 4 Neon · Gemini 4 Carbon"
 tags: [concept]
 created: 2026-11-30
 ---
@@ -19,7 +19,7 @@ process ที่มีแนวโน้มกลับสู่ค่าเฉ
 ## สิ่งที่เรารู้ตอนนี้
 - รูป discrete: x_{t+1} = α + βx_t + ε_t โดย 0 < β < 1 · OU process คือรูป continuous-time dε_t = θ(µ − ε_t)dt + σdW_t
   ([[marupanthorn-statistical-arbitrage-2025]] p. 8, 21)
-- half-life ประมาณจาก regression Δε_t = α + βε_{t−1} + η_t แล้วใช้ ln(2) / (−ln(1 + β)) ([[marupanthorn-statistical-arbitrage-2025]] p. 21)
+- half-life ประมาณจาก regression Δε_t = α + βε_{t−1} + η_t แล้วใช้ ln(2) / (−ln(1 + β)) ([[marupanthorn-statistical-arbitrage-2025]] p. 21) · ในโค้ดจริงของชุดเดียวกันใช้รูปประมาณค่าต่อเนื่อง `half_life = −ln(2) / λ` จาก OLS ของ `Δε_t` บน `[1, ε_{t−1}]` และเตือนว่าเมื่อ ADF ไม่ผ่าน ไม่ควรตีความ half-life โดยลำพังว่าเป็นหลักฐาน mean reversion ([[marupanthorn-statarb-notebook-2026]] Cell 25)
 - จำนวนครั้งที่ AR(1) ตัดค่าเฉลี่ยต่อหน่วยเวลาประมาณ (1/π)·arccos(ϕ): ϕ ใกล้ 0 ตัดบ่อย ϕ ใกล้ 1 ตัดน้อย ([[marupanthorn-statistical-arbitrage-2025]] p. 20)
 - ผู้บรรยายจัด pairs trading เป็น "ขั้นแรก" ของ mean reversion process ([[marupanthorn-statistical-arbitrage-2025]] p. 7 interpretation ผู้เขียน)
 - การกลับสู่ค่าเฉลี่ยขึ้นกับสาเหตุของความเบี่ยง: แรงขายชั่วคราว (ถูกถอนเงิน, rebalance) อาจกลับ แต่ถ้าพื้นฐานเปลี่ยน spread อาจไปอยู่ระดับใหม่ถาวร z-score สูงบอกแค่ว่าเบี่ยงมาก ไม่ได้บอกว่าจะกลับ
@@ -41,10 +41,12 @@ process ที่มีแนวโน้มกลับสู่ค่าเฉ
 | [[ramos-requena-2020-pair-formation]] | เพิ่ม | ใช้ Hurst exponent (GHE) วัดความ anti-persistent และหา hedge ratio `b` ที่ทำให้ H ต่ำสุด | p. 4–5 |
 | [[clegg-2018-partial-cointegration]] | เพิ่ม | แยก spread เป็น AR(1) M_t + random walk R_t · นิยาม R^2_MR · พบว่าต้องมี R^2_MR > 0.5 จึงเทรดทำกำไรได้ในจำลอง | WP p. 5, 18, 20 |
 | [[triantafyllopoulos-2011-dynamic-spreads]] | เพิ่ม | Bayesian TVAR(1) ออนไลน์ด้วย discount factors · เงื่อนไข |B_t| < 1 พร้อม credible band สำหรับตรวจจับการสูญเสีย mean reversion | WP p. 8–16, 21–23 |
+| [[marupanthorn-statarb-notebook-2026]] | ยืนยัน | โค้ดจริงใช้ OLS ของ Δε_t บน ε_{t−1} และ half_life = −ln(2)/λ (คลายปมสมการ p. 13 vs p. 21 ในสไลด์) พร้อมเตือนไม่ให้ดู half-life ลำพังเมื่อ ADF ไม่ผ่าน | Cell 25 |
 
 ## ข้อมูลที่ขัดกัน
 - ภายในเอกสารเดียว: p. 13 เขียน error แบบ mean-reverting เป็น ϵ_t = θ(µ − ϵ_{t−1}) + η_t ไม่ใช่รูป Δϵ_t แบบ p. 21
   ([[marupanthorn-statistical-arbitrage-2025]] p. 13, 21 interpretation เรา) ยังไม่เลือกว่ารูปไหนคือความตั้งใจของผู้บรรยาย
+  · อัปเดต 2026-12-02: โค้ดประกอบสไลด์ใน [[marupanthorn-statarb-notebook-2026]] (Cell 25) ถดถอย `Δε_t` บน `[1, ε_{t−1}]` แล้วคำนวณ `half_life = −ln(2)/λ` ยืนยันว่าผู้บรรยายตั้งใจใช้รูป `Δε_t` แบบ p. 21 และสมการบนสไลด์ p. 13 พิมพ์ตกพจน์ `ϵ_{t−1}` ฝั่งขวา (interpretation เรา)
 
 ## คำถามที่ยังเปิด
 - สูตร mean crossing (p. 20) ต้องการเงื่อนไขการแจกแจงของ η หรือไม่ สไลด์ไม่ได้ระบุที่มา

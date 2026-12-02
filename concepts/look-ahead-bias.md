@@ -3,7 +3,7 @@ type: concept
 title: "Look-ahead bias ใน backtest"
 summary: "การใช้ข้อมูลที่ยังไม่มีให้ใช้ ณ เวลาตัดสินใจ ทำให้ backtest ดีเกินจริง · กันได้ด้วยการเลื่อน position หนึ่งงวดและใช้วันที่ข้อมูลเผยแพร่จริง (เช่น 13F ยื่นภายใน 45 วัน)"
 aliases: ["look-ahead", "lookahead bias", "point-in-time", "data leakage"]
-model: "claude-opus-5-5 · Gemini 4 Neon"
+model: "claude-opus-5-5 · Gemini 4 Neon · Gemini 4 Carbon"
 tags: [concept]
 created: 2026-11-30
 ---
@@ -56,6 +56,7 @@ backtest ใช้ข้อมูลที่ ณ เวลาตัดสิน
   · แต่ข้อมูล macro รายเดือนจาก FRED-MD ถูกใช้เป็นค่า "ณ วันเดียวกัน" โดย paper ไม่บอกว่าเลื่อนตามวันเผยแพร่หรือใช้ข้อมูลรุ่นไหน (WP p. 10–12) · ข้อมูลที่เผยแพร่เป็นงวดต้องใช้ตามวันเผยแพร่ เหมือนที่โปรโตคอล v1 ทำกับ 13F (interpretation เรา)
 - **survivorship bias จากรายชื่อดัชนียุคหลัง:** [[ramos-requena-2020-pair-formation]] ทดสอบช่วง 1999–2003 และ 2007–2012 ด้วยรายชื่อหุ้น Nasdaq 100 Tech 36 ตัวที่มีหุ้นเข้าตลาดทีหลัง (เช่น FB, GOOG, GOOGL, AVGO, BIDU, VRSK) และเลือกเฉพาะสองช่วงวิกฤตที่งานก่อนหน้าของผู้เขียนพบว่าทำกำไรได้ (p. 5, 10 Table A1) (interpretation เรา)
 - **ความผิดพลาดที่ไม่ใช่ look-ahead แต่ทำ backtest ดีเกินจริงได้แรงกว่า (phantom mean reversion):** ใน pairs trading ที่ปรับ `(α_t, β_t)` ตามเวลา แม้ไม่มี look-ahead เลย แต่ถ้าคิด P&L เป็น `q_{t−1}(s_t − s_{t−1})` จะมีพจน์หลอก `−q_{t−1}(Δβ_t x_t + Δα_t)` ทำให้ได้ Sharpe +4.4 ถึง +14.8 บน random walk อิสระ และลอดด่านสถิติบนอนุกรมผลตอบแทนทั้งหมด (DSR, bootstrap) · กันได้ด้วยการคิด P&L จากขาหุ้นจริง (`q_{t−1}(Δy_t − β_{t−1}Δx_t)`) และรัน random-walk null test ([[shcherbyna-2026-phantom-mean-reversion]] WP p. 1–3, 5–6)
+- **warm-up overlap และการจับคู่เวลาในโค้ด Kalman dynamic hedge:** ใน [[marupanthorn-statarb-notebook-2026]] (Cell 36) ฟังก์ชัน `initial_regression(y, x, n=60)` ประมาณค่าตั้งต้นจาก 60 วันแรกแล้วรัน Kalman filter ซ้ำทับตั้งแต่วันที่ 0 ในช่วง 60 วันเดิม และในตารางผลลัพธ์บันทึก `beta` ที่อัปเดตหลังเห็นราคาวัน `t` ไว้แถวเดียวกับ one-step innovation ก่อนเห็นวัน `t` · ถ้านำโค้ดลักษณะนี้ไปต่อยอดคำนวณ P&L ต้องแยกช่วง warm-up ออกจากช่วงเทรด และจับคู่ `beta_t` กับผลตอบแทนวัน `t+1` เท่านั้น (interpretation เรา)
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
@@ -80,6 +81,7 @@ backtest ใช้ข้อมูลที่ ณ เวลาตัดสิน
 | [[ramos-requena-2020-pair-formation]] | เพิ่ม | ตัวอย่าง survivorship bias (ใช้รายชื่อ Nasdaq 100 Tech ปัจจุบันย้อนไป 1999–2003) และเลือกเฉพาะสองช่วงวิกฤตที่รู้ผลล่วงหน้า | p. 5, 10 Table A1 |
 | [[shcherbyna-2026-phantom-mean-reversion]] | เพิ่ม | แยก accounting bug ของ rolling/Kalman hedge (`Δspread` แทนขาหุ้นจริง) ออกจาก look-ahead bias · เกิดแม้ causal ล้วนๆ และลอดด่าน DSR/bootstrap · กันด้วย leg P&L + random-walk null test | WP p. 1–6 |
 | [[clegg-2018-partial-cointegration]] | เพิ่ม | ใช้ S&P 500 point-in-time พร้อม delisting return แต่ไม่ระบุ lag 1 วันชัดเจนหลังประมาณ M_t ณ สิ้นวัน และมี loading ด้าน short-term reversal สูง | WP p. 11–12, 17–18, 27 |
+| [[marupanthorn-statarb-notebook-2026]] | เพิ่ม | ตัวอย่างโค้ด Kalman ที่วนลูปซ้ำทับช่วง warm-up 60 วันแรก และเก็บ posterior beta_t แถวเดียวกับ pre-update innovation (ต้องเลื่อนไปคูณ return t+1 เมื่อทำ backtest) | Cell 36, 41 |
 
 ## ข้อมูลที่ขัดกัน
 (ยังไม่มี)

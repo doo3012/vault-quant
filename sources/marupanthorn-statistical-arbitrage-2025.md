@@ -12,7 +12,7 @@ ocr_by: ""
 locator: page
 status: ingested
 summary: "สไลด์บรรยาย StatArb 71 หน้า: นิยาม spread ที่ stationary, เครื่องมือทดสอบ (ADF, Johansen, Shapiro–Wilk, half-life, mean crossing) และกรณีศึกษา latency · cash-and-carry · funding rate · crack spread ไม่มีผล backtest"
-model: "claude-opus-5-5"
+model: "claude-opus-5-5 · Gemini 4 Carbon"
 tags: [source, statistical-arbitrage, lecture-slides]
 created: 2026-11-30
 ---
@@ -51,10 +51,11 @@ created: 2026-11-30
 
 ## ขัดหรือเสริมกับเอกสารอื่น
 - เอกสารแรกใน vault ยังไม่มีอะไรให้เทียบ · ใน `raw/pdf/` มีเอกสาร StatArb อีกสองชิ้น (`popquants_statistical_arbitrage.pdf`, `popquants_statistical_arbitrage_strategy3.pdf`) ที่ยังไม่ได้ ingest
+- เพิ่ม 2026-12-02: ซอร์สโค้ดประกอบการสอน [[marupanthorn-statarb-notebook-2026]] สาธิตโค้ดจริงบนข้อมูล Refinitiv ปี 2018–2026 (`Gold/Silver/Platinum` และ `SET50` กับหุ้นไทย 5 ตัว) ขยายวิธีแยก `price beta` vs `return beta` (Cell 19–21) และเพิ่ม Kalman dynamic hedge (Cell 35–42) กับ VECM (Cell 49) ที่ไม่ได้ลงโค้ดละเอียดในสไลด์ แต่ยังไม่มีการคำนวณ P&L/backtest เช่นเดียวกับสไลด์ · ส่วน heuristic p-value ของ Johansen บน p. 19 ไม่ได้ถูกใช้ในโค้ด Cell 45 (เทียบ critical value 95% ตรงๆ แทน)
 
 ## Open questions
 - สไลด์ไม่มีผล backtest ต้นทุน หรือช่วง in-sample/out-of-sample ในข้อความเลย กราฟกรณีศึกษา (p. 38–43, 56, 62, 69) ใช้ข้อมูลช่วงไหน ยังไม่ได้ตรวจจากภาพ
-- p. 13 เขียน error แบบ mean-reverting เป็น ϵ_t = θ(µ − ϵ_{t−1}) + η_t ถ้าอ่านตามตัวอักษรจะเป็น AR(1) ที่สัมประสิทธิ์ติดลบ ต่างจากรูป Δϵ_t ใน p. 21 ผู้บรรยายตั้งใจหมายถึงรูปไหน (interpretation เรา)
+- p. 13 เขียน error แบบ mean-reverting เป็น ϵ_t = θ(µ − ϵ_{t−1}) + η_t ถ้าอ่านตามตัวอักษรจะเป็น AR(1) ที่สัมประสิทธิ์ติดลบ ต่างจากรูป Δϵ_t ใน p. 21 ผู้บรรยายตั้งใจหมายถึงรูปไหน (interpretation เรา) · ตอบแล้วจาก [[marupanthorn-statarb-notebook-2026]] Cell 25: โค้ดจริงใช้รูป `Δε_t = α + λ ε_{t−1} + η_t` สอดคล้องกับ p. 21
 - p. 22 จัด latency arbitrage เป็นคู่ "spot at t vs spot at t−1" แต่ p. 46–47 อธิบายเป็นราคาหุ้นเดียวกันบนสองตลาด สองนิยามนี้ใช้กับข้อมูลต่างกัน
 - p. 68 ระบุ dependency ของ crack spread ว่า "Congregation" น่าจะหมายถึง cointegration · p. 70–71 ซ้ำกับ p. 45–46 (หัวข้อ 5.5 ใช้ชื่อเดียวกับ 5.1)
 - สูตร mean crossing (p. 20) ใช้ได้กับ ε ที่แจกแจงแบบใด สไลด์ไม่ได้ระบุเงื่อนไข และไม่ได้อ้างที่มา
@@ -62,3 +63,4 @@ created: 2026-11-30
 ## เกี่ยวข้องกับ
 - concept: [[statistical-arbitrage]] · [[cointegration]] · [[mean-reversion]]
 - บทความ: [[marupanthorn-statistical-arbitrage-2025-explained]]
+- โค้ดประกอบ: [[marupanthorn-statarb-notebook-2026]]

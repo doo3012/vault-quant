@@ -1,0 +1,91 @@
+{
+ "source": "marupanthorn-statarb-notebook-2026",
+ "made_by": "Gemini 4 Carbon · 2026-12-02",
+ "atoms": [
+  {
+   "claim": 2,
+   "label": "Gold-Silver corr 0.77 แต่ ADF p=0.23",
+   "concepts": [
+    "cointegration"
+   ]
+  },
+  {
+   "claim": 3,
+   "label": "Price beta=หน่วย vs Return beta=สัดส่วนเงิน",
+   "concepts": [
+    "statistical-arbitrage",
+    "cointegration"
+   ]
+  },
+  {
+   "claim": 4,
+   "label": "โค้ด half-life ใช้ Δε บน ε_{t-1} มาตรฐาน",
+   "concepts": [
+    "mean-reversion"
+   ]
+  },
+  {
+   "claim": 6,
+   "label": "Kalman hedge บนราคาหารวันแรก + 1-step z",
+   "concepts": [
+    "statistical-arbitrage",
+    "mean-reversion"
+   ]
+  },
+  {
+   "claim": 7,
+   "label": "Q สูงเกินทำให้ β ไล่ noise จนเสียสัญญาณ",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "Bug Cell 51 หารราคาซ้ำจนสัดส่วนเพี้ยน",
+   "concepts": [
+    "statistical-arbitrage",
+    "cointegration"
+   ]
+  },
+  {
+   "claim": 11,
+   "label": "Kalman warm-up ซ้อน 60 วันแรกใน Cell 36",
+   "concepts": [
+    "look-ahead-bias"
+   ]
+  },
+  {
+   "claim": 12,
+   "label": "ยืนยันมิติสัดส่วนเงินของ Return OLS ใน H-001",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 4,
+   "to": "marupanthorn-statistical-arbitrage-2025#6",
+   "rel": "updates",
+   "reason": "ยืนยันว่าโค้ดจริงใช้สมการ Δε_t บน ε_{t-1} ตามสไลด์หน้า 21 คลายข้อสงสัยสมการที่พิมพ์คลาดเคลื่อนบนสไลด์หน้า 13"
+  },
+  {
+   "from": 7,
+   "to": "shcherbyna-2026-phantom-mean-reversion#5",
+   "rel": "supports",
+   "reason": "ทั้งคู่ชี้ว่าเมื่อ Q/δ ของ Kalman สูงเกินไป β_t จะไล่ตามการเคลื่อนไหวระยะสั้นจนเสียสัญญาณหรือเพิ่ม turnover"
+  },
+  {
+   "from": 12,
+   "to": "H-001",
+   "rel": "supports",
+   "reason": "ยืนยันว่า return beta เป็นสัดส่วนดอลลาร์ไร้หน่วย สอดคล้องกับสูตรน้ำหนัก w_Y=1/(1+|b|), w_X=-b/(1+|b|) ของ H-001"
+  },
+  {
+   "from": 10,
+   "to": "H-001",
+   "rel": "explains",
+   "reason": "ชี้ข้อควรระวังว่า price-level beta มีหน่วยเป็นจำนวนหุ้น ห้ามนำไปคิดเป็นสัดส่วนดอลลาร์แล้วหารราคาซ้ำแบบ Cell 51"
+  }
+ ]
+}

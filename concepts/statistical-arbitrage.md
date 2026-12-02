@@ -3,7 +3,7 @@ type: concept
 title: "Statistical Arbitrage (StatArb)"
 summary: "StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน"
 aliases: ["StatArb", "stat arb", "pairs trading", "pair trading", "สถิติอาร์บิทราจ", "triangulated statistical arbitrage", "relative value"]
-model: "claude-opus-5-5 · Gemini 4 Neon"
+model: "claude-opus-5-5 · Gemini 4 Neon · Gemini 4 Carbon"
 tags: [concept]
 created: 2026-11-30
 ---
@@ -60,6 +60,7 @@ created: 2026-11-30
 - การเทียบ 6 วิธีคำนวณ hedge ratio `b` บนชุดคู่เดียวกันด้วยน้ำหนักคง gross exposure `1/(b+1)` และ `b/(b+1)` (EW 1:1, volatility, L1 distance, return OLS, log-price OLS, min Hurst): ช่วง 1999–2003 วิธีประมาณ `b` ชนะ EW 75–83% แต่ช่วง 2007–2012 EW กลับมาสูสีหรือชนะ · อย่างไรก็ตาม paper มี survivorship bias ชัด (universe ปัจจุบันย้อนหลัง) เลือกเฉพาะช่วงวิกฤต และไม่ระบุอัตราต้นทุน ([[ramos-requena-2020-pair-formation]] p. 5, 8–10, 14)
 - **กับดักบัญชี P&L ของ dynamic hedge ratio (phantom mean reversion):** เมื่อประมาณ `(α_t, β_t)` ซ้ำด้วย rolling OLS, EWMA หรือ Kalman filter แล้วคิด P&L จาก `q_{t−1}(s_t − s_{t−1})` จะมีพจน์หลอก `−q_{t−1}(Δβ_t x_t + Δα_t)` ที่ไม่มีใครเทรดได้จริง สร้าง median Sharpe +4.4 ถึง +14.8 บนคู่ random walk อิสระ 400 คู่ทั้งที่ไม่มี look-ahead · ต้องคิด P&L จากขาหุ้นจริงและรัน random-walk null test เสมอ ([[shcherbyna-2026-phantom-mean-reversion]] WP p. 1–3, 5–6)
 - **Partial Cointegration (PCI):** แยก spread `X_2 − βX_1` เป็นส่วนกลับสู่ค่าเฉลี่ย `M_t` + random walk `R_t` ด้วย Kalman filter (คง `β` ตลอดงวด) บน S&P 500 point-in-time 1990–2015 หลังต้นทุน 5 bps ได้ 12.34%/ปี (Sharpe 1.11) ขณะที่ GGR 1:1 (−0.55) และ OLS CI (−0.24/−0.37) ติดลบทั้งคู่ · แต่กำไรกระจุกช่วง 1990–2001 (+22.3%/ปี) และ GFC 2008–2009 (+48.9%/ปี) ส่วนปี 2010–2015 ทุกวิธีรวม PCI ติดลบ (−2.76%/ปี, Sharpe −0.57) ([[clegg-2018-partial-cointegration]] WP p. 5, 18, 26–29)
+- **ความหมายทางมิติของ hedge ratio (`price beta` vs `return beta`) และกับดักแปลงหน่วยซ้ำ:** โค้ดประกอบสไลด์ Marupanthorn แยก `price beta` (อัตราส่วนจำนวนหน่วยจากระดับราคา สำหรับทดสอบ cointegration เช่น `Gold–Silver` ได้ `54.0734`) ออกจาก `return beta` (สัดส่วนเงินลงทุนไร้หน่วยจาก log return ได้ `0.3833` ต้องคูณอัตราส่วนราคา `2,062.7950 / 23.7800` จึงเป็น `33.2498` หน่วย) พร้อมโค้ด Kalman dynamic hedge บนราคาปรับฐานวันแรก (`y/y_0, x/x_0`, `q_beta = 10^−4.6`, `r = 10^−3.1`) · และพบตัวอย่างข้อผิดพลาดจริงใน Cell 51 ที่นำ eigenvector ของระดับราคาดิบ (`[1, −109.16, 2.47]` ซึ่งเป็นจำนวนหน่วยอยู่แล้ว) ไปคิดเป็นมูลค่าดอลลาร์แล้วหารราคาซ้ำอีกชั้น จนสัดส่วนหน่วยเพี้ยนเป็น `1 : −9,019` ([[marupanthorn-statarb-notebook-2026]] Cell 16, 19–21, 36, 47, 51)
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
@@ -80,6 +81,7 @@ created: 2026-11-30
 | [[shcherbyna-2026-phantom-mean-reversion]] | เพิ่ม | พิสูจน์ phantom P&L = −q(Δβx + Δα) เมื่อคิดกำไร rolling/Kalman β จาก Δspread · เสก Sharpe +4.4..+14.8 บน random walk · เสนอ leg accounting + null test | WP p. 1–6 |
 | [[clegg-2018-partial-cointegration]] | เพิ่ม | PCI แยก spread เป็น AR(1) M_t + random walk R_t (β คงที่) · S&P 500 1990–2015 ได้ Sharpe 1.11 ชนะ GGR/CI ที่ติดลบ แต่ปี 2010–2015 ติดลบหมด (−2.76%/ปี) | WP p. 5, 18, 25–29 |
 | [[triantafyllopoulos-2011-dynamic-spreads]] | เพิ่ม | Bayesian TVAR(1) ออนไลน์ติดตาม |B_t| < 1 พร้อม FLS สำหรับปรับ β_t แบบ recursive · ไม่มี backtest | WP p. 4, 9, 13, 19–20 |
+| [[marupanthorn-statarb-notebook-2026]] | เพิ่ม | โค้ดจริงแยก price beta (หน่วย) vs return beta (สัดส่วนเงิน) · Kalman บนราคาปรับฐาน · Johansen/VECM (ไม่มี P&L · มี bug หารราคาซ้ำใน Cell 51) | Cell 16, 19–21, 36, 41, 47–51 |
 
 ## ข้อมูลที่ขัดกัน
 | เรื่อง | ฝั่งที่ 1 | ฝั่งที่ 2 |

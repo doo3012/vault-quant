@@ -2,11 +2,12 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 93 โน้ต
+vault: **vault-quant** · 94 โน้ต
 
-## sources (4)
+## sources (5)
 
 - [[acumen-dense-sparse-embeddings-2024]] — บทความภาพรวมจากบล็อกบริษัทที่ปรึกษา: sparse embeddings (one-hot, BoW, TF-IDF) ตีความง่ายแต่ไม่จับความหมาย · dense embeddings (word2vec, GloVe, BERT) จับความหมายแต่ตีความยาก · ไม่มีการทดลองหรือการอ้างอิง ใช้เป็นคำนิยามได้ ไม่ใช่หลักฐาน (status: ingested · doc_type: article)
+- [[marupanthorn-statarb-notebook-2026]] — Jupyter Notebook 54 cells ประกอบบทบรรยาย StatArb (ข้อมูล Refinitiv 2018–2026): แยกความหมาย price beta (หน่วยหุ้น) vs return beta (สัดส่วนเงินไร้หน่วย), โค้ด Kalman dynamic hedge บนราคาปรับฐาน และ Johansen/VECM บนระดับราคา · ไม่มีโค้ดคำนวณ P&L/backtest และพบ bug แปลงหน่วยซ้ำใน Cell 51 (status: ingested · doc_type: other)
 - [[marupanthorn-statistical-arbitrage-2025]] — สไลด์บรรยาย StatArb 71 หน้า: นิยาม spread ที่ stationary, เครื่องมือทดสอบ (ADF, Johansen, Shapiro–Wilk, half-life, mean crossing) และกรณีศึกษา latency · cash-and-carry · funding rate · crack spread ไม่มีผล backtest (status: ingested · doc_type: other)
 - [[popquants-13f-word2vec-strategy3-2026]] — สไลด์ 18 หน้าอธิบายกฎในโค้ด Strategy 3 ของ PopQuants: vote จาก z-score 60 วัน → ค่าเฉลี่ยไม่ถ่วงน้ำหนัก → กรอง Depth ≥ 1, Consistency > 0.5 → long 1 ตัว short 1 ตัว ±50% หรือ flat · universe สอน 4 หุ้น (status: ingested · doc_type: other)
 - [[popquants-statistical-arbitrage-workshop-2026]] — สไลด์ workshop 98 หน้า: จาก price discovery สู่ pairs trading (AMAT/LRCX), triangulated votes หลายคู่ และการเลือกคู่ด้วย 13F + Word2Vec พร้อมผล backtest ที่ผู้สอนรันเองแบบไม่มีการแบ่ง out-of-sample (status: ingested · doc_type: other)

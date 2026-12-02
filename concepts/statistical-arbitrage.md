@@ -3,7 +3,7 @@ type: concept
 title: "Statistical Arbitrage (StatArb)"
 summary: "StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน"
 aliases: ["StatArb", "stat arb", "pairs trading", "pair trading", "สถิติอาร์บิทราจ", "triangulated statistical arbitrage", "relative value"]
-model: "claude-opus-5-5"
+model: "claude-opus-5-5 · Gemini 4 Neon"
 tags: [concept]
 created: 2026-11-30
 ---
@@ -56,6 +56,7 @@ created: 2026-11-30
   · baseline PCA แบบ Avellaneda–Lee ในงานนี้ได้ gross Sharpe 0.550 ช่วง 2015–2024 ต่ำกว่าที่ [[avellaneda-2010-statistical-arbitrage]] รายงานหลังต้นทุนช่วง 1997–2007 (1.44 p. 1) · คนละช่วง คนละ universe และคนละรายละเอียด จึงยังไม่นับว่าขัดกัน แต่สอดคล้องกับที่ Avellaneda เองพบว่าผลลดลงหลัง 2002
 - StatArb แบบกลุ่ม: แบ่งหุ้นด้วย clustering บน correlation ของ residual return แล้ว long ตัวที่แย่กว่าค่าเฉลี่ยกลุ่ม short ตัวที่ดีกว่า ถือ 3 วัน ได้ 10–12% ต่อปี Sharpe 0.85–1.11 ช่วง 2000–2022 ([[jin-2023-correlation-clustering]] WP p. 9, 13 · ไม่หักต้นทุน ไม่มี out-of-sample) · industry FF12 ได้ Sharpe 1.08 ใกล้กัน
   · เมื่อ replicate แล้วหักต้นทุน 0.05% ต่อครั้ง ผลตอบแทนต่อปีเหลือ 2.44% Sharpe 0.28 ต่ำกว่า SPY และต้นทุนสะสมสูงกว่ากำไรสุทธิราวสี่เท่า ([[korniejczuk-2024-graph-clustering]] p. 7–8 Table 1) · ดูข้อมูลที่ขัดกัน
+- การเทียบระยะยาว 52 ปีระหว่าง spread 1:1 (Distance) กับ OLS hedge ratio β (Cointegration) และ Copula บนหุ้นสหรัฐ CRSP 1962–2014 พร้อมต้นทุนแปรตามเวลา: หลังต้นทุน Distance ได้ 38 bps/เดือน (monthly Sharpe 0.3498) สูสีมากกับ Cointegration 33 bps/เดือน (0.3497) ขณะที่ Copula เหลือ 5 bps (ไม่ significant) · ช่วงวิกฤต 11 ปีที่ S&P 500 แย่สุด Cointegration ทำ Sortino ดีกว่า (0.84 เทียบ 0.64) · แต่ทุกวิธีมี Sharpe ลดลงตั้งแต่หลัง 1985 และสองวิธีเทรดคนละชุดคู่ ([[rad-2016-pairs-trading]] WP p. 1, 17–21, 27)
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
@@ -71,6 +72,7 @@ created: 2026-11-30
 | [[saric-2024-preference-graph]] | เพิ่ม | รวมสัญญาณขัดกันของทุกคู่เป็นคะแนนรายหุ้นด้วย potential method · spread 1:1 สถิติถึง t−1 · ต้นทุน 0.1% ราคาเปิดวันถัดไป | WP p. 4–14 |
 | [[korniejczuk-2024-graph-clustering]] | แย้ง (บางส่วน) | replicate กลยุทธ์ของ Jin et al. แล้วผลหายเมื่อหักต้นทุน 0.05% · กลยุทธ์ใหม่ที่กรองด้วย ML ได้กำไรส่วนใหญ่จากหุ้นสองตัว และใช้ out-of-sample ซ้ำ | p. 7–8, 19–29 |
 | [[qureshi-2024-graphical-matching]] | เพิ่ม | ความเสี่ยงจากหุ้นซ้ำหลายคู่ในพอร์ต pairs · maximum weight matching ลด covariance และ turnover · ใช้ β hedge จาก regression ทุกกรณี | p. 8, 16, 19–24 |
+| [[rad-2016-pairs-trading]] | เพิ่ม | เทียบ Distance (1:1) vs Cointegration (OLS β) vs Copula 1962–2014 · หลังต้นทุน 1:1 กับ β สูสีมาก (38 vs 33 bps/ด., monthly Sharpe 0.35 เท่ากัน) · ช่วงวิกฤต β ดีกว่า · แต่เทรดคนละชุดคู่ | WP p. 1, 17–21, 27 |
 
 ## ข้อมูลที่ขัดกัน
 | เรื่อง | ฝั่งที่ 1 | ฝั่งที่ 2 |
@@ -84,6 +86,8 @@ created: 2026-11-30
 เพิ่ม 2026-12-01: [[qureshi-2024-graphical-matching]] ก็ใช้ β จาก regression และ ADF (p. 13, 16) แต่ไม่ได้เทียบกับ 1:1 เช่นกัน
 
 เพิ่ม 2026-12-01: [[avellaneda-2010-statistical-arbitrage]] อยู่ข้าง β hedge (ใช้ regression ทุก strategy p. 14, 20) แต่ไม่ใช้ ADF / Johansen ตรวจด้วยความเร็ว κ ของ OU แทน (p. 16, 19) และไม่มีการเทียบกับ 1:1 จึงยังไม่ตัดสินข้อขัดแย้งนี้ ดู [[H-001]]
+
+เพิ่ม 2026-12-02: [[rad-2016-pairs-trading]] (WP 2016-02-15) เทียบ Distance (1:1) กับ Cointegration (Engle–Granger OLS β คงที่ 6 เดือน) บน CRSP 1962–2014 หลังต้นทุนได้ผลแทบเท่ากัน (38 เทียบ 33 bps/เดือน, monthly Sharpe 0.3498 เทียบ 0.3497, WP p. 17 Table 3) แต่ Cointegration ดีกว่าช่วงตลาดวิกฤต (Sortino 0.84 เทียบ 0.64, p. 27) · ยังตัดสิน [[H-001]] ไม่ขาดเพราะสองวิธีคัดชุดคู่ต่างกัน ไม่ได้ทดสอบนัยสำคัญของส่วนต่าง และใช้ฐานเงินทุน $1 เหมือนกันแม้ขาไม่เท่ากัน (WP p. 11, 16, 21)
 - StatArb แบบกลุ่มจาก clustering มีกำไรทางเศรษฐกิจหรือไม่: [[jin-2023-correlation-clustering]] (WP 2023-09-04) สรุปว่ามี จากผลตอบแทน 10–12% ต่อปีที่ไม่หักต้นทุน (WP p. 13, 18) · [[korniejczuk-2024-graph-clustering]] (arXiv 2024-06-15) replicate แล้วได้ 10.24% เมื่อไม่หักต้นทุน แต่ 2.44% Sharpe 0.28 เมื่อหัก 0.05% ต่อครั้ง (p. 7 Table 1) · ทั้งสองไม่ได้ขัดกันเรื่องตัวเลขก่อนต้นทุน แต่ขัดกันที่ข้อสรุป · เราให้น้ำหนักกับผลหลังต้นทุนเพราะโปรโตคอล v1 วัดผลสุทธิ แต่ replication ใช้ข้อมูล Yahoo คนละแหล่งกับ CRSP ของต้นฉบับ
 - ภายในเอกสารเดียว: ทิศทางของ crack spread trade ใน p. 67 ขัดกับสูตรในหน้าเดียวกันและกับ p. 68 ([[marupanthorn-statistical-arbitrage-2025]] p. 67–68 interpretation เรา)
 

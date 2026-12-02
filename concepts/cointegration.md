@@ -3,7 +3,7 @@ type: concept
 title: "Cointegration และการทดสอบ stationarity ของ spread"
 summary: "cointegration คือ linear combination ของ series ที่ non-stationary ที่ได้ผลเป็น stationary · ทดสอบด้วย ADF (spread เดียว) หรือ Johansen (หลาย series) ก่อนใช้ spread เทรด"
 aliases: ["co-integration", "ADF test", "Augmented Dickey-Fuller", "Johansen test", "stationarity", "stationary process"]
-model: "claude-opus-5-5"
+model: "claude-opus-5-5 · Gemini 4 Neon"
 tags: [concept]
 created: 2026-11-30
 ---
@@ -29,6 +29,7 @@ spread ที่ใช้เทรด StatArb ต้อง stationary จึง�
   ([[marupanthorn-statistical-arbitrage-2025]] p. 17)
 - ADF t-statistic ใช้เป็นคะแนนคู่ได้โดยตรง: [[qureshi-2024-graphical-matching]] regress log ราคาคู่ ทดสอบ ADF แบบ lag เดียวบน residual แล้วใช้ค่าลบของ t เป็นน้ำหนักเส้นใน graph สำหรับเลือกคู่ (p. 13) ดู [[pair-selection]]
 - การกรองคู่จำนวนมากด้วย p-value สร้าง false positive จำนวนมาก: S&P 500 มีราว 125,000 คู่ ถ้าไม่มีคู่ใด cointegrated เลย เกณฑ์ p < 0.01 ที่ไม่แก้ multiple testing ยังให้คู่ผ่านราว 1,250 คู่ ([[qureshi-2024-graphical-matching]] p. 10)
+- การทดสอบ cointegration แบบ Engle–Granger สองขั้น (เรียง SSD ก่อนแล้วคัดจนได้ 20 คู่ที่ cointegrated) บนหุ้นสหรัฐ 1962–2014 ได้ผลตอบแทนหลังต้นทุนสูสีกับ Distance 1:1 ที่ไม่ทดสอบ cointegration (33 เทียบ 38 bps/เดือน, monthly Sharpe 0.3497 เทียบ 0.3498) แต่ทำ Sortino ดีกว่าในช่วงตลาดวิกฤต (0.84 เทียบ 0.64) ([[rad-2016-pairs-trading]] WP p. 11, 17, 27)
 
 ## หลักฐาน
 | source | เพิ่ม / ยืนยัน / แย้ง | สรุปหนึ่งบรรทัด | ที่มา |
@@ -37,6 +38,7 @@ spread ที่ใช้เทรด StatArb ต้อง stationary จึง�
 | [[popquants-statistical-arbitrage-workshop-2026]] | แย้ง (บางส่วน) | workshop สร้าง pairs ด้วย spread 1:1 และ z-score โดยไม่มีการทดสอบ cointegration ในข้อความที่สกัดได้ | p. 50–51 |
 | [[avellaneda-2010-statistical-arbitrage]] | แย้ง (บางส่วน) | ใช้คำว่า cointegration residual แต่คัดกรองด้วย κ ของ OU แทนการทดสอบ unit root | p. 2, 16, 19 |
 | [[qureshi-2024-graphical-matching]] | เพิ่ม | ใช้ ADF t-stat ของ residual เป็นคะแนนคู่ · ชี้ว่าการกรอง p-value บนคู่หลักแสนคู่ให้คู่ที่ผ่านโดยบังเอิญหลักพัน | p. 10, 13 |
+| [[rad-2016-pairs-trading]] | เพิ่ม | Engle–Granger OLS สองขั้นหลังเรียง SSD บนหุ้นสหรัฐ 1962–2014 ได้ Sharpe หลังต้นทุนเท่า Distance 1:1 (0.35) แต่เด่นช่วงวิกฤต | WP p. 10–11, 17, 27 |
 
 ## ข้อมูลที่ขัดกัน
 - จำเป็นต้องทดสอบ cointegration ก่อนเทรดคู่หรือไม่: Marupanthorn ให้ทดสอบ ([[marupanthorn-statistical-arbitrage-2025]] p. 16–18) · PopQuants ใช้เหตุผลทางเศรษฐกิจและ rolling z-score แทน ([[popquants-statistical-arbitrage-workshop-2026]] p. 18, 50–51) รายละเอียดใน [[statistical-arbitrage]]

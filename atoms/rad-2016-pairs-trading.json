@@ -1,0 +1,112 @@
+{
+ "source": "rad-2016-pairs-trading",
+ "made_by": "Gemini 4 Neon · 2026-12-02",
+ "atoms": [
+  {
+   "claim": 2,
+   "label": "Distance 1:1 · top 20 SSD · เปิด ±2 SD",
+   "concepts": [
+    "statistical-arbitrage",
+    "pair-selection"
+   ]
+  },
+  {
+   "claim": 3,
+   "label": "Coint สองขั้น SSD+OLS β · ฐานทุน $1",
+   "concepts": [
+    "cointegration",
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 5,
+   "label": "ต้นทุนแปรตามเวลา 70→9 bps + impact",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 6,
+   "label": "หลังต้นทุน DM 38 vs Coint 33 bps/ด.",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 8,
+   "label": "Coint เบ้ขวา แต่ MDD หลังต้นทุน 17.2%",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 9,
+   "label": "DM/Coint บรรจบ ~62% · Copula 40%",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 10,
+   "label": "DM/Coint alpha เหลือหลัง FF5+Mom+Liq",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 11,
+   "label": "ช่วงวิกฤต Coint Sortino 0.84 ชนะ DM",
+   "concepts": [
+    "statistical-arbitrage",
+    "cointegration"
+   ]
+  },
+  {
+   "claim": 12,
+   "label": "Sharpe ลดหลัง 1985 · เทรดลดหลัง 2009",
+   "concepts": [
+    "statistical-arbitrage"
+   ]
+  },
+  {
+   "claim": 14,
+   "label": "แยกผล β กับการคัดคู่ไม่ขาดสำหรับ H-001",
+   "concepts": [
+    "statistical-arbitrage",
+    "cointegration"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": 6,
+   "to": "H-001",
+   "rel": "questions",
+   "reason": "หลังต้นทุน Distance 1:1 (38 bps, SR 0.350) สูสี Cointegration β (33 bps, SR 0.350) ไม่ได้แสดงว่า OLS β ชนะ 1:1 ชัดเจน"
+  },
+  {
+   "from": 11,
+   "to": "H-001",
+   "rel": "supports",
+   "reason": "ช่วงตลาดวิกฤต 11 ปีที่ S&P 500 แย่สุด Cointegration β ได้ Sortino 0.84 เหนือ Distance 0.64"
+  },
+  {
+   "from": 12,
+   "to": "avellaneda-2010-statistical-arbitrage#1",
+   "rel": "supports",
+   "reason": "ทั้งสองงานพบว่าผลตอบแทนของ pairs trading อ่อนลงในยุคหลัง (Avellaneda หลัง 2002, Rad ตั้งแต่หลัง 1985 และหลัง 2009)"
+  },
+  {
+   "from": 3,
+   "to": "marupanthorn-statistical-arbitrage-2025#2",
+   "rel": "supports",
+   "reason": "ใช้กรอบ spread Y − βX พร้อมทดสอบ cointegration ก่อนเทรดแบบเดียวกับสไลด์ Marupanthorn"
+  },
+  {
+   "from": 2,
+   "to": "popquants-statistical-arbitrage-workshop-2026#3",
+   "rel": "supports",
+   "reason": "Distance Method ใช้ spread 1:1 โดยไม่ประมาณ hedge ratio เหมือนแนว 1:1 ของ PopQuants"
+  }
+ ]
+}

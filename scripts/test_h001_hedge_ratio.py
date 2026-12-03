@@ -65,6 +65,7 @@ FIELD_ORDER = [
     "top_pairs", "z_window", "entry_z", "exit_z", "costs_bps", "short_borrow_bps_pa",
     "sample", "sharpe", "gross_sharpe", "ann_return", "t_stat", "nw_t_stat", "max_dd",
     "turnover", "break_even_bps", "diff_sharpe_vs_ew", "p_hac_vs_ew", "p_boot_vs_ew",
+    "sharpe_exact", "diff_sharpe_vs_ew_exact", "p_hac_vs_ew_exact", "p_boot_vs_ew_exact",
     "next_open_sharpe", "known_biases", "reviewer_verdict", "run_at", "tags",
 ]
 METRICS = ["sharpe", "ann_return", "t_stat", "max_dd"]
@@ -986,6 +987,11 @@ def main() -> int:
         "diff_sharpe_vs_ew": round(diff_stats["diff_sharpe"], 3),
         "p_hac_vs_ew": round(diff_stats["p_hac_onesided"], 4),
         "p_boot_vs_ew": round(diff_stats["p_boot_onesided"], 4),
+        # unrounded values used by scripts/h001_kill_criteria.py (H-001 deviation D-2); rounded fields above are for display
+        "sharpe_exact": float(stats["sharpe"]),
+        "diff_sharpe_vs_ew_exact": float(diff_stats["diff_sharpe"]),
+        "p_hac_vs_ew_exact": float(diff_stats["p_hac_onesided"]),
+        "p_boot_vs_ew_exact": float(diff_stats["p_boot_onesided"]),
         "next_open_sharpe": round(stats["next_open_sharpe"], 3) if stats["next_open_sharpe"] is not None else "",
         "known_biases": biases,
         "reviewer_verdict": "pending",

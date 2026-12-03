@@ -12,9 +12,10 @@ Kill criteria (H-001 Pre-registration, frontmatter `kill_criteria`), on `out_of_
     3. net_sharpe(candidate) > 0
   H-001 survives when at least one candidate passes all three.
 
-Inputs come from frontmatter fields `variant`, `sample`, `sharpe`, `p_hac_vs_ew`, `p_boot_vs_ew`, `diff_sharpe_vs_ew`,
-`reviewer_verdict`, `known_biases`, `code_ref`. The test script rounds p-values to 4 decimals and Sharpe to 3, so the
-script marks a criterion BOUNDARY when rounding alone could flip it; such a case must be resolved before deciding.
+Inputs come from frontmatter fields `variant`, `sample`, `reviewer_verdict`, `known_biases`, `code_ref` and the
+unrounded `sharpe_exact`, `p_hac_vs_ew_exact`, `p_boot_vs_ew_exact`, `diff_sharpe_vs_ew_exact` (added by H-001 deviation
+D-2). A note without `*_exact` falls back to the rounded fields (p 4 decimals, Sharpe 3); the script then marks a
+criterion BOUNDARY when rounding alone could flip it, and such a case must be resolved before deciding.
 
 Usage:
   uv run python scripts/h001_kill_criteria.py                       # out_of_sample (the decision sample)
@@ -59,6 +60,13 @@ def read_meta(path: Path) -> dict:
     return yaml.safe_load(text[3:end]) or {}
 
 
+def value(meta: dict, field: str) -> tuple[float, bool]:
+    """(value, exact): prefer the unrounded `<field>_exact`, fall back to the rounded field."""
+    if meta.get(f"{field}_exact") not in (None, ""):
+        return float(meta[f"{field}_exact"]), True
+    return float(meta[field]), False
+
+
 def has_run(meta: dict) -> bool:  # same rule as test_h001_hedge_ratio.py
     return bool(meta.get("run_at")) or any(meta.get(k) not in (None, "") for k in ("sharpe", "ann_return", "t_stat", "max_dd"))
 
@@ -97,21 +105,24 @@ def evaluate(chosen: dict[str, tuple[str, dict]], sample: str) -> int:
         warnings.append(f"code_ref ไม่ตรงกันระหว่าง experiment: {sorted(map(str, refs))}")
 
     print(f"== {HYPOTHESIS} kill criteria · sample = {sample} · alpha = {ALPHA} · Holm m = {len(CANDIDATES)}")
-    print(f"  baseline `{BASELINE}`: {base_id} · net sharpe {base['sharpe']}")
-    adjusted = {}
+    sr_b, sr_b_exact = value(base, "sharpe")
+    print(f"  baseline `{BASELINE}`: {base_id} · net sharpe {sr_b:.6g}")
+    adjusted, p_exact = {}, {}
     for field, label in P_TESTS:
-        raw = {v: float(chosen[v][1][field]) for v in CANDIDATES}
+        got = {v: value(chosen[v][1], field) for v in CANDIDATES}
+        raw = {v: got[v][0] for v in CANDIDATES}
+        p_exact[field] = all(e for _, e in got.values())
         adjusted[field] = holm(raw)
-        print(f"  {label} ({field}): " + " · ".join(
-            f"{v} raw {raw[v]:.4f} → Holm {adjusted[field][v]:.4f}" for v in CANDIDATES))
+        print(f"  {label} ({field}{'_exact' if p_exact[field] else ' ปัด 4 ตำแหน่ง'}): " + " · ".join(
+            f"{v} raw {raw[v]:.6g} → Holm {adjusted[field][v]:.6g}" for v in CANDIDATES))
 
     survivors = []
     for v in CANDIDATES:
         eid, m = chosen[v]
-        sr, sr_b = float(m["sharpe"]), float(base["sharpe"])
+        sr, sr_exact = value(m, "sharpe")
         c1 = sr > sr_b
-        c1_edge = abs(sr - sr_b) <= 2 * SR_ROUND
-        diff = m.get("diff_sharpe_vs_ew")
+        c1_edge = not (sr_exact and sr_b_exact) and abs(sr - sr_b) <= 2 * SR_ROUND
+        diff = m.get("diff_sharpe_vs_ew_exact", m.get("diff_sharpe_vs_ew"))
         if diff not in (None, "") and (float(diff) > 0) != c1 and not c1_edge:
             warnings.append(f"{eid}: ทิศของ diff_sharpe_vs_ew ({diff}) ไม่ตรงกับการเทียบ sharpe ของสองไฟล์ ตรวจว่าใช้ข้อมูลชุดเดียวกัน")
         c2_parts, c2_edge = [], False
@@ -119,16 +130,18 @@ def evaluate(chosen: dict[str, tuple[str, dict]], sample: str) -> int:
             a = adjusted[field][v]
             c2_parts.append(a < ALPHA)
             # Holm multiplies by at most m, so rounding error in the adjusted value is at most m * P_ROUND
-            c2_edge |= abs(a - ALPHA) <= len(CANDIDATES) * P_ROUND
+            c2_edge |= not p_exact[field] and abs(a - ALPHA) <= len(CANDIDATES) * P_ROUND
         c2 = all(c2_parts)
         c3 = sr > 0
-        c3_edge = abs(sr) <= SR_ROUND
+        c3_edge = not sr_exact and abs(sr) <= SR_ROUND
         passed = c1 and c2 and c3
         tag = lambda ok, edge: ("PASS" if ok else "FAIL") + (" (BOUNDARY)" if edge else "")
-        print(f"  `{v}` ({eid}): net sharpe {sr}")
-        print(f"    1. net_sharpe > ew_1to1 ({sr} vs {sr_b}): {tag(c1, c1_edge)}")
+        if not (sr_exact and sr_b_exact and all(p_exact.values())):
+            warnings.append(f"{eid} (`{v}`) หรือ baseline ไม่มีฟิลด์ *_exact ใช้ค่าที่ปัดแทน (experiment ก่อน D-2)")
+        print(f"  `{v}` ({eid}): net sharpe {sr:.6g}")
+        print(f"    1. net_sharpe > ew_1to1 ({sr:.6g} vs {sr_b:.6g}): {tag(c1, c1_edge)}")
         print(f"    2. Holm p < {ALPHA} ทั้งสองวิธี "
-              f"(HAC {adjusted['p_hac_vs_ew'][v]:.4f}, boot {adjusted['p_boot_vs_ew'][v]:.4f}): {tag(c2, c2_edge)}")
+              f"(HAC {adjusted['p_hac_vs_ew'][v]:.6g}, boot {adjusted['p_boot_vs_ew'][v]:.6g}): {tag(c2, c2_edge)}")
         print(f"    3. net_sharpe > 0: {tag(c3, c3_edge)}")
         if c1_edge or c2_edge or c3_edge:
             warnings.append(f"{eid} (`{v}`): มีเกณฑ์ที่ค่าอยู่ในระยะปัดเศษ ต้องหาค่าที่ไม่ปัดก่อนตัดสิน")
@@ -147,10 +160,13 @@ def evaluate(chosen: dict[str, tuple[str, dict]], sample: str) -> int:
 
 
 # ---------------------------------------------------------------- self-test
-def _note(eid, variant, sample, sharpe, p_hac, p_boot, diff, verdict="pass"):
+def _note(eid, variant, sample, sharpe, p_hac, p_boot, diff, verdict="pass", exact=None):
     fm = dict(type="experiment", id=eid, hypothesis=f"[[{HYPOTHESIS}]]", trial_no=1, code_ref="abc123", variant=variant,
-              sample=sample, sharpe=sharpe, diff_sharpe_vs_ew=diff, p_hac_vs_ew=p_hac, p_boot_vs_ew=p_boot,
-              known_biases=["broker-delisted-coverage-unverified"], reviewer_verdict=verdict, run_at="2026-12-03T00:00:00Z")
+              sample=sample, sharpe=round(sharpe, 3), diff_sharpe_vs_ew=round(diff, 3), p_hac_vs_ew=round(p_hac, 4),
+              p_boot_vs_ew=round(p_boot, 4), known_biases=["broker-delisted-coverage-unverified"],
+              reviewer_verdict=verdict, run_at="2026-12-03T00:00:00Z")
+    if exact:  # like test_h001_hedge_ratio.py after D-2
+        fm.update(sharpe_exact=sharpe, diff_sharpe_vs_ew_exact=diff, p_hac_vs_ew_exact=p_hac, p_boot_vs_ew_exact=p_boot)
     return "---\n" + yaml.safe_dump(fm, sort_keys=False) + "---\n\n# " + eid + "\n"
 
 
@@ -213,11 +229,18 @@ def self_test() -> int:
                "E-3": _note("E-3", "rolling_ret_ols_60d", o, 0.20, 0.40, 0.45, -0.10)})
     if not out.startswith("ERR") or "--use" not in out:
         fails.append("duplicate case\n" + out)
+    # exact fields decide a case that rounding hides: raw p 0.024996 rounds to 0.0250 (Holm 0.05 → FAIL),
+    # but the exact Holm value 0.049992 < 0.05 → PASS, with no BOUNDARY flag
+    out = run({"E-1": _note("E-1", BASELINE, o, 0.30, 0.5, 0.5, 0.0, exact=True),
+               "E-2": _note("E-2", "static_ret_ols", o, 0.60, 0.024996, 0.01, 0.30, exact=True),
+               "E-3": _note("E-3", "rolling_ret_ols_60d", o, 0.20, 0.40, 0.45, -0.10, exact=True)})
+    if "ไม่เข้าเงื่อนไข reject" not in out or "BOUNDARY" in out or "ไม่มีฟิลด์ *_exact" in out:
+        fails.append("exact case\n" + out)
 
     if fails:
         print("FAIL:\n" + "\n".join(fails))
         return 1
-    print("PASS: H-001 kill-criteria self-test (Holm values, survive, Holm-reject, negative Sharpe, boundary, duplicates)")
+    print("PASS: H-001 kill-criteria self-test (Holm values, survive, Holm-reject, negative Sharpe, boundary, duplicates, exact fields)")
     return 0
 
 

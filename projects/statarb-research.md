@@ -33,6 +33,7 @@ created: 2026-11-30
 - 2026-12-01: หลัง ingest [[zhu-2026-graph-factor-statarb]] (ครบหมวด graph pair selection 6 ชิ้น) ตัดสินวิธีทดสอบนัยสำคัญในข้อ 9, บังคับ ablation แบบไม่มี graph ในข้อ 8 และขยายกติกา bi-temporal ในข้อ 2 · ยังไม่มี experiment
 - 2026-12-02: ingest paper ด้าน hedge ratio และ state-space เพิ่ม 5 ชิ้น · เขียนสคริปต์ `scripts/test_h001_hedge_ratio.py` (พร้อม unit test กัน phantom mean reversion) และ **pre-register [[H-001]]** เป็นข้อแรกของโปรเจกต์ · รอส่งออกข้อมูล S&P 500 point-in-time จาก pipeline uSMART ลง `data/usmart_sp500/` เพื่อรัน experiment แรก
 - 2026-12-03: ตรวจแหล่งข้อมูลฟรีสำหรับ universe และราคาของ [[H-001]] (Farrell, Wikipedia ย้อนหลัง, Tiingo) ด้วย `scripts/check_sp500_sources.py` · ผลอยู่ในข้อ 2 ของโปรโตคอล · ยังไม่ได้เลือกแหล่งราคา และยังไม่มีแหล่งฟรีที่ให้ delisting return · ยังไม่มี experiment
+- 2026-12-03: เขียนสเปกข้อมูลที่ฝั่งโค้ดต้องส่งออกให้ [[H-001]] ([[h001-data-export-spec]]) · พบว่าข้อมูลต้องเริ่ม 2008-08 · เหลือ 3 เรื่องต้องตัดสินก่อนส่งออก (ช่วงเริ่ม, วิธีปรับปันผล, sector ณ เวลานั้น) · ยังไม่มี experiment
 
 ## งานของโปรเจกต์นี้
 **idea**

@@ -197,7 +197,7 @@ created: 2026-11-30
 - [ ] เขียนสคริปต์ตรวจความผิดปกติของราคาและ volume (ข้อ 2) และรันก่อน experiment แรก · เขียนแล้ว 2026-12-03 (`scripts/check_price_anomalies.py`, ข้อ 11) ยืนยันค่าเกณฑ์แล้ว 2026-12-03 · ยังไม่ได้รันกับข้อมูลจริง
 - [ ] environment ของ vault ไม่มี `pyarrow` จึงอ่าน `prices.parquet` / `membership.parquet` ไม่ได้ (พบ 2026-12-03) · ส่งออกข้อมูลเป็น `.csv.gz` หรือขอเพิ่ม dependency ที่ repo ฐาน
 - [ ] universe
-- [ ] ยืนยันไฟล์ review ของ membership [[H-001]]: `scripts/h001_cik_review.csv` (30 แถว), `scripts/h001_ticker_alias_review.csv` (17 แถว), `scripts/h001_membership_exclusions.csv` (1 แถว)
+- [x] ยืนยันไฟล์ review ของ membership [[H-001]]: `scripts/h001_cik_review.csv` (30 แถว), `scripts/h001_ticker_alias_review.csv` (17 แถว), `scripts/h001_membership_exclusions.csv` (1 แถว) · ผู้ใช้ยืนยันทั้ง 3 ไฟล์ตามที่เสนอ 2026-12-03
 - [ ] ตัดสินว่าจะแยก asset ที่เหตุการณ์บริษัท (แยกตัว/ควบรวม) หรือไม่ เช่น FOXA 2008–2025 ครอบสามบริษัท
 - [ ] ช่วง in-sample / out-of-sample
 - [ ] ขนาด embedding และ K

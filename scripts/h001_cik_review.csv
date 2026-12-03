@@ -1,31 +1,31 @@
 ticker,first_month,cik,evidence,decided_by
-DDS,2008-08,0000028917,"SEC name DILLARD'S, INC. (former DILLARDS INC); 10-K 1994..2026 covers listing 2008",claude-opus-5-5 · pending user confirmation
-BUD,2008-08,0000310569,"former ANHEUSER-BUSCH COMPANIES, INC.; 10-K 1994..2008 covers listing 2008; CIK 6627 has no 10-K",claude-opus-5-5 · pending user confirmation
-WWY,2008-08,0000108601,"WRIGLEY WM JR CO (former WRIGLEY WILLIAM JR CO); 10-K 1994..2008 covers listing 2008; others are individuals",claude-opus-5-5 · pending user confirmation
-LIZ,2008-08,0000352363,"former CLAIBORNE LIZ INC (now Kate Spade & Co); 10-K 1994..2017; CIK 1170403 has no 10-K",claude-opus-5-5 · pending user confirmation
-ABI,2008-08,0000077551,"former APPLERA CORP; 10-K 1994..2008 covers listing 2008..2009-02; CIK 719545 has no 10-K",claude-opus-5-5 · pending user confirmation
-GGP,2008-08,0000895648,"GGP Inc. fka GENERAL GROWTH PROPERTIES INC; 10-K 1997..2010 covers listing; CIK 1496048 (New GGP) files from 2011",claude-opus-5-5 · pending user confirmation
-MER,2008-08,0000065100,"MERRILL LYNCH & CO., INC.; 10-K 1994..2013 covers listing; other candidates have no 10-K",claude-opus-5-5 · pending user confirmation
-RIG,2008-08,0001083269,"former TRANSOCEAN INC; 10-K 2000..2009 covers listing 2008-08..2009-02; Transocean Ltd (1451505) files from 2009 and is the later listing",claude-opus-5-5 · pending user confirmation
-GM,2008-08,0000040730,"Motors Liquidation Co, former GENERAL MOTORS CORP; 10-K 1994..2020 covers listing 2008-08..2009-05; General Motors Co (1467858) files from 2010",claude-opus-5-5 · pending user confirmation
-IR,2008-08,0001160497,"INGERSOLL RAND CO LTD; 10-K 2002..2009 covers listing 2008-08..2009-06; Ingersoll-Rand plc (1466258) files from 2010",claude-opus-5-5 · pending user confirmation
-DYN,2008-08,0001379895,"DYNEGY INC. (former Dynegy Acquisition); 10-K 2008..2018 covers listing; Dynegy Holdings is a subsidiary name, not the listed parent",claude-opus-5-5 · pending user confirmation
-CBE,2008-08,0001141982,"Cooper Industries plc, former COOPER INDUSTRIES LTD; 10-K 2003..2012 covers listing; other Cooper CIKs have no 10-K in the window",claude-opus-5-5 · pending user confirmation
-CBE,2011-11,0001141982,"same company as the 2008-08 CBE run; 10-K 2003..2012 covers listing 2011-11..2012-11",claude-opus-5-5 · pending user confirmation
-XTO,2008-08,0000868809,"XTO ENERGY INC (former CROSS TIMBERS OIL CO); 10-K 1997..2010; runner-up is an unrelated shell (former Cannamed)",claude-opus-5-5 · pending user confirmation
-SII,2008-08,0000721083,"SMITH INTERNATIONAL INC; 10-K 1994..2010 covers listing; runner-up Serco Services (former SI INTERNATIONAL) is a different company",claude-opus-5-5 · pending user confirmation
-KG,2008-08,0001047699,"KING PHARMACEUTICALS INC; 10-K 1999..2010 covers listing; Valeant matched only on the word PHARMACEUTICALS",claude-opus-5-5 · pending user confirmation
-Q,2008-08,0001037949,"QWEST COMMUNICATIONS INTERNATIONAL INC; 10-K 1998..2013 covers listing; higher-scored candidates have no 10-K",claude-opus-5-5 · pending user confirmation
-MI,2008-08,0001399315,"MARSHALL & ILSLEY CORP (former NEW M&I CORP); 10-K 2008..2011 covers listing; CIK 62741 stopped 10-K in 2007",claude-opus-5-5 · pending user confirmation
-AKS,2008-08,0000918160,"former AK STEEL HOLDING CORP; 10-K 1997..2020; CIK 918192 has no 10-K",claude-opus-5-5 · pending user confirmation
-MHS,2008-08,0001170650,"MEDCO HEALTH SOLUTIONS INC; 10-K 2004..2012 covers listing; Endo matched only on HEALTH SOLUTIONS",claude-opus-5-5 · pending user confirmation
-ANR,2011-06,0001301063,"Alpha Natural Resources, Inc. (former Foundation Coal Holdings); 10-K 2005..2015 covers listing 2011..2012; the /Old CIK stopped in 2009",claude-opus-5-5 · pending user confirmation
-LXK,2008-08,0001001288,"LEXMARK INTERNATIONAL INC /KY/; 10-K 1997..2016 covers listing; CIK 1060259 has no 10-K",claude-opus-5-5 · pending user confirmation
-SUN,2008-08,0000095304,"SUNOCO INC (former SUN CO INC); 10-K 1994..2012 covers listing; Sunoco LP files from 2013",claude-opus-5-5 · pending user confirmation
-DF,2008-08,0000931336,"DEAN FOODS CO (former SUIZA FOODS CORP); 10-K 1997..2020 covers listing; CIK 27500 (Dean Holding) stopped in 2006",claude-opus-5-5 · pending user confirmation
-PCS,2009-07,0001283699,"T-Mobile US, former METROPCS COMMUNICATIONS INC; 10-K 2006..2026 covers listing; Entropic matched only on COMMUNICATIONS",claude-opus-5-5 · pending user confirmation
-HNZ,2008-08,0000046640,"Kraft Heinz Foods Co, former HEINZ H J CO; 10-K 1994..2014 covers listing 2008..2013; Kraft Heinz Co files from 2016",claude-opus-5-5 · pending user confirmation
-LTD,2008-08,0000701985,"Bath & Body Works, former L Brands / LIMITED BRANDS INC; 10-K 1994..2026 covers listing",claude-opus-5-5 · pending user confirmation
-JCP,2008-08,0001166126,"Old COPPER Company, former J C PENNEY CO INC; 10-K 2002..2020 covers listing; CIK 77182 stopped in 2001",claude-opus-5-5 · pending user confirmation
-FNM,2008-08,0000310522,"SEC CIK 0000310522 name FEDERAL NATIONAL MORTGAGE ASSOCIATION FANNIE MAE; Wikipedia name Fannie Mae; name lookup missed it because the SEC name does not start with Fannie",claude-opus-5-5 · pending user confirmation
-ESV,2008-08,0000314808,"SEC CIK 0000314808 Valaris Ltd, former names Ensco International plc / Ensco plc; 10-K 1995..2026 covers listing 2008-08..2009-11; name lookup missed it (subsidiaries ranked higher)",claude-opus-5-5 · pending user confirmation
+DDS,2008-08,0000028917,"SEC name DILLARD'S, INC. (former DILLARDS INC); 10-K 1994..2026 covers listing 2008",claude-opus-5-5 · confirmed by user 2026-12-03
+BUD,2008-08,0000310569,"former ANHEUSER-BUSCH COMPANIES, INC.; 10-K 1994..2008 covers listing 2008; CIK 6627 has no 10-K",claude-opus-5-5 · confirmed by user 2026-12-03
+WWY,2008-08,0000108601,"WRIGLEY WM JR CO (former WRIGLEY WILLIAM JR CO); 10-K 1994..2008 covers listing 2008; others are individuals",claude-opus-5-5 · confirmed by user 2026-12-03
+LIZ,2008-08,0000352363,"former CLAIBORNE LIZ INC (now Kate Spade & Co); 10-K 1994..2017; CIK 1170403 has no 10-K",claude-opus-5-5 · confirmed by user 2026-12-03
+ABI,2008-08,0000077551,"former APPLERA CORP; 10-K 1994..2008 covers listing 2008..2009-02; CIK 719545 has no 10-K",claude-opus-5-5 · confirmed by user 2026-12-03
+GGP,2008-08,0000895648,"GGP Inc. fka GENERAL GROWTH PROPERTIES INC; 10-K 1997..2010 covers listing; CIK 1496048 (New GGP) files from 2011",claude-opus-5-5 · confirmed by user 2026-12-03
+MER,2008-08,0000065100,"MERRILL LYNCH & CO., INC.; 10-K 1994..2013 covers listing; other candidates have no 10-K",claude-opus-5-5 · confirmed by user 2026-12-03
+RIG,2008-08,0001083269,"former TRANSOCEAN INC; 10-K 2000..2009 covers listing 2008-08..2009-02; Transocean Ltd (1451505) files from 2009 and is the later listing",claude-opus-5-5 · confirmed by user 2026-12-03
+GM,2008-08,0000040730,"Motors Liquidation Co, former GENERAL MOTORS CORP; 10-K 1994..2020 covers listing 2008-08..2009-05; General Motors Co (1467858) files from 2010",claude-opus-5-5 · confirmed by user 2026-12-03
+IR,2008-08,0001160497,"INGERSOLL RAND CO LTD; 10-K 2002..2009 covers listing 2008-08..2009-06; Ingersoll-Rand plc (1466258) files from 2010",claude-opus-5-5 · confirmed by user 2026-12-03
+DYN,2008-08,0001379895,"DYNEGY INC. (former Dynegy Acquisition); 10-K 2008..2018 covers listing; Dynegy Holdings is a subsidiary name, not the listed parent",claude-opus-5-5 · confirmed by user 2026-12-03
+CBE,2008-08,0001141982,"Cooper Industries plc, former COOPER INDUSTRIES LTD; 10-K 2003..2012 covers listing; other Cooper CIKs have no 10-K in the window",claude-opus-5-5 · confirmed by user 2026-12-03
+CBE,2011-11,0001141982,"same company as the 2008-08 CBE run; 10-K 2003..2012 covers listing 2011-11..2012-11",claude-opus-5-5 · confirmed by user 2026-12-03
+XTO,2008-08,0000868809,"XTO ENERGY INC (former CROSS TIMBERS OIL CO); 10-K 1997..2010; runner-up is an unrelated shell (former Cannamed)",claude-opus-5-5 · confirmed by user 2026-12-03
+SII,2008-08,0000721083,"SMITH INTERNATIONAL INC; 10-K 1994..2010 covers listing; runner-up Serco Services (former SI INTERNATIONAL) is a different company",claude-opus-5-5 · confirmed by user 2026-12-03
+KG,2008-08,0001047699,"KING PHARMACEUTICALS INC; 10-K 1999..2010 covers listing; Valeant matched only on the word PHARMACEUTICALS",claude-opus-5-5 · confirmed by user 2026-12-03
+Q,2008-08,0001037949,"QWEST COMMUNICATIONS INTERNATIONAL INC; 10-K 1998..2013 covers listing; higher-scored candidates have no 10-K",claude-opus-5-5 · confirmed by user 2026-12-03
+MI,2008-08,0001399315,"MARSHALL & ILSLEY CORP (former NEW M&I CORP); 10-K 2008..2011 covers listing; CIK 62741 stopped 10-K in 2007",claude-opus-5-5 · confirmed by user 2026-12-03
+AKS,2008-08,0000918160,"former AK STEEL HOLDING CORP; 10-K 1997..2020; CIK 918192 has no 10-K",claude-opus-5-5 · confirmed by user 2026-12-03
+MHS,2008-08,0001170650,"MEDCO HEALTH SOLUTIONS INC; 10-K 2004..2012 covers listing; Endo matched only on HEALTH SOLUTIONS",claude-opus-5-5 · confirmed by user 2026-12-03
+ANR,2011-06,0001301063,"Alpha Natural Resources, Inc. (former Foundation Coal Holdings); 10-K 2005..2015 covers listing 2011..2012; the /Old CIK stopped in 2009",claude-opus-5-5 · confirmed by user 2026-12-03
+LXK,2008-08,0001001288,"LEXMARK INTERNATIONAL INC /KY/; 10-K 1997..2016 covers listing; CIK 1060259 has no 10-K",claude-opus-5-5 · confirmed by user 2026-12-03
+SUN,2008-08,0000095304,"SUNOCO INC (former SUN CO INC); 10-K 1994..2012 covers listing; Sunoco LP files from 2013",claude-opus-5-5 · confirmed by user 2026-12-03
+DF,2008-08,0000931336,"DEAN FOODS CO (former SUIZA FOODS CORP); 10-K 1997..2020 covers listing; CIK 27500 (Dean Holding) stopped in 2006",claude-opus-5-5 · confirmed by user 2026-12-03
+PCS,2009-07,0001283699,"T-Mobile US, former METROPCS COMMUNICATIONS INC; 10-K 2006..2026 covers listing; Entropic matched only on COMMUNICATIONS",claude-opus-5-5 · confirmed by user 2026-12-03
+HNZ,2008-08,0000046640,"Kraft Heinz Foods Co, former HEINZ H J CO; 10-K 1994..2014 covers listing 2008..2013; Kraft Heinz Co files from 2016",claude-opus-5-5 · confirmed by user 2026-12-03
+LTD,2008-08,0000701985,"Bath & Body Works, former L Brands / LIMITED BRANDS INC; 10-K 1994..2026 covers listing",claude-opus-5-5 · confirmed by user 2026-12-03
+JCP,2008-08,0001166126,"Old COPPER Company, former J C PENNEY CO INC; 10-K 2002..2020 covers listing; CIK 77182 stopped in 2001",claude-opus-5-5 · confirmed by user 2026-12-03
+FNM,2008-08,0000310522,"SEC CIK 0000310522 name FEDERAL NATIONAL MORTGAGE ASSOCIATION FANNIE MAE; Wikipedia name Fannie Mae; name lookup missed it because the SEC name does not start with Fannie",claude-opus-5-5 · confirmed by user 2026-12-03
+ESV,2008-08,0000314808,"SEC CIK 0000314808 Valaris Ltd, former names Ensco International plc / Ensco plc; 10-K 1995..2026 covers listing 2008-08..2009-11; name lookup missed it (subsidiaries ranked higher)",claude-opus-5-5 · confirmed by user 2026-12-03

@@ -181,7 +181,7 @@ created: 2026-11-30
   · ค่าเกณฑ์เริ่มต้นที่ผู้เขียนสคริปต์ตั้ง (ยังไม่ได้ยืนยัน): ผลตอบแทนรายวัน ≥ 50% · spike ≥ 25% แล้วกลับ ≥ 20% วันถัดไป · ช่องว่าง ≥ 5 วันทำการ · ราคาเดิมซ้ำ ≥ 5 วัน · volume เป็นศูนย์ ≥ 5 วัน · dollar volume ต่ำกว่า 1% ของ median สมาชิกเดือนเดียวกัน ≥ 3 เดือน
   · ต้องยืนยันหรือแก้ค่าเกณฑ์ก่อนรันกับข้อมูลจริง และบันทึกรายชื่อหุ้นที่ตัดหรือแก้พร้อมเหตุผลก่อน trial แรก
 - `scripts/h001_kill_criteria.py [--sample out_of_sample|in_sample] [--use E-xxx ...]` ตรวจ kill criteria ทั้ง 3 ข้อของ [[H-001]] จาก frontmatter ของ experiment (ปรับ p-value แบบ Holm–Bonferroni m = 2 แยกตาม HAC และ bootstrap)
-  อ่านอย่างเดียว ไม่ตัดสินสถานะเอง · ปฏิเสธเมื่อ variant ใดมีหลาย experiment จนกว่าจะเลือกด้วย `--use` · เตือนเมื่อ Reviewer ยังไม่ pass, `code_ref` ไม่ตรงกัน หรือค่าอยู่ในระยะที่การปัดเศษ (p 4 ตำแหน่ง, Sharpe 3 ตำแหน่ง) พลิกผลได้ (เพิ่ม 2026-12-03 · self-test ผ่าน)
+  อ่านอย่างเดียว ไม่ตัดสินสถานะเอง · ปฏิเสธเมื่อ variant ใดมีหลาย experiment จนกว่าจะเลือกด้วย `--use` · เตือนเมื่อ Reviewer ยังไม่ pass หรือ `code_ref` ไม่ตรงกัน · ใช้ฟิลด์ `*_exact` ที่ไม่ปัดเศษ (D-2 ของ [[H-001]]) ถ้าไม่มีจะใช้ค่าที่ปัดและติดป้าย BOUNDARY เมื่อการปัดพลิกผลได้ (เพิ่ม 2026-12-03 · self-test ผ่าน)
 
 ### 12. ต้องตัดสินก่อนใช้ v1 ได้
 - [x] วันเริ่มใช้ข้อมูล 13F และวิธีจัดการ amendment (2026-12-01: bi-temporal ตามวันยื่นจริง)
@@ -240,6 +240,7 @@ created: 2026-11-30
 | 2026-12-01 | โปรโตคอล v1 ข้อ 2: ข้อมูลรายงวดทุกชนิดใช้ตามวันเผยแพร่แบบ bi-temporal | ขยายกติกาของ 13F ให้ครอบคลุมข้อมูลที่อาจเพิ่มภายหลัง · กันปัญหาแบบ macro "ณ วันเดียวกัน" ใน [[zhu-2026-graph-factor-statarb]] (WP p. 10–12) | บทสนทนากับผู้ใช้ |
 | 2026-12-02 | Pre-register [[H-001]] แยกจาก 13F โดยใช้คู่ SSD ต่ำสุด 20 คู่ใน GICS sector เดียวกันบน S&P 500 point-in-time เทียบ `static_ret_ols` และ `rolling_ret_ols_60d` กับ `ew_1to1` (IS 2010–2018, OOS 2019–2025, ต้นทุน 5 bps + short borrow 50 bps/ปี) | แยกคำถาม hedge ratio ออกจาก 13F เด็ดขาด · คง gross exposure ตาม [[ramos-requena-2020-pair-formation]] (p. 5) · บังคับ leg P&L + random-walk null test ตาม [[shcherbyna-2026-phantom-mean-reversion]] (WP p. 2, 6) · ใช้ return OLS เลี่ยง spurious regression หลังเห็น OLS ระดับราคาไม่ชนะ 1:1 ใน [[rad-2016-pairs-trading]] และ [[clegg-2018-partial-cointegration]] | บทสนทนากับผู้ใช้ |
 | 2026-12-03 | [[H-001]] deviation D-1: รันโดยไม่มี delisting return (สคริปต์นับเป็น 0 ที่ราคาปิดวันสุดท้ายที่มีข้อมูล) และติดป้าย `broker-delisted-coverage-unverified` ทุก experiment · ไม่แก้ Pre-registration หรือ kill criteria | ตรวจแหล่งฟรีแล้วไม่มีแหล่งไหนให้ `delist_ret` (ข้อ 2 "ผลตรวจแหล่งข้อมูลฟรี") · บันทึกตอน trial ทั้ง vault = 0 · bias น่าจะทำให้ผลดีเกินจริงและกระทบ kill criteria ข้อ 3 มากที่สุด (interpretation เรา) | บทสนทนากับผู้ใช้ |
+| 2026-12-03 | [[H-001]] deviation D-2: test script เก็บ Sharpe, ผลต่าง Sharpe และ p-value แบบไม่ปัดเศษในฟิลด์ `*_exact` (commit `d29fa61`) และ `h001_kill_criteria.py` ใช้ค่าเหล่านี้ตัดสิน | การปัด p 4 ตำแหน่ง / Sharpe 3 ตำแหน่งพลิกผล kill criteria ได้เมื่อค่าชิดเกณฑ์ · ไม่เปลี่ยนการคำนวณ (dry-run บนข้อมูลจำลองก่อนและหลังแก้ได้เลขเท่ากัน) · บันทึกตอน trial ทั้ง vault = 0 | บทสนทนากับผู้ใช้ |
 
 ## คำถามที่ยังเปิด
 - สคริปต์ทดสอบของ hypothesis ต้องอยู่ใน `scripts/test_*.py` ของ vault

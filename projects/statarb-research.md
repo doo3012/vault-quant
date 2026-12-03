@@ -36,6 +36,7 @@ created: 2026-11-30
 - 2026-12-03: เขียนสเปกข้อมูลที่ฝั่งโค้ดต้องส่งออกให้ [[H-001]] ([[h001-data-export-spec]]) · พบว่าข้อมูลต้องเริ่ม 2008-08 · ตัดสินครบแล้ว: เริ่ม 2008-08 (D-3) · total return (D-4) · sector ณ เวลานั้น (D-5) · ยังไม่มี experiment
 - 2026-12-03: ตรวจไฟล์ราคานำร่องจากฝั่งโค้ด (uSmart `right=2`, 3 หุ้น) ด้วย `scripts/check_price_export.py` ผ่านทุกข้อ · เลือก uSmart `right=2` เป็นแหล่งราคาหุ้นที่ยังซื้อขาย · ยังขาดหุ้นที่ถูกถอด, CIK ของหุ้นที่ถูกถอด และ membership (ยังไม่ตัดสินว่าใครสร้าง) · ยังไม่มี experiment
 - 2026-12-03: vault สร้าง membership ของ [[H-001]] เอง (850 asset, 894 spell, ทุก spell มี CIK) ด้วย `scripts/build_h001_membership.py` + `scripts/sec_name_to_cik.py` · รอผู้ใช้ยืนยันไฟล์ review 3 ไฟล์ และรอฝั่งโค้ดติด asset_id ให้ราคาตาม `membership_assets.csv` · ยังไม่มี experiment
+- 2026-12-04: รับราคาชุดแรกจาก uSmart (165 หุ้น) · แก้ T, PANW และตัดแถวผิดบริษัทของ GEN, COHR ด้วย `scripts/fix_h001_prices.py` · ตรวจความผิดปกติด้วยเกณฑ์ที่ล็อกไว้แล้วไม่พบจุดอื่นที่ต้องแก้ · **ยังรัน trial แรกไม่ได้**: มีราคาแค่ 153 จาก 850 asset ใน membership และ asset_id ของราคายังไม่ตรงกับ membership
 
 ## งานของโปรเจกต์นี้
 **idea**
@@ -185,6 +186,7 @@ created: 2026-11-30
   · รันด้วยค่าเริ่มต้น ไม่ใส่ flag ปรับเกณฑ์ · ถ้าจะเปลี่ยนค่าเกณฑ์ต้องบันทึกในตาราง "การตัดสินใจสำคัญ" ก่อนรัน และห้ามเปลี่ยนหลังเห็นผล backtest
   · บันทึกรายชื่อหุ้นที่ตัดหรือแก้พร้อมเหตุผลก่อน trial แรก
 - `scripts/check_price_export.py <โฟลเดอร์ส่งออก> [--yahoo] [--anomalies]` ตรวจไฟล์ราคาที่ฝั่งโค้ดส่งออกกับสเปก [[h001-data-export-spec]] (sha256, ทศนิยม, ขอบเขตการปัดรายปี, ปฏิทิน) และเทียบผลตอบแทน ปันผล split ราคาเปิด มูลค่าซื้อขายกับ Yahoo · อ่านอย่างเดียว ไม่นับเป็น trial (เพิ่ม 2026-12-03)
+- `scripts/fix_h001_prices.py` ใช้ตารางตัดสิน `scripts/h001_price_fixes.csv` กับไฟล์ราคาที่ได้จากฝั่งโค้ด (`prices_source.csv.gz` เก็บไว้ไม่แก้) แล้วเขียน `prices.csv.gz` ที่สคริปต์ทดสอบอ่าน พร้อม MANIFEST · ไม่นับเป็น trial (เพิ่ม 2026-12-04)
 - `scripts/h001_kill_criteria.py [--sample out_of_sample|in_sample] [--use E-xxx ...]` ตรวจ kill criteria ทั้ง 3 ข้อของ [[H-001]] จาก frontmatter ของ experiment (ปรับ p-value แบบ Holm–Bonferroni m = 2 แยกตาม HAC และ bootstrap)
   อ่านอย่างเดียว ไม่ตัดสินสถานะเอง · ปฏิเสธเมื่อ variant ใดมีหลาย experiment จนกว่าจะเลือกด้วย `--use` · เตือนเมื่อ Reviewer ยังไม่ pass หรือ `code_ref` ไม่ตรงกัน · ใช้ฟิลด์ `*_exact` ที่ไม่ปัดเศษ (D-2 ของ [[H-001]]) ถ้าไม่มีจะใช้ค่าที่ปัดและติดป้าย BOUNDARY เมื่อการปัดพลิกผลได้ (เพิ่ม 2026-12-03 · self-test ผ่าน)
 
@@ -198,6 +200,7 @@ created: 2026-11-30
 - [ ] environment ของ vault ไม่มี `pyarrow` จึงอ่าน `prices.parquet` / `membership.parquet` ไม่ได้ (พบ 2026-12-03) · ส่งออกข้อมูลเป็น `.csv.gz` หรือขอเพิ่ม dependency ที่ repo ฐาน
 - [ ] universe
 - [x] ยืนยันไฟล์ review ของ membership [[H-001]]: `scripts/h001_cik_review.csv` (30 แถว), `scripts/h001_ticker_alias_review.csv` (17 แถว), `scripts/h001_membership_exclusions.csv` (1 แถว) · ผู้ใช้ยืนยันทั้ง 3 ไฟล์ตามที่เสนอ 2026-12-03
+- [ ] ฝั่งโค้ดส่งราคาให้ครบทุก asset ใน `membership_assets.csv` (ตอนนี้ 153 จาก 850) รวมราคาใต้ ticker เดิม เช่น Gen Digital ใต้ SYMC (2008–2019) และ NLOK (2019–2022) และติด asset_id ตาม `membership_assets.csv` ไม่ใช่ CIK ปัจจุบัน
 - [ ] ตัดสินว่าจะแยก asset ที่เหตุการณ์บริษัท (แยกตัว/ควบรวม) หรือไม่ เช่น FOXA 2008–2025 ครอบสามบริษัท
 - [ ] ช่วง in-sample / out-of-sample
 - [ ] ขนาด embedding และ K
@@ -254,6 +257,7 @@ created: 2026-11-30
 | 2026-12-03 | [[H-001]] D-5: GICS sector ณ วันสิ้นเดือนนั้น (Wikipedia revision ล่าสุดไม่เกินสิ้นเดือน) ห้ามค่าว่าง เติมจากเดือนก่อนหน้าหรือเดือนหลังพร้อมนับจำนวน | สอดคล้องกับ universe point-in-time และกัน look-ahead จาก sector ปัจจุบัน · สคริปต์แปลงค่าว่างเป็น sector `"nan"` · กติกาเติมค่าเป็นของเราเสนอ ผู้ใช้ตัดสินเรื่อง sector ณ เวลานั้น · บันทึกตอน trial = 0 | บทสนทนากับผู้ใช้ |
 | 2026-12-03 | [[H-001]] แหล่งราคาหุ้นที่ยังซื้อขาย: uSmart `right=2` (ปรับย้อนหลังจากวันเข้าตลาด รวม split + ปันผล) · volume = volume ดิบ × close ดิบ ÷ adj_close · asset_id = `CIK` 10 หลัก (+ `-ticker` สำหรับหุ้นต่าง class) ใช้ใน prices และ membership · ไม่ตั้ง deviation ใหม่ เพิ่มหมายเหตุใน D-4 | ฝั่งโค้ดพบว่า `right=1` ปัด 3 ตำแหน่งแล้วราคาอดีตคลาดหลายสิบ bps (ข้อกล่าวอ้าง ยังไม่ได้ตรวจซ้ำ) · vault ตรวจไฟล์ `right=2` นำร่อง 3 หุ้นกับ Yahoo แล้ว: total return จริง, ปัดคลาด < 0.08 bps, ราคาเปิดใช้ตัวคูณเดียวกัน, มูลค่าซื้อขายตรง ([[h001-data-export-spec]]) · หุ้นที่ถูกถอดยังไม่มีแหล่ง | คำขอจากฝั่งโค้ดผ่านผู้ใช้ · ประเมินโดย claude-opus-5-5 |
 | 2026-12-03 | [[H-001]] membership: vault สร้าง `membership.csv.gz` เอง จากรายชื่อ Farrell + sector ของ Wikipedia ณ สิ้นเดือน และยืนยันตัวตนบริษัทด้วย SEC EDGAR (ทางเลือกที่ 1) · CIK จาก Wikipedia + ชื่อเทียบ SEC + ตาราง review 3 ไฟล์ใน `scripts/` · ไม่จับคู่ด้วยช่วงเดือนที่ทับกัน | ผู้ใช้เลือกให้ vault สร้างและเลือกทางที่ 1 · Farrell ใช้ ticker ปัจจุบันแทน ticker ในอดีต 3.0% ของ member-month จึงต้องยืนยันด้วย CIK · ช่วงเดือนอย่างเดียวจับ APH เข้ากับ ASH ผิด · ไฟล์ review รอผู้ใช้ยืนยัน ([[h001-data-export-spec]]) | บทสนทนากับผู้ใช้ |
+| 2026-12-04 | [[H-001]] ข้อมูลราคาที่ผิด 4 ตัว (ผู้ใช้มอบให้ vault ตัดสิน): **แก้** T (ตัวคูณวันแยก WarnerMedia 2022-04-11) และ PANW (แถว 2024-12-13 ราคาครึ่งเดียวก่อน split) ด้วยการคูณค่าคงที่ให้ผลตอบแทนวันนั้นเท่ากับ Yahoo · **ตัด** แถว GEN ก่อน 2022-11-08 และ COHR ก่อน 2022-09-08 ที่เป็นราคาของบริษัทอื่นซึ่งเคยใช้ ticker นั้น | T และ PANW ผิดวันเดียว วันอื่นตรงกับ Yahoo · GEN และ COHR ก่อนช่องว่างต่างจาก Yahoo เกือบทุกวัน และ SEC ยืนยันว่า CIK เป็นของ Gen Digital (เดิม Symantec) และ Coherent Corp (เดิม II-VI) · ตารางตัดสิน `scripts/h001_price_fixes.csv` · ไฟล์ที่ได้รับเก็บไว้เป็น `prices_source.csv.gz` | ผู้ใช้มอบหมาย · ตัดสินโดย claude-opus-5-5 |
 
 ## คำถามที่ยังเปิด
 - สคริปต์ทดสอบของ hypothesis ต้องอยู่ใน `scripts/test_*.py` ของ vault

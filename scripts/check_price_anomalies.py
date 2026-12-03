@@ -226,11 +226,11 @@ def summarize(rep: pd.DataFrame, th: dict, inputs: list[Path], n_members: int) -
         return
     for check, g in rep.groupby("check"):
         print(f"    {check}: {len(g)} flags on {g.asset_id.nunique()} assets")
-    top = rep.groupby("asset_id").agg(ticker=("ticker", "first"), flags=("check", "size"),
+    top = rep.groupby("asset_id").agg(ticker=("ticker", "first"), n_flags=("check", "size"),
                                        checks=("check", lambda s: ",".join(sorted(set(s)))))
     print("  most-flagged assets:")
-    for a, r in top.sort_values("flags", ascending=False).head(25).iterrows():
-        print(f"    {a} ({r.ticker or '-'}): {r.flags} · {r.checks}")
+    for a, r in top.sort_values("n_flags", ascending=False).head(25).iterrows():
+        print(f"    {a} ({r.ticker or '-'}): {r.n_flags} · {r.checks}")
 
 
 # ---------------------------------------------------------------- self-test (synthetic data with planted anomalies)

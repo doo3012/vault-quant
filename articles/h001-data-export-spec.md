@@ -20,7 +20,7 @@ created: 2026-12-03
 
 ## สรุปสั้น
 - ส่งสองไฟล์ลง `data/usmart_sp500/` ของ vault (gitignored): `prices.csv.gz` และ `membership.csv.gz`
-  · ฝั่งโค้ดสร้างไฟล์ไว้ที่ `data/h001_export/` ของ repo โค้ด ต้องคัดลอกมาที่ `data/usmart_sp500/` ของ vault ก่อนรัน · MANIFEST ชุดแรกเขียนว่า `membership.csv.gz` "สร้างใน vault" ซึ่งต่างจากสเปกนี้ ยังไม่ได้ตัดสินว่าใครสร้าง
+  · ฝั่งโค้ดสร้าง `prices.csv.gz` ไว้ที่ `data/h001_export/` ของ repo โค้ด ต้องคัดลอกมาที่ `data/usmart_sp500/` ของ vault ก่อนรัน · **`membership.csv.gz` vault สร้างเอง (ตัดสิน 2026-12-03)** ดูหัวข้อ "การสร้าง membership ใน vault"
 - ช่วงข้อมูล **2008-08-01 ถึง 2025-12-31** ไม่ใช่ 2009-01 (เหตุผลในหัวข้อ "ช่วงเวลา")
 - ทุกหุ้นใช้ปฏิทินวันเทรดของตลาดสหรัฐชุดเดียวกัน ห้ามมีแถวในวันที่ตลาดปิด
 - ผูกทุกแถวด้วย `asset_id` ถาวรของบริษัท ไม่ใช่ ticker
@@ -71,6 +71,25 @@ created: 2026-12-03
 - open question: `right=2` ที่นับฐานจากวันเข้าตลาดน่าจะไม่เปลี่ยนราคาในอดีตเมื่อมีปันผลหรือ split ใหม่ (interpretation เรา จากนิยาม) ควรยืนยันด้วยการส่งออกซ้ำภายหลังแล้วเทียบช่วงที่ทับกัน
 
 ## ไฟล์ที่ 2: `membership.csv.gz`
+
+### การสร้าง membership ใน vault (ตัดสิน 2026-12-03)
+- คำสั่ง: `uv run python scripts/build_h001_membership.py --asset-map <repo โค้ด>/data/h001_export/asset_map.csv` (ใส่ `--offline` เพื่อใช้ไฟล์ที่ cache ไว้)
+  เขียน `membership.csv.gz`, `membership_assets.csv` (หนึ่งแถวต่อ spell: ticker, เดือนแรก–สุดท้าย, asset_id, cik, ที่มาของ CIK) และ `MANIFEST_membership.txt` ลง `data/usmart_sp500/`
+- **รายชื่อ:** ไฟล์ point-in-time ของ Farrell ที่ commit `a2430f2af0c7` สมาชิกของเดือนคือแถวล่าสุดที่ไม่เกินวันสุดท้ายของเดือน
+- **sector:** ตาราง Wikipedia revision ล่าสุดที่ไม่เกินสิ้นเดือน (D-5) · เดือนที่ไม่มีแถวของหุ้นตัวนั้นเติมจากเดือนอื่นของ asset เดียวกันตาม D-5
+- **ตัวตนของบริษัท (ทางเลือกที่ 1 ที่ผู้ใช้เลือก): ยืนยันกับ SEC EDGAR** · CIK มาจาก (1) คอลัมน์ CIK ของ Wikipedia ตั้งแต่ปี 2015 และแถวก่อนหน้าของ ticker เดียวกันที่ต่อเนื่องกัน
+  (2) ชื่อบริษัทเทียบกับรายชื่อของ SEC แล้วยืนยันด้วยชื่อเดิมและปีที่ยื่น 10-K (`scripts/sec_name_to_cik.py`) (3) ตารางที่ต้องให้คนยืนยัน 3 ไฟล์ใน `scripts/`:
+  `h001_cik_review.csv` (CIK ที่โมเดลเลือกจากหลักฐาน SEC), `h001_ticker_alias_review.csv` (ticker ของ Farrell ที่ไม่ตรงกับ Wikipedia เช่น AABA → YHOO), `h001_membership_exclusions.csv` (เดือนที่ตัดออก)
+  · SEC ต้องการ User-Agent ที่มีช่องทางติดต่อ สคริปต์อ่านจากตัวแปร `SEC_USER_AGENT` ที่ผู้ใช้ตั้งเอง ไม่เก็บค่าในไฟล์ใด
+- **กติกาการจับคู่ ticker ของ Farrell กับแถว Wikipedia:** (ก) ตาราง alias ที่ยืนยันแล้ว (ข) ticker เดียวกัน เว้นแต่ CIK ของแถวเป็นของหุ้นอีกตัวที่เป็นสมาชิกเดือนเดียวกัน (ค) CIK เดียวกัน
+  · **ไม่ใช้การจับคู่จากช่วงเดือนที่ทับกัน** เพราะทดลองแล้วจับ Amphenol (APH) เข้ากับแถวของ Ashland (ASH)
+- **ผลรอบแรก (fact, จาก MANIFEST 2026-12-03):** 104,860 แถว · 850 asset · 894 spell · สมาชิก 497–506 ตัวต่อเดือน · spell ที่ไม่มี CIK 0
+  · เติม sector จากเดือนก่อนหน้า 91 member-month และจากเดือนหลัง 508 member-month (D-5 กำหนดให้นับ) · แก้ตัวสะกด 2 แบบ (62 member-month)
+  · มีป้าย sector นอกรายชื่อมาตรฐาน 2 ป้ายที่คงไว้ตามที่พิมพ์: "Business Support Services" (2 เดือน) และ "Consumer Services" (3 เดือน) เพราะ D-5 อนุญาตแค่แก้ตัวสะกด
+- **ผลต่อไฟล์ราคา:** หุ้นหลายตัวเปลี่ยน CIK เมื่อตั้ง holding ใหม่ membership ใช้ CIK ที่ใช้นานที่สุดในช่วงข้อมูล ซึ่งต่างจาก CIK ปัจจุบันใน `asset_map.csv` ของฝั่งโค้ด 7 ตัว (CI, APA, FOXA, DIS, XOM, IR, BLK)
+  · **ฝั่งโค้ดต้องติด `asset_id` ให้ราคาตาม `membership_assets.csv` (ticker + ช่วงเดือน → asset_id)** ไม่ใช่ตาม CIK ปัจจุบัน ไม่อย่างนั้นหุ้นเหล่านี้จะไม่มีราคาในการทดสอบ
+- **ยังเปิด:** spell ของ Farrell บางตัวครอบหลายบริษัทที่เกิดจากการแยกหรือควบรวม (เช่น FOXA 2008–2025 ครอบ News Corp → 21st Century Fox → Fox Corp, WRK, AGN, VIAC)
+  ตอนนี้นับเป็น asset เดียวตาม ticker ของ Farrell ยังไม่ได้ตัดสินว่าจะแยก asset ที่เหตุการณ์บริษัทหรือไม่ (รายการ CIK ที่ไม่ตรงกันอยู่ใน MANIFEST หัวข้อ "CIK conflicts")
 ใช้รูปแบบรายเดือน หนึ่งแถวต่อ (เดือน, หุ้นที่เป็นสมาชิก)
 
 | คอลัมน์ | บังคับ | ชนิด | กติกา |

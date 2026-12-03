@@ -35,6 +35,7 @@ created: 2026-11-30
 - 2026-12-03: ตรวจแหล่งข้อมูลฟรีสำหรับ universe และราคาของ [[H-001]] (Farrell, Wikipedia ย้อนหลัง, Tiingo) ด้วย `scripts/check_sp500_sources.py` · ผลอยู่ในข้อ 2 ของโปรโตคอล · ยังไม่ได้เลือกแหล่งราคา และยังไม่มีแหล่งฟรีที่ให้ delisting return · ยังไม่มี experiment
 - 2026-12-03: เขียนสเปกข้อมูลที่ฝั่งโค้ดต้องส่งออกให้ [[H-001]] ([[h001-data-export-spec]]) · พบว่าข้อมูลต้องเริ่ม 2008-08 · ตัดสินครบแล้ว: เริ่ม 2008-08 (D-3) · total return (D-4) · sector ณ เวลานั้น (D-5) · ยังไม่มี experiment
 - 2026-12-03: ตรวจไฟล์ราคานำร่องจากฝั่งโค้ด (uSmart `right=2`, 3 หุ้น) ด้วย `scripts/check_price_export.py` ผ่านทุกข้อ · เลือก uSmart `right=2` เป็นแหล่งราคาหุ้นที่ยังซื้อขาย · ยังขาดหุ้นที่ถูกถอด, CIK ของหุ้นที่ถูกถอด และ membership (ยังไม่ตัดสินว่าใครสร้าง) · ยังไม่มี experiment
+- 2026-12-03: vault สร้าง membership ของ [[H-001]] เอง (850 asset, 894 spell, ทุก spell มี CIK) ด้วย `scripts/build_h001_membership.py` + `scripts/sec_name_to_cik.py` · รอผู้ใช้ยืนยันไฟล์ review 3 ไฟล์ และรอฝั่งโค้ดติด asset_id ให้ราคาตาม `membership_assets.csv` · ยังไม่มี experiment
 
 ## งานของโปรเจกต์นี้
 **idea**
@@ -196,6 +197,8 @@ created: 2026-11-30
 - [ ] เขียนสคริปต์ตรวจความผิดปกติของราคาและ volume (ข้อ 2) และรันก่อน experiment แรก · เขียนแล้ว 2026-12-03 (`scripts/check_price_anomalies.py`, ข้อ 11) ยืนยันค่าเกณฑ์แล้ว 2026-12-03 · ยังไม่ได้รันกับข้อมูลจริง
 - [ ] environment ของ vault ไม่มี `pyarrow` จึงอ่าน `prices.parquet` / `membership.parquet` ไม่ได้ (พบ 2026-12-03) · ส่งออกข้อมูลเป็น `.csv.gz` หรือขอเพิ่ม dependency ที่ repo ฐาน
 - [ ] universe
+- [ ] ยืนยันไฟล์ review ของ membership [[H-001]]: `scripts/h001_cik_review.csv` (30 แถว), `scripts/h001_ticker_alias_review.csv` (17 แถว), `scripts/h001_membership_exclusions.csv` (1 แถว)
+- [ ] ตัดสินว่าจะแยก asset ที่เหตุการณ์บริษัท (แยกตัว/ควบรวม) หรือไม่ เช่น FOXA 2008–2025 ครอบสามบริษัท
 - [ ] ช่วง in-sample / out-of-sample
 - [ ] ขนาด embedding และ K
 - [ ] เกณฑ์เปิด / ปิดสถานะ
@@ -250,6 +253,7 @@ created: 2026-11-30
 | 2026-12-03 | [[H-001]] D-4: ราคาปรับแบบ total return (split + ปันผลเงินสด) ทั้ง `adj_close` และ `adj_open` · `volume` ปรับเฉพาะ split | pre-registration เขียนแค่ "ปรับ corporate actions" · ขา short ต้องจ่ายปันผลตาม P&L จริง ราคาที่ไม่รวมปันผลทำให้คู่ที่ short หุ้นปันผลสูงดูดีเกินจริง · บันทึกตอน trial = 0 | บทสนทนากับผู้ใช้ |
 | 2026-12-03 | [[H-001]] D-5: GICS sector ณ วันสิ้นเดือนนั้น (Wikipedia revision ล่าสุดไม่เกินสิ้นเดือน) ห้ามค่าว่าง เติมจากเดือนก่อนหน้าหรือเดือนหลังพร้อมนับจำนวน | สอดคล้องกับ universe point-in-time และกัน look-ahead จาก sector ปัจจุบัน · สคริปต์แปลงค่าว่างเป็น sector `"nan"` · กติกาเติมค่าเป็นของเราเสนอ ผู้ใช้ตัดสินเรื่อง sector ณ เวลานั้น · บันทึกตอน trial = 0 | บทสนทนากับผู้ใช้ |
 | 2026-12-03 | [[H-001]] แหล่งราคาหุ้นที่ยังซื้อขาย: uSmart `right=2` (ปรับย้อนหลังจากวันเข้าตลาด รวม split + ปันผล) · volume = volume ดิบ × close ดิบ ÷ adj_close · asset_id = `CIK` 10 หลัก (+ `-ticker` สำหรับหุ้นต่าง class) ใช้ใน prices และ membership · ไม่ตั้ง deviation ใหม่ เพิ่มหมายเหตุใน D-4 | ฝั่งโค้ดพบว่า `right=1` ปัด 3 ตำแหน่งแล้วราคาอดีตคลาดหลายสิบ bps (ข้อกล่าวอ้าง ยังไม่ได้ตรวจซ้ำ) · vault ตรวจไฟล์ `right=2` นำร่อง 3 หุ้นกับ Yahoo แล้ว: total return จริง, ปัดคลาด < 0.08 bps, ราคาเปิดใช้ตัวคูณเดียวกัน, มูลค่าซื้อขายตรง ([[h001-data-export-spec]]) · หุ้นที่ถูกถอดยังไม่มีแหล่ง | คำขอจากฝั่งโค้ดผ่านผู้ใช้ · ประเมินโดย claude-opus-5-5 |
+| 2026-12-03 | [[H-001]] membership: vault สร้าง `membership.csv.gz` เอง จากรายชื่อ Farrell + sector ของ Wikipedia ณ สิ้นเดือน และยืนยันตัวตนบริษัทด้วย SEC EDGAR (ทางเลือกที่ 1) · CIK จาก Wikipedia + ชื่อเทียบ SEC + ตาราง review 3 ไฟล์ใน `scripts/` · ไม่จับคู่ด้วยช่วงเดือนที่ทับกัน | ผู้ใช้เลือกให้ vault สร้างและเลือกทางที่ 1 · Farrell ใช้ ticker ปัจจุบันแทน ticker ในอดีต 3.0% ของ member-month จึงต้องยืนยันด้วย CIK · ช่วงเดือนอย่างเดียวจับ APH เข้ากับ ASH ผิด · ไฟล์ review รอผู้ใช้ยืนยัน ([[h001-data-export-spec]]) | บทสนทนากับผู้ใช้ |
 
 ## คำถามที่ยังเปิด
 - สคริปต์ทดสอบของ hypothesis ต้องอยู่ใน `scripts/test_*.py` ของ vault

@@ -2,7 +2,7 @@
 
 <!-- สร้างด้วย scripts/build_index.py จาก frontmatter ของทุกโน้ต ห้ามแก้ไฟล์นี้ตรงๆ ถ้าบรรทัดไหนไม่ชัด ให้แก้ field `summary` ของโน้ตนั้นแล้วรันสคริปต์ใหม่ -->
 
-vault: **vault-quant** · 95 โน้ต
+vault: **vault-quant** · 96 โน้ต
 
 ## sources (5)
 
@@ -24,7 +24,7 @@ vault: **vault-quant** · 95 โน้ต
 - [[retrieval-augmented-generation]] — ให้ LLM ตอบคำถามจากเอกสารภายนอกโดยดึงข้อความที่เกี่ยวข้องมาใส่ context · vector RAG ดีกับคำถามขั้นเดียวเชิงรายละเอียด · GraphRAG ดีกับคำถามหลายขั้นหรือระดับทั้งคลังแต่แพงกว่า · ไม่มีฝ่ายชนะตลอด และการให้ LLM ตัดสินมี position bias
 - [[statistical-arbitrage]] — StatArb คือการสร้างพอร์ตที่มูลค่าเป็น spread แบบ stationary แล้วเทรดเมื่อ spread เบี่ยงจากค่าเฉลี่ย · รวม pairs, triangulated votes, cash-and-carry, funding rate · สอง source ใช้วิธีสร้าง spread ต่างกัน
 
-## articles (37)
+## articles (38)
 
 - [[araci-2019-finbert-explained]] — บทความอ่านเข้าใจ: วิทยานิพนธ์ปริญญาโทที่ฝึก BERT ต่อบนข่าว Reuters 2008–2010 แล้วจำแนกประโยคข่าวการเงินเป็นบวก/ลบ/กลาง ได้ accuracy 0.86 แต่ BERT ธรรมดาได้แทบเท่ากัน · ข้อมูลฝึกมีช่วงวันที่ชัด ซึ่งดีต่อการกัน look-ahead · แต่วัดผลต่อบริษัทเดียวในประโยคเดียว ไม่ใช่ความสัมพันธ์ระหว่างหุ้น (status: draft)
 - [[avellaneda-2010-statistical-arbitrage-explained]] — บทความอ่านเข้าใจ: แยกผลตอบแทนหุ้นเป็นส่วนของ factor (ETF หรือ PCA) กับ residual แล้วเทรด residual แบบ OU ด้วย s-score · ผลลดลงหลัง 2002 · ใช้เป็นแบบของ H-001 ได้ แต่ไม่ได้ตอบว่า β ดีกว่า 1:1 (status: draft)
@@ -37,6 +37,7 @@ vault: **vault-quant** · 95 โน้ต
 - [[graph-pair-selection-summary]] — คำตอบ ask-wiki: paper ที่ใช้ graph กับ stat arb 6 ชิ้นใช้ graph ต่างกัน (matching, clustering, คะแนนรายหุ้น, เส้นทางอ้อม, สร้าง residual) · ข้อเท็จจริงร่วมคือหุ้นซ้ำหลายคู่เพิ่มความเสี่ยง, industry ได้ผลใกล้ clustering และต้นทุนตัดสินผล · ไม่มีชิ้นไหนพิสูจน์ได้สะอาดว่า graph ทำกำไรหลังต้นทุนนอกตัวอย่าง และไม่มีชิ้นไหนใช้ graph จาก 13F (status: draft · project: statarb-research)
 - [[graph-rag-for-h-004]] — คำตอบ ask-wiki (ปรับ 2026-12-01 ครั้งที่ 2): vault มีเอกสาร 14 ชิ้น (graph RAG 9 · Leiden 1 · โมเดลเล็กสร้าง graph 4) แต่ไม่มีชิ้นใดทดสอบการเลือกคู่หุ้น · บอกได้ว่า H-004 ควรสร้าง graph อย่างไรและต้องกันอะไร (ข้อมูลฝึกไม่มีวันที่, ความผิดพลาดสะสมหลายขั้น, เส้นไม่มีเวลา, การทดลองที่รั่ว) แต่ยังไม่มีหลักฐานว่าได้ผล (status: draft · project: statarb-research)
 - [[guo-2025-lightrag-explained]] — บทความอ่านเข้าใจ: LightRAG ตัดขั้น community ของ GraphRAG ออก ค้น entity และ relation ด้วย keyword สองระดับ ชนะ RAG แบบ chunk ชัดเจนแต่สูสีกับ GraphRAG ยกเว้นด้าน diversity ถูกกว่ามากตอนค้นและตอนเพิ่มข้อมูล และทำไมยังใช้เลือกคู่หุ้นตรงๆ ไม่ได้ (status: draft)
+- [[h001-code-side-next-steps]] — รายการงานเตรียมข้อมูลราคาที่ฝั่งโค้ดต้องทำก่อนรัน trial แรกของ H-001 หลังตรวจราคาชุดแรก (165 หุ้น): ติด asset_id ตาม membership_assets.csv, ส่งราคาให้ครบ 850 asset (ขาด 697), ดึงราคาใต้ ticker ในอดีต, หาแหล่งราคาหุ้นที่ถูกถอด, สร้างชุดเต็มจากโค้ดที่ commit แล้ว (status: draft · project: statarb-research)
 - [[h001-data-export-spec]] — สเปกไฟล์ prices + membership ที่ pipeline ฝั่งโค้ดต้องส่งออกลง data/usmart_sp500/ ให้ test_h001_hedge_ratio.py (commit d29fa61) อ่านได้ตรงกับ pre-registration: ข้อมูลเริ่ม 2008-08 ไม่ใช่ 2009-01, ปฏิทินวันเทรดเดียวกันทุกหุ้น, asset_id ถาวร, ไม่มี delist_ret ตาม D-1 · ตัดสินครบแล้ว: เริ่ม 2008-08 (D-3), total return (D-4), sector ณ เวลานั้น (D-5) · แหล่งราคา uSmart right=2 + volume สูตรมูลค่าซื้อขาย + asset_id แบบ CIK ตรวจกับไฟล์นำร่อง 3 หุ้นแล้ว (2026-12-03) (status: draft · project: statarb-research)
 - [[han-2026-rag-vs-graphrag-explained]] — บทความอ่านเข้าใจ: เทียบ RAG กับ GraphRAG สี่แบบภายใต้ setting เดียวกัน ผลที่แต่ละฝ่ายชนะคนละงาน ต้นทุนของ graph และ position bias ของ LLM-as-a-judge ที่ทำให้ต้องอ่านผลของ Edge et al. อย่างระวัง (status: draft)
 - [[jin-2023-correlation-clustering-explained]] — บทความอ่านเข้าใจ: ใช้ signed spectral clustering แบ่งหุ้นราว 600 ตัวเป็นกลุ่มจาก correlation ของ residual return แล้ว long ตัวที่แย่กว่าค่าเฉลี่ยกลุ่ม short ตัวที่ดีกว่า · ได้ 10–12% ต่อปี Sharpe ราว 1 แต่การจัดกลุ่มตาม industry ได้ผลใกล้กัน ไม่มีการหักต้นทุนทั้งที่เทรดทุก 3 วัน และไม่มี out-of-sample · บทเรียนสำหรับ H-005 คือต้องชนะ baseline แบบ industry ก่อน (status: draft)

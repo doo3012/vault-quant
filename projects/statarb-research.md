@@ -33,7 +33,7 @@ created: 2026-11-30
 - 2026-12-01: หลัง ingest [[zhu-2026-graph-factor-statarb]] (ครบหมวด graph pair selection 6 ชิ้น) ตัดสินวิธีทดสอบนัยสำคัญในข้อ 9, บังคับ ablation แบบไม่มี graph ในข้อ 8 และขยายกติกา bi-temporal ในข้อ 2 · ยังไม่มี experiment
 - 2026-12-02: ingest paper ด้าน hedge ratio และ state-space เพิ่ม 5 ชิ้น · เขียนสคริปต์ `scripts/test_h001_hedge_ratio.py` (พร้อม unit test กัน phantom mean reversion) และ **pre-register [[H-001]]** เป็นข้อแรกของโปรเจกต์ · รอส่งออกข้อมูล S&P 500 point-in-time จาก pipeline uSMART ลง `data/usmart_sp500/` เพื่อรัน experiment แรก
 - 2026-12-03: ตรวจแหล่งข้อมูลฟรีสำหรับ universe และราคาของ [[H-001]] (Farrell, Wikipedia ย้อนหลัง, Tiingo) ด้วย `scripts/check_sp500_sources.py` · ผลอยู่ในข้อ 2 ของโปรโตคอล · ยังไม่ได้เลือกแหล่งราคา และยังไม่มีแหล่งฟรีที่ให้ delisting return · ยังไม่มี experiment
-- 2026-12-03: เขียนสเปกข้อมูลที่ฝั่งโค้ดต้องส่งออกให้ [[H-001]] ([[h001-data-export-spec]]) · พบว่าข้อมูลต้องเริ่ม 2008-08 · เหลือ 3 เรื่องต้องตัดสินก่อนส่งออก (ช่วงเริ่ม, วิธีปรับปันผล, sector ณ เวลานั้น) · ยังไม่มี experiment
+- 2026-12-03: เขียนสเปกข้อมูลที่ฝั่งโค้ดต้องส่งออกให้ [[H-001]] ([[h001-data-export-spec]]) · พบว่าข้อมูลต้องเริ่ม 2008-08 · ช่วงเริ่ม 2008-08 บันทึกเป็น D-3 แล้ว · เหลือ 2 เรื่องต้องตัดสินก่อนส่งออก (วิธีปรับปันผล, sector ณ เวลานั้น) · ยังไม่มี experiment
 
 ## งานของโปรเจกต์นี้
 **idea**
@@ -244,6 +244,7 @@ created: 2026-11-30
 | 2026-12-03 | [[H-001]] deviation D-1: รันโดยไม่มี delisting return (สคริปต์นับเป็น 0 ที่ราคาปิดวันสุดท้ายที่มีข้อมูล) และติดป้าย `broker-delisted-coverage-unverified` ทุก experiment · ไม่แก้ Pre-registration หรือ kill criteria | ตรวจแหล่งฟรีแล้วไม่มีแหล่งไหนให้ `delist_ret` (ข้อ 2 "ผลตรวจแหล่งข้อมูลฟรี") · บันทึกตอน trial ทั้ง vault = 0 · bias น่าจะทำให้ผลดีเกินจริงและกระทบ kill criteria ข้อ 3 มากที่สุด (interpretation เรา) | บทสนทนากับผู้ใช้ |
 | 2026-12-03 | [[H-001]] deviation D-2: test script เก็บ Sharpe, ผลต่าง Sharpe และ p-value แบบไม่ปัดเศษในฟิลด์ `*_exact` (commit `d29fa61`) และ `h001_kill_criteria.py` ใช้ค่าเหล่านี้ตัดสิน | การปัด p 4 ตำแหน่ง / Sharpe 3 ตำแหน่งพลิกผล kill criteria ได้เมื่อค่าชิดเกณฑ์ · ไม่เปลี่ยนการคำนวณ (dry-run บนข้อมูลจำลองก่อนและหลังแก้ได้เลขเท่ากัน) · บันทึกตอน trial ทั้ง vault = 0 | บทสนทนากับผู้ใช้ |
 | 2026-12-03 | ยืนยันค่าเกณฑ์ของ `scripts/check_price_anomalies.py` ตามค่าเริ่มต้น (commit `f9bec81`): ผลตอบแทนรายวัน ≥ 50% · spike ≥ 25% แล้วกลับ ≥ 20% · ช่องว่าง ≥ 5 วันทำการ · ราคาซ้ำ ≥ 5 วัน · volume ศูนย์ ≥ 5 วัน · dollar volume < 1% ของ median สมาชิกเดือนเดียวกัน ≥ 3 เดือน | ล็อกเกณฑ์ก่อนเห็นข้อมูลจริงและผล backtest ตามโปรโตคอล v1 ข้อ 2 · การตรวจใช้ราคาและ volume เท่านั้นจึงไม่นับเป็น trial · เกณฑ์เป็นตัวคัดรายการให้คนตัดสิน ไม่ตัดหุ้นอัตโนมัติ | บทสนทนากับผู้ใช้ |
+| 2026-12-03 | [[H-001]] deviation D-3: ข้อมูลราคาเริ่ม 2008-08 แทน 2009-01 (membership เริ่มไม่ช้ากว่า 2009-07) | test script เริ่ม cohort แรกของ in-sample ที่ 2009-08 ซึ่งต้องใช้ formation ตั้งแต่ 2008-08 · ถ้าเริ่ม 2009-01 cohort ช่วงแรกได้ formation 7–11 เดือน ขัดกับ signal ที่ pre-register · ไม่แก้สคริปต์ · บันทึกตอน trial ทั้ง vault = 0 · ดู [[h001-data-export-spec]] | บทสนทนากับผู้ใช้ |
 
 ## คำถามที่ยังเปิด
 - สคริปต์ทดสอบของ hypothesis ต้องอยู่ใน `scripts/test_*.py` ของ vault

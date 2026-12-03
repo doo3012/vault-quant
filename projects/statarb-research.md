@@ -100,7 +100,7 @@ created: 2026-11-30
 - open question: uSMART มีราคาของหุ้นที่ออกจากดัชนีกี่ตัว จำนวนที่ต้องเติมจาก Tiingo จึงยังไม่รู้
 
 **สิ่งที่ยังไม่มีแหล่งฟรีให้**
-- delisting return (`delist_ret`) · universe ที่ pre-register ใน [[H-001]] เขียนว่า "รวม delisting return" ถ้าใช้แหล่งฟรีต้องบันทึกเป็น deviation ก่อนรัน experiment แรก (ยังไม่ตัดสิน)
+- delisting return (`delist_ret`) · universe ที่ pre-register ใน [[H-001]] เขียนว่า "รวม delisting return" · บันทึกเป็น deviation D-1 ใน [[H-001]] แล้ว 2026-12-03 (สคริปต์นับ delisting return เป็น 0 ที่ราคาปิดวันสุดท้ายที่มีข้อมูล)
 - interpretation (เรา): bias นี้เข้าข้างกลยุทธ์ เพราะ pairs trading ซื้อขาที่ราคาตก การเทียบระหว่าง variants อาจหักล้างกันได้บางส่วน แต่ kill criteria ข้อ (3) ของ [[H-001]] (`net_sharpe <= 0`) เป็นค่าสัมบูรณ์จึงได้รับผลเต็ม
 
 ### 3. Universe
@@ -182,7 +182,7 @@ created: 2026-11-30
 - [ ] ตรวจว่าแหล่งข้อมูล 13F ที่ใช้มีวันยื่นจริงของทุกฉบับ รวมฉบับแก้ไข
 - [ ] แหล่งราคาปรับ corporate actions (ต้องมีรหัสถาวรหรือตารางแปลง ticker พร้อมช่วงวันที่ ตามข้อ 2) · ตรวจแหล่งฟรีแล้ว 2026-12-03 ยังไม่ได้เลือก
 - [ ] ทดสอบ coverage กับหุ้นที่ออกจากดัชนีราว 20 ตัว (ทั้งถูกซื้อกิจการและล้มละลาย) ว่า uSMART และ Tiingo มีราคาถึงวันสุดท้ายหรือไม่ ก่อนเลือกแหล่งราคา
-- [ ] ตัดสินเรื่อง delisting return ของ [[H-001]]: หาแหล่งที่มี หรือบันทึกเป็น deviation จาก pre-registration ก่อนรัน experiment แรก
+- [x] ตัดสินเรื่อง delisting return ของ [[H-001]]: หาแหล่งที่มี หรือบันทึกเป็น deviation จาก pre-registration ก่อนรัน experiment แรก (2026-12-03: บันทึกเป็น D-1 ใน [[H-001]])
 - [ ] เขียนสคริปต์ตรวจความผิดปกติของราคาและ volume (ข้อ 2) และรันก่อน experiment แรก
 - [ ] universe
 - [ ] ช่วง in-sample / out-of-sample
@@ -232,6 +232,7 @@ created: 2026-11-30
 | 2026-12-01 | โปรโตคอล v1 ข้อ 8: บังคับ ablation แบบไม่มี graph สำหรับ [[H-004]], [[H-005]], [[H-008]] | แยกผลของ graph ออกจากผลของส่วนอื่นของวิธี ([[zhu-2026-graph-factor-statarb]] WP p. 13) · v1 ยังไม่มี experiment จึงแก้ได้ | บทสนทนากับผู้ใช้ |
 | 2026-12-01 | โปรโตคอล v1 ข้อ 2: ข้อมูลรายงวดทุกชนิดใช้ตามวันเผยแพร่แบบ bi-temporal | ขยายกติกาของ 13F ให้ครอบคลุมข้อมูลที่อาจเพิ่มภายหลัง · กันปัญหาแบบ macro "ณ วันเดียวกัน" ใน [[zhu-2026-graph-factor-statarb]] (WP p. 10–12) | บทสนทนากับผู้ใช้ |
 | 2026-12-02 | Pre-register [[H-001]] แยกจาก 13F โดยใช้คู่ SSD ต่ำสุด 20 คู่ใน GICS sector เดียวกันบน S&P 500 point-in-time เทียบ `static_ret_ols` และ `rolling_ret_ols_60d` กับ `ew_1to1` (IS 2010–2018, OOS 2019–2025, ต้นทุน 5 bps + short borrow 50 bps/ปี) | แยกคำถาม hedge ratio ออกจาก 13F เด็ดขาด · คง gross exposure ตาม [[ramos-requena-2020-pair-formation]] (p. 5) · บังคับ leg P&L + random-walk null test ตาม [[shcherbyna-2026-phantom-mean-reversion]] (WP p. 2, 6) · ใช้ return OLS เลี่ยง spurious regression หลังเห็น OLS ระดับราคาไม่ชนะ 1:1 ใน [[rad-2016-pairs-trading]] และ [[clegg-2018-partial-cointegration]] | บทสนทนากับผู้ใช้ |
+| 2026-12-03 | [[H-001]] deviation D-1: รันโดยไม่มี delisting return (สคริปต์นับเป็น 0 ที่ราคาปิดวันสุดท้ายที่มีข้อมูล) และติดป้าย `broker-delisted-coverage-unverified` ทุก experiment · ไม่แก้ Pre-registration หรือ kill criteria | ตรวจแหล่งฟรีแล้วไม่มีแหล่งไหนให้ `delist_ret` (ข้อ 2 "ผลตรวจแหล่งข้อมูลฟรี") · บันทึกตอน trial ทั้ง vault = 0 · bias น่าจะทำให้ผลดีเกินจริงและกระทบ kill criteria ข้อ 3 มากที่สุด (interpretation เรา) | บทสนทนากับผู้ใช้ |
 
 ## คำถามที่ยังเปิด
 - สคริปต์ทดสอบของ hypothesis ต้องอยู่ใน `scripts/test_*.py` ของ vault
